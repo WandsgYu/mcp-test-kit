@@ -90,6 +90,10 @@ $('#auth').onclick=()=>{
 $('form').onsubmit=async e=>{
   e.preventDefault()
   if(active){active.abort();return}
+  if(!isSecureContext){
+    summary.textContent=tr('请通过 HTTPS 打开测试台。','Open the console over HTTPS.')
+    return
+  }
   const secret=token.value.trim()
   clear()
   active=new AbortController()
@@ -132,6 +136,13 @@ function show(title,copy,code,path,label){
 }
 $('dialog button').onclick=()=>modal.close()
 $('#cli').onclick=()=>show($('#cli').textContent,tr('安装 Node.js 22 或更新版本。运行本机示例，再换成自己的地址。','Use Node.js 22 or newer. Run the demo, then replace the URL.'),'git clone '+root+'.git\ncd mcp-test-kit\nnode engine/cli.mjs --demo\nnode engine/cli.mjs --out report https://example.com/mcp','/tree/main/engine',tr('查看 CLI 用法','CLI documentation'))
-$('#lab').onclick=()=>show(tr('当整数加上引号','When an integer is quoted'),tr('同一台 Mac，两种传输。Claude Code 由本地脚本提供模型输出，Codex 通过 app-server 直接调用。服务端记录了它们传来的参数类型。','macOS arm64, both transports. Claude Code received scripted model output. Codex used direct app-server calls. The server recorded argument types.'),'sum(19, 23) → 42\nsum("19", 23)\n\nClaude Code   number → 42\nCodex CLI     string → isError\nPython SDK    string → isError','/tree/main/lab',tr('查看版本和六组记录','Versions and six runs'))
+$('#lab').onclick=()=>show(tr('当整数加上引号','When an integer is quoted'),tr('Windows、macOS、Ubuntu，分别运行 stdio 和 Streamable HTTP。18 组调用中，整数输入全部返回 42。把 19 换成字符串后，服务端记录到两种类型。','Windows, macOS and Ubuntu over stdio and Streamable HTTP. All 18 runs returned 42 for integers. Quoting 19 changed what reached the server.'),'sum("19", 23)\n\nClaude Code 2.1.353  → number → 42\nCodex CLI 0.179.0    → string → isError\nPython SDK 1.30.0    → string → isError\n\n'+tr('Claude Code 使用脚本提供的模型输出。\nCodex 通过 app-server 直调。','Claude Code used scripted model output.\nCodex used direct app-server calls.'),'/tree/main/lab/results',tr('查看 18 组原始记录','View 18 runs'))
 translate()
-run.disabled=false
+if(!isSecureContext){
+  $('#auth').disabled=true
+  url.disabled=true
+  const secure=make('a',tr('打开 HTTPS 测试台','Open over HTTPS'))
+  secure.href='https://mcpservertest.com/'
+  summary.append(secure)
+  $('#example').disabled=true
+}else run.disabled=false
