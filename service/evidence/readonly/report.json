@@ -1,0 +1,329 @@
+{
+  "utc": "2026-12-20T21:08:47.337737+00:00",
+  "os": "Darwin",
+  "arch": "arm64",
+  "planned": 8,
+  "runs": [
+    {
+      "client": "codex",
+      "version": "0.179.0-alpha.5.1",
+      "visible": 8,
+      "checks": [
+        {
+          "case": 1,
+          "passed": true,
+          "reason": "ok"
+        },
+        {
+          "case": 2,
+          "passed": true,
+          "reason": "ok"
+        },
+        {
+          "case": 3,
+          "passed": true,
+          "reason": "ok"
+        },
+        {
+          "case": 4,
+          "passed": true,
+          "reason": "ok"
+        },
+        {
+          "case": 5,
+          "passed": true,
+          "reason": "ok"
+        },
+        {
+          "case": 6,
+          "passed": true,
+          "reason": "ok"
+        },
+        {
+          "case": 7,
+          "passed": true,
+          "reason": "ok"
+        },
+        {
+          "case": 8,
+          "passed": true,
+          "reason": "ok"
+        }
+      ],
+      "error": null,
+      "pages": 2,
+      "tools": 8,
+      "protocol": "2025-06-18",
+      "calls": 8,
+      "events": [
+        {
+          "method": "initialize",
+          "status": 200
+        },
+        {
+          "method": "notifications/initialized",
+          "status": 202
+        },
+        {
+          "method": "tools/list",
+          "status": 200
+        },
+        {
+          "method": "tools/list",
+          "status": 200
+        },
+        {
+          "method": "resources/templates/list",
+          "status": 200
+        },
+        {
+          "method": "resources/list",
+          "status": 200
+        },
+        {
+          "method": "tools/call",
+          "status": 200
+        },
+        {
+          "method": "tools/call",
+          "status": 200
+        },
+        {
+          "method": "tools/call",
+          "status": 200
+        },
+        {
+          "method": "tools/call",
+          "status": 200
+        },
+        {
+          "method": "tools/call",
+          "status": 200
+        },
+        {
+          "method": "tools/call",
+          "status": 200
+        },
+        {
+          "method": "tools/call",
+          "status": 200
+        },
+        {
+          "method": "tools/call",
+          "status": 200
+        }
+      ],
+      "elapsed_ms": 916
+    },
+    {
+      "client": "sdk",
+      "version": "1.30.0",
+      "visible": 8,
+      "checks": [
+        {
+          "case": 1,
+          "passed": true,
+          "reason": "ok"
+        },
+        {
+          "case": 2,
+          "passed": true,
+          "reason": "ok"
+        },
+        {
+          "case": 3,
+          "passed": true,
+          "reason": "ok"
+        },
+        {
+          "case": 4,
+          "passed": true,
+          "reason": "ok"
+        },
+        {
+          "case": 5,
+          "passed": true,
+          "reason": "ok"
+        },
+        {
+          "case": 6,
+          "passed": true,
+          "reason": "ok"
+        },
+        {
+          "case": 7,
+          "passed": true,
+          "reason": "ok"
+        },
+        {
+          "case": 8,
+          "passed": true,
+          "reason": "ok"
+        }
+      ],
+      "error": null,
+      "pages": 2,
+      "tools": 8,
+      "protocol": "2025-11-25",
+      "calls": 8,
+      "events": [
+        {
+          "method": "initialize",
+          "status": 200
+        },
+        {
+          "method": "notifications/initialized",
+          "status": 202
+        },
+        {
+          "method": "tools/list",
+          "status": 200
+        },
+        {
+          "method": "tools/list",
+          "status": 200
+        },
+        {
+          "method": "tools/call",
+          "status": 200
+        },
+        {
+          "method": "tools/call",
+          "status": 200
+        },
+        {
+          "method": "tools/call",
+          "status": 200
+        },
+        {
+          "method": "tools/call",
+          "status": 200
+        },
+        {
+          "method": "tools/call",
+          "status": 200
+        },
+        {
+          "method": "tools/call",
+          "status": 200
+        },
+        {
+          "method": "tools/call",
+          "status": 200
+        },
+        {
+          "method": "tools/call",
+          "status": 200
+        }
+      ],
+      "elapsed_ms": 832
+    },
+    {
+      "client": "claude",
+      "version": "2.1.353",
+      "visible": 8,
+      "checks": [
+        {
+          "case": 1,
+          "passed": true,
+          "reason": "ok"
+        },
+        {
+          "case": 2,
+          "passed": true,
+          "reason": "ok"
+        },
+        {
+          "case": 3,
+          "passed": true,
+          "reason": "ok"
+        },
+        {
+          "case": 4,
+          "passed": true,
+          "reason": "ok"
+        },
+        {
+          "case": 5,
+          "passed": true,
+          "reason": "ok"
+        },
+        {
+          "case": 6,
+          "passed": true,
+          "reason": "ok"
+        },
+        {
+          "case": 7,
+          "passed": true,
+          "reason": "ok"
+        },
+        {
+          "case": 8,
+          "passed": true,
+          "reason": "ok"
+        }
+      ],
+      "error": null,
+      "pages": 2,
+      "tools": 8,
+      "protocol": "2025-11-25",
+      "calls": 8,
+      "events": [
+        {
+          "method": "server/discover",
+          "status": 200
+        },
+        {
+          "method": "initialize",
+          "status": 200
+        },
+        {
+          "method": "notifications/initialized",
+          "status": 202
+        },
+        {
+          "method": "tools/list",
+          "status": 200
+        },
+        {
+          "method": "tools/list",
+          "status": 200
+        },
+        {
+          "method": "tools/call",
+          "status": 200
+        },
+        {
+          "method": "tools/call",
+          "status": 200
+        },
+        {
+          "method": "tools/call",
+          "status": 200
+        },
+        {
+          "method": "tools/call",
+          "status": 200
+        },
+        {
+          "method": "tools/call",
+          "status": 200
+        },
+        {
+          "method": "tools/call",
+          "status": 200
+        },
+        {
+          "method": "tools/call",
+          "status": 200
+        },
+        {
+          "method": "tools/call",
+          "status": 200
+        }
+      ],
+      "elapsed_ms": 1269
+    }
+  ]
+}

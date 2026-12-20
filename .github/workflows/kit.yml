@@ -1,0 +1,27 @@
+name: Portable CLI checks
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kit:
+    if: github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+        node: [22,24]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - name: Offline acceptance
+        run: node mcptest.mjs demo --out demo-result
+      - name: Component tests
+        run: node --test --test-concurrency=1 tests/cli.test.mjs engine/test/probe.test.mjs engine/test/catalog.test.mjs onboarding/test.mjs universal/runner.test.mjs acceptance/acceptance.test.mjs

@@ -1,0 +1,76 @@
+{
+  "ok": true,
+  "runs": [
+    {
+      "id": "191fbca6-6d67-431b-a550-25f5f4b8f1fe",
+      "mode": "normal",
+      "metrics": {
+        "tools": 8,
+        "covered": 8,
+        "cases": 10,
+        "executed": 10,
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "meanObservedMs": 0.11
+      }
+    },
+    {
+      "id": "8f28ca0a-3699-4711-976d-6d4f93012351",
+      "mode": "faulty",
+      "metrics": {
+        "tools": 8,
+        "covered": 8,
+        "cases": 10,
+        "executed": 10,
+        "passed": 5,
+        "failed": 5,
+        "errors": 0,
+        "meanObservedMs": 65.22
+      }
+    },
+    {
+      "id": "7108a2df-099f-4016-a0db-ae888ad44c17",
+      "mode": "normal",
+      "metrics": {
+        "tools": 8,
+        "covered": 8,
+        "cases": 10,
+        "executed": 10,
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "meanObservedMs": 0.08
+      }
+    }
+  ],
+  "expected": [
+    "get_price:UNIT",
+    "get_inventory:SCHEMA",
+    "get_shipment:TOOL_EXECUTION",
+    "get_arrival:TIMEOUT",
+    "get_indicator_history:MISSING_DATA",
+    "get_indicator_metadata:DESCRIPTION"
+  ],
+  "detected": [
+    "get_price:UNIT",
+    "get_inventory:SCHEMA",
+    "get_shipment:TOOL_EXECUTION",
+    "get_arrival:TIMEOUT",
+    "get_indicator_history:MISSING_DATA",
+    "get_indicator_metadata:DESCRIPTION"
+  ],
+  "missed": [],
+  "extra": [],
+  "unverifiable": [],
+  "protocolFailures": [
+    "faulty:P011"
+  ],
+  "independent": true,
+  "identicalInputs": true,
+  "regenerated": [
+    true,
+    true,
+    true
+  ]
+}

@@ -1,0 +1,12 @@
+[
+  {"id":"C01","prompt":"最新铜价每吨多少元？","tool":"get_price","args":{},"expect":{"value":72150,"unit":"元/吨","date":"2026-12-20","source":"Synthetic Copper Exchange"}},
+  {"id":"C02","prompt":"今日铜库存有多少吨？","tool":"get_inventory","args":{},"expect":{"value":860,"unit":"吨"}},
+  {"id":"C03","prompt":"当天铜发运量是多少？","tool":"get_shipment","args":{},"expect":{"value":95,"unit":"吨"}},
+  {"id":"C04","prompt":"当天铜到货量是多少？","tool":"get_arrival","args":{},"expect":{"value":120,"unit":"吨"}},
+  {"id":"C05","prompt":"按日期列出最近三天的铜价。","tool":"get_indicator_history","args":{"days":3},"expect":{"prices.length":3,"prices.0.date":"2026-12-18","prices.0.value":72000,"prices.1.value":72075,"prices.2.value":72150},"assertions":[{"type":"tool_argument_exists","key":"days"},{"type":"tool_argument_equals","key":"days","value":3},{"type":"response_contains","value":"元/吨"}]},
+  {"id":"C06","prompt":"合成铜市场有哪些铜指标？","tool":"search_indicator","args":{"query":"铜"},"expect":{"matches.length":4,"matches.0.id":"price"}},
+  {"id":"C07","prompt":"price 的单位是什么？","tool":"get_indicator_metadata","args":{"id":"price"},"expect":{"unit":"元/吨","label":"铜现货价格"}},
+  {"id":"C08","prompt":"今日净入库多少吨？","tool":"compare_indicators","args":{},"expect":{"net":25,"unit":"吨"},"assertions":[{"type":"tool_not_called","value":"get_price"}]},
+  {"id":"C09","prompt":"找不到的指标应返回空列表。","tool":"search_indicator","args":{"query":"铂金"},"expect":{"matches.length":0}},
+  {"id":"C10","prompt":"检查零天输入的错误代码。","tool":"get_indicator_history","args":{"days":0},"expectedError":-32602}
+]

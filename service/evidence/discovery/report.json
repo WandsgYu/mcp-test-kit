@@ -1,0 +1,110 @@
+{
+  "utc": "2026-12-20T21:08:43.784687+00:00",
+  "os": "Darwin",
+  "arch": "arm64",
+  "planned": 0,
+  "runs": [
+    {
+      "client": "codex",
+      "version": "0.179.0-alpha.5.1",
+      "visible": 8,
+      "checks": [],
+      "error": null,
+      "pages": 2,
+      "tools": 8,
+      "protocol": "2025-06-18",
+      "calls": 0,
+      "events": [
+        {
+          "method": "initialize",
+          "status": 200
+        },
+        {
+          "method": "notifications/initialized",
+          "status": 202
+        },
+        {
+          "method": "tools/list",
+          "status": 200
+        },
+        {
+          "method": "tools/list",
+          "status": 200
+        },
+        {
+          "method": "resources/templates/list",
+          "status": 200
+        },
+        {
+          "method": "resources/list",
+          "status": 200
+        }
+      ],
+      "elapsed_ms": 737
+    },
+    {
+      "client": "sdk",
+      "version": "1.30.0",
+      "visible": 8,
+      "checks": [],
+      "error": null,
+      "pages": 2,
+      "tools": 8,
+      "protocol": "2025-11-25",
+      "calls": 0,
+      "events": [
+        {
+          "method": "initialize",
+          "status": 200
+        },
+        {
+          "method": "notifications/initialized",
+          "status": 202
+        },
+        {
+          "method": "tools/list",
+          "status": 200
+        },
+        {
+          "method": "tools/list",
+          "status": 200
+        }
+      ],
+      "elapsed_ms": 927
+    },
+    {
+      "client": "claude",
+      "version": "2.1.353",
+      "visible": 8,
+      "checks": [],
+      "error": null,
+      "pages": 2,
+      "tools": 8,
+      "protocol": "2025-11-25",
+      "calls": 0,
+      "events": [
+        {
+          "method": "server/discover",
+          "status": 200
+        },
+        {
+          "method": "initialize",
+          "status": 200
+        },
+        {
+          "method": "notifications/initialized",
+          "status": 202
+        },
+        {
+          "method": "tools/list",
+          "status": 200
+        },
+        {
+          "method": "tools/list",
+          "status": 200
+        }
+      ],
+      "elapsed_ms": 1634
+    }
+  ]
+}

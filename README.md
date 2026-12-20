@@ -1,11 +1,39 @@
 # MCP Server Test
 
-[在线测试台](https://mcpservertest.com) · [Report an issue](https://github.com/WandsgYu/mcp-test-kit/issues)
+[Run a connection test](https://mcpservertest.com/test/?en) · [客户端实测](https://mcpservertest.com/reports/) · [CLI reference](docs/cli.md)
 
-A free, browser-side Streamable HTTP diagnostic for MCP developers. Requests go directly to the endpoint you choose. Use a temporary test credential. Keep tokens, private endpoints and customer data out of public issues.
+Test an MCP server from your machine. Record the negotiated protocol, inspect tool schemas and compare two releases. The offline demo runs the same cases against a healthy, a faulty and a restored synthetic server. No account or API key required.
 
-网页直连目标服务。浏览器需要目标服务允许跨域请求，并通过 Access-Control-Expose-Headers 暴露 Mcp-Session-Id。内网和 stdio 服务请使用本地 CLI。
+## Quick start
 
-## Local preview
+Use Node.js 22 or 24. The core CLI has no npm dependencies.
 
-Run `python3 -m http.server 8080 --bind 127.0.0.1` in this directory.
+```sh
+git clone https://github.com/WandsgYu/mcp-test-kit.git
+cd mcp-test-kit
+node mcptest.mjs doctor
+node mcptest.mjs demo
+```
+
+## 测自己的服务
+
+用下面的公开合成服务试跑，然后替换成有权测试的地址。连接检查和能力快照只做发现。业务调用使用明确授权的只读计划。
+
+```sh
+node mcptest.mjs connect https://mcpservertest.com/mcp
+node mcptest.mjs inspect --out before https://mcpservertest.com/mcp
+node mcptest.mjs inspect --out after https://mcpservertest.com/mcp
+node mcptest.mjs diff before.json after.json --out release
+```
+
+凭证通过环境变量和 `--token-env` 传递。不要把端点、令牌、客户数据和私有快照放进公开 Issue。运行本地 stdio 程序前请审查启动命令。
+
+## 实验与证据
+
+- [业务断言与复测](universal/README.md) · [故障样本和修复任务](acceptance/examples/Fix.md)
+- [Windows、macOS、Ubuntu 的 18 组类型处理记录](lab/results/README.md)
+- [结构化结果与文本不一致时会丢失哪些字段](compatibility/README.md)
+- [Pi 工具发现](pi/README.md) · [WorkBuddy Code CLI 连接](workbuddy/README.md)
+- [匿名交接](onboarding/README.md) · [授权多客户端运行](service/README.md)
+
+Claude Code compatibility fixtures use scripted Messages API responses. Codex app-server tests use direct calls. Model-assisted generation and Codex tasks are separate opt-in commands and can consume your subscription usage.

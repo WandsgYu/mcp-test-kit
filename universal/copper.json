@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "endpoint": "http://127.0.0.1:3001/mcp",
+  "authorizeReadOnly": true,
+  "allowedTools": ["get_price", "get_inventory", "get_shipment", "get_arrival", "get_indicator_history", "search_indicator", "get_indicator_metadata", "compare_indicators"],
+  "timeoutMs": 750,
+  "budgetMs": 30000,
+  "cases": [
+    {"id":"price","tool":"get_price","args":{},"expect":[
+      {"path":"unit","equals":"元/吨"},
+      {"path":"value","min":70000,"max":75000},
+      {"path":"source","equals":"Synthetic Copper Exchange"}
+    ]},
+    {"id":"inventory","tool":"get_inventory","args":{},"expect":[{"path":"value","equals":860},{"path":"unit","equals":"吨"}]},
+    {"id":"shipment","tool":"get_shipment","args":{},"expect":[{"path":"value","min":1}]},
+    {"id":"arrival","tool":"get_arrival","args":{},"expect":[{"path":"value","equals":120}]},
+    {"id":"history","tool":"get_indicator_history","args":{"days":3},"expect":[
+      {"path":"prices","length":3},
+      {"path":"prices.0.date","equals":"2026-12-18"},
+      {"path":"prices.2.value","equals":72150},
+      {"path":"prices.*.value","min":71000,"max":73000}
+    ]},
+    {"id":"search","tool":"search_indicator","args":{"query":"铜"},"expect":[{"path":"matches","length":4},{"path":"matches.*.label","contains":"铜"}]},
+    {"id":"metadata","tool":"get_indicator_metadata","args":{"id":"price"},"expect":[{"path":"unit","equals":"元/吨"}]},
+    {"id":"balance","tool":"compare_indicators","args":{},"expect":[{"path":"net","equals":25}]},
+    {"id":"not-found","tool":"search_indicator","args":{"query":"铂金"},"expect":[{"path":"matches","length":0}]},
+    {"id":"invalid-days","tool":"get_indicator_history","args":{"days":0},"rpcError":-32602}
+  ]
+}

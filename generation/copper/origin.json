@@ -1,0 +1,13 @@
+{
+  "started": "2026-12-20T21:03:31.712Z",
+  "finished": "2026-12-20T21:04:21.230Z",
+  "model": "gpt-6.3-astra",
+  "cli": "codex-cli 0.179.0-alpha.5.1",
+  "auth": "ChatGPT",
+  "provider": "Codex CLI",
+  "count": 24,
+  "prompt_sha256": "a2b8c1367566b22d38ff048020380fe7cfd64d8f60e269fc6e6a64f9d77beb9f",
+  "response_sha256": "1671f9fc8c9552fcfbdf2e460926602522b4bdf6ef3eb6fc687d10027c482c02",
+  "catalog_sha256": "d0be5cd09370e71c25659642051a7dfcdebf51a3f334ee63b03b425e2fe87dd3",
+  "fixture_sha256": "c841fffea28d0d95a1d003bed0ba0947072438a3e8606ce9518f38357e91bd04"
+}
