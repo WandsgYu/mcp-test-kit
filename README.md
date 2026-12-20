@@ -69,3 +69,22 @@ node mcptest.mjs client compare raw_client/evidence/normal.jsonl --lang en
 The example exits with status 1. The third task was missing from the WorkBuddy model request.
 
 [Reproduce the three-system paginated and single-page client regression](runner_ci/README.md)
+
+## Check data across products
+
+[Compare web, API and MCP data](https://mcpservertest.com/parity/?en) on your machine. The sample includes figures read from the rendered website, a JSON snapshot and five tool calls to the hosted synthetic copper market. The web quote is per kilogram, while the API and MCP quote per tonne.
+
+```sh
+node mcptest.mjs parity --map parity/live/map.json --web parity/live/web.json --api parity/live/api.json --mcp parity/live/mcp.json --en
+```
+
+Use `--auto` in place of `--map FILE` to compare identical paths. Align array order first. A [custom mapping](parity/README.md) supports decimal tolerances, unit factors and sample times.
+
+## Hand over a client discrepancy
+
+[Create a private comparison](client_pack/README.md) from a pair of local macOS runs. This command writes two equivalent files to a new folder. Inspect the whole Markdown file before sharing it. Version numbers, platform details, counts and per-case results remain visible. Keep the original plan and the two reports on your machine.
+
+```sh
+node mcptest.mjs share pack private-summary raw_client/evidence/normal.jsonl
+node mcptest.mjs share review private-summary/case.md --json
+```

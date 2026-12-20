@@ -1,0 +1,50 @@
+{
+  "start": "2026-12-20T23:30:57.690Z",
+  "page": "https://mcpservertest.com/market/",
+  "api": "https://mcpservertest.com/market/data.json",
+  "mcp": "https://mcpservertest.com/mcp",
+  "requests": [
+    {
+      "method": "initialize",
+      "ms": 671
+    },
+    {
+      "method": "notifications/initialized",
+      "ms": 149
+    },
+    {
+      "method": "tools/list",
+      "ms": 154
+    },
+    {
+      "method": "tools/list",
+      "ms": 152
+    },
+    {
+      "method": "tools/call",
+      "name": "get_price",
+      "ms": 149
+    },
+    {
+      "method": "tools/call",
+      "name": "get_inventory",
+      "ms": 149
+    },
+    {
+      "method": "tools/call",
+      "name": "get_shipment",
+      "ms": 148
+    },
+    {
+      "method": "tools/call",
+      "name": "get_arrival",
+      "ms": 146
+    },
+    {
+      "method": "tools/call",
+      "name": "compare_indicators",
+      "ms": 150
+    }
+  ],
+  "end": "2026-12-20T23:31:00.148Z"
+}

@@ -1,0 +1,25 @@
+{
+  "url": "https://mcpservertest.com/market/",
+  "capturedAt": "2026-12-20T23:30:23.296Z",
+  "date": "2026-12-20",
+  "price": {
+    "value": 72.15,
+    "unit": "元/千克"
+  },
+  "inventory": {
+    "value": 860,
+    "unit": "吨"
+  },
+  "shipment": {
+    "value": 95,
+    "unit": "吨"
+  },
+  "arrival": {
+    "value": 120,
+    "unit": "吨"
+  },
+  "net": {
+    "value": 25,
+    "unit": "吨"
+  }
+}

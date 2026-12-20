@@ -239,7 +239,9 @@ async def claude_run(url, cases, report):
             if proc.returncode != 0 or ctx["results"] is None:
                 raise RuntimeError()
         report["visible"] = len(ctx["visible"])
-        for case, reply in zip(cases, ctx["results"], strict=True):
+        for index, (case, reply) in enumerate(zip(cases, ctx["results"], strict=True)):
+            if reply.get("tool_use_id") != f"toolu_lab{index}":
+                raise RuntimeError("Unexpected scripted tool use ID")
             blocks = reply.get("content", [])
             if isinstance(blocks, str):
                 blocks = [{"type": "text", "text": blocks}]

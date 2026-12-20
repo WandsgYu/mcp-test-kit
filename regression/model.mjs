@@ -1,6 +1,3 @@
-import {createHash} from 'node:crypto'
-import {isDeepStrictEqual as equal} from 'node:util'
-
 export class HistoryError extends Error {}
 function ensure(ok,code='INVALID_REPORT') {
   if (!ok) throw new HistoryError(code)
@@ -8,7 +5,8 @@ function ensure(ok,code='INVALID_REPORT') {
 const pattern=(text,re)=>typeof text==='string' && re.test(text)
 const digest=text=>pattern(text,/^[0-9a-f]{64}$/)
 const id=text=>pattern(text,/^[A-Za-z0-9_.-]{1,128}$/)
-const sha=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex')
+// Internal map keys use fixed arrays of strings. Only ordinal aliases leave the module.
+const keyFor=value=>JSON.stringify(value)
 const alias=(letter,index)=>letter+String(index+1).padStart(2,'0')
 const observed=x=>x.status==='PASS'||x.status==='FAIL'
 const protocols=/^20\d\d-(?:0[1-9]|1[012])-(?:0[1-9]|[12]\d|3[01])$/
@@ -86,7 +84,7 @@ function group(runs) {
     ensure(JSON.stringify(r.rows.map(x=>[x.id,x.tool]))===key,'CASE_SET_CHANGED')
     const run=alias('R',index)
     const contract=r.protocol && r.rows.every(x=>x.hash)
-      ? sha([r.protocol,r.rows.map(x=>x.hash)]) : null
+      ? keyFor([r.protocol,r.rows.map(x=>x.hash)]) : null
     let version=null
     if(contract) {
       if(!versions.has(contract)) versions.set(contract,{id:alias('V',versions.size),protocol:r.protocol,runs:[],rows:[]})
@@ -99,7 +97,7 @@ function group(runs) {
       if (!toolAliases.has(x.tool)) toolAliases.set(x.tool,alias('T',toolAliases.size))
       if (!map.has(x.id)) map.set(x.id,{id:alias('C',map.size),tool:toolAliases.get(x.tool),rows:[],hashes:new Map()})
       const c=map.get(x.id)
-      const hash=x.hash?sha([r.protocol,x.hash]):null
+      const hash=x.hash?keyFor([r.protocol,x.hash]):null
       if(hash && !c.hashes.has(hash)) c.hashes.set(hash,alias('D',c.hashes.size))
       c.rows.push({run,index,version,status:x.status,ms:x.ms,timeout:x.timeout,definition:c.hashes.get(hash)??null})
     }
@@ -130,7 +128,7 @@ export function summarize(inputs) {
   for (const input of inputs) {
     const r=project(input)
     if(seen.has(r.id)) {
-      ensure(equal(seen.get(r.id),r),'CONFLICTING_RUN_ID')
+      ensure(keyFor(seen.get(r.id))===keyFor(r),'CONFLICTING_RUN_ID')
       continue
     }
     seen.set(r.id,r)

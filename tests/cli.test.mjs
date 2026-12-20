@@ -106,3 +106,27 @@ test('offline design and retest with CI output and overwrite guard',t=>{
   cli(['retest',b,a],2)
   cli(['retest',a,a],2)
 })
+
+test('offline parity CLI identifies discrepancies and replays the capture',t=>{
+  const {cli,file}=context(t)
+  const read=name=>join(here,'parity','live',name+'.json')
+  const args=['parity','--map',read('map'),'--web',read('web'),'--api',read('api'),'--mcp',read('mcp')]
+  assert.equal(cli(args),readFileSync(join(here,'parity/live/report.md'),'utf8'))
+  const a=file('a.json'),b=file('b.json')
+  writeFileSync(a,'{"unit":"SECRET","v":1}')
+  writeFileSync(b,'{"unit":"SECRET","v":2}')
+  const output=cli(['parity','--auto','--api',a,'--mcp',b,'--json'],1)
+  assert.equal(JSON.parse(output).passed,1)
+  assert.doesNotMatch(output,/SECRET|unit/)
+  cli([...args,'--auto'],2)
+})
+test('offline share package removes the original plan hash and reconstructs an assessment',t=>{
+  const {cli,file}=context(t)
+  const sample=join(here,'raw_client','evidence','normal.jsonl')
+  cli(['share','pack','out',sample])
+  const first=JSON.parse(readFileSync(sample,'utf8').split('\n')[0])
+  const md=readFileSync(file('out/case.md'),'utf8')
+  assert.ok(!md.includes(first.planHash)&&!md.includes(first.startedAt))
+  assert.equal(JSON.parse(cli(['share','review','out/case.md','--json'])).kind,'BASELINE')
+  cli(['share','pack','out',sample],2)
+})

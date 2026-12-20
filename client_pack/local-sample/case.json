@@ -1,0 +1,119 @@
+{
+  "format": "mcp-client-pack/1",
+  "rounds": [
+    {
+      "planRef": "544bd11610771d31bcb19e95e5ada7c6ea3a6973769a2f9f082b2104943fa7eb",
+      "protocol": "2025-11-25",
+      "binding": null,
+      "clients": [
+        {
+          "client": "pi",
+          "version": "1.10.0",
+          "node": "v24.24.0",
+          "arch": "arm64",
+          "release": "27.3.0",
+          "clientPages": 2,
+          "tools": 8,
+          "requests": 13,
+          "scanPages": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "sessionCloseWarning": false,
+          "results": [
+            {
+              "visible": true,
+              "code": "OK",
+              "server": {
+                "code": "OK",
+                "failed": []
+              },
+              "client": {
+                "code": "OK",
+                "failed": []
+              },
+              "source": "structuredContent"
+            },
+            {
+              "visible": true,
+              "code": "OK",
+              "server": {
+                "code": "OK",
+                "failed": []
+              },
+              "client": {
+                "code": "OK",
+                "failed": []
+              },
+              "source": "structuredContent"
+            },
+            {
+              "visible": true,
+              "code": "OK",
+              "server": {
+                "code": "OK",
+                "failed": []
+              },
+              "client": {
+                "code": "OK",
+                "failed": []
+              },
+              "source": "structuredContent"
+            }
+          ]
+        },
+        {
+          "client": "workbuddy",
+          "version": "2.191.3",
+          "node": "v24.24.0",
+          "arch": "arm64",
+          "release": "27.3.0",
+          "clientPages": 1,
+          "tools": 8,
+          "requests": 10,
+          "scanPages": [
+            2,
+            2,
+            2
+          ],
+          "sessionCloseWarning": false,
+          "results": [
+            {
+              "visible": true,
+              "code": "OK",
+              "server": {
+                "code": "OK",
+                "failed": []
+              },
+              "client": {
+                "code": "OK",
+                "failed": []
+              },
+              "source": "structuredContent"
+            },
+            {
+              "visible": true,
+              "code": "OK",
+              "server": {
+                "code": "OK",
+                "failed": []
+              },
+              "client": {
+                "code": "OK",
+                "failed": []
+              },
+              "source": "structuredContent"
+            },
+            {
+              "visible": false,
+              "code": "NOT_VISIBLE"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checksum": "89c6a8e73d3ff6d997821af6b5f108fd8e3732a7f2b8573e87498b395fba427a"
+}

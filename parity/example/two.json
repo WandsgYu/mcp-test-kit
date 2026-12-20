@@ -1,0 +1,6 @@
+{
+  "checks": [
+    {"type":"number","paths":{"api":"inventory","mcp":"result.structuredContent.inventory"},"relative":0.01},
+    {"type":"number","paths":{"api":"in","mcp":"result.structuredContent.arrival"}}
+  ]
+}

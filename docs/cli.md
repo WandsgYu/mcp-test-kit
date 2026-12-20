@@ -179,3 +179,19 @@ node mcptest.mjs client compare raw_client/evidence/faulty.jsonl --lang en
 两份示例的退出状态都是 1。正常组第三项未出现在 WorkBuddy 的模型请求中，故障组还出现业务断言失败。每行是一款客户端的记录。也可以传入同一计划的两份 JSON，顺序任意。比较过程不联网。退出 0 表示全部用例在两款客户端均通过，2 表示输入不满足比较条件。
 
 在 Mac 上实跑自己的计划，需要 Node.js 24、已安装的指定版本客户端和单独授权。见[准备与复测](../raw_client/README.md)。原始报告留在本机。
+
+## 多端核对与脱敏交接
+
+[在网页核对](https://mcpservertest.com/parity/)或用 CLI 读取本机文件。第一条使用真实采集的合成样本。第二条传入自己同名同结构的两份数据。不同路径、单位或时点请手动配置 [map.json](../parity/README.md)。
+
+```sh
+node mcptest.mjs parity --map parity/live/map.json --web parity/live/web.json --api parity/live/api.json --mcp parity/live/mcp.json
+node mcptest.mjs parity --auto --api api.json --mcp mcp.json
+```
+
+交接 Pi 与 WorkBuddy Code CLI 的结果时，使用[离线交接命令](../client_pack/README.md)。下列命令直接读取随包提供的合成数据。先检查 case.md 全文和文件末尾的 JSON，再决定是否交给测试人员。两轮交接用 share retest。
+
+```sh
+node mcptest.mjs share pack private-summary raw_client/evidence/normal.jsonl
+node mcptest.mjs share review private-summary/case.md
+```

@@ -1,0 +1,160 @@
+{
+  "format": "mcp-parity/1",
+  "sources": [
+    "web",
+    "api",
+    "mcp"
+  ],
+  "rows": [
+    {
+      "index": 1,
+      "type": "number",
+      "status": "MATCH",
+      "issues": [],
+      "pairs": [
+        {
+          "left": "web",
+          "right": "api",
+          "status": "MATCH",
+          "converted": true,
+          "direction": "SAME"
+        },
+        {
+          "left": "web",
+          "right": "mcp",
+          "status": "MATCH",
+          "converted": true,
+          "direction": "SAME"
+        },
+        {
+          "left": "api",
+          "right": "mcp",
+          "status": "MATCH",
+          "converted": false,
+          "direction": "SAME"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "type": "number",
+      "status": "MATCH",
+      "issues": [],
+      "pairs": [
+        {
+          "left": "web",
+          "right": "api",
+          "status": "MATCH",
+          "converted": false,
+          "direction": "SAME"
+        },
+        {
+          "left": "web",
+          "right": "mcp",
+          "status": "MATCH",
+          "converted": false,
+          "direction": "SAME"
+        },
+        {
+          "left": "api",
+          "right": "mcp",
+          "status": "MATCH",
+          "converted": false,
+          "direction": "SAME"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "type": "number",
+      "status": "MATCH",
+      "issues": [],
+      "pairs": [
+        {
+          "left": "web",
+          "right": "api",
+          "status": "MATCH",
+          "converted": false,
+          "direction": "SAME"
+        },
+        {
+          "left": "web",
+          "right": "mcp",
+          "status": "MATCH",
+          "converted": false,
+          "direction": "SAME"
+        },
+        {
+          "left": "api",
+          "right": "mcp",
+          "status": "MATCH",
+          "converted": false,
+          "direction": "SAME"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "type": "number",
+      "status": "MATCH",
+      "issues": [],
+      "pairs": [
+        {
+          "left": "web",
+          "right": "api",
+          "status": "MATCH",
+          "converted": false,
+          "direction": "SAME"
+        },
+        {
+          "left": "web",
+          "right": "mcp",
+          "status": "MATCH",
+          "converted": false,
+          "direction": "SAME"
+        },
+        {
+          "left": "api",
+          "right": "mcp",
+          "status": "MATCH",
+          "converted": false,
+          "direction": "SAME"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "type": "number",
+      "status": "MATCH",
+      "issues": [],
+      "pairs": [
+        {
+          "left": "web",
+          "right": "api",
+          "status": "MATCH",
+          "converted": false,
+          "direction": "SAME"
+        },
+        {
+          "left": "web",
+          "right": "mcp",
+          "status": "MATCH",
+          "converted": false,
+          "direction": "SAME"
+        },
+        {
+          "left": "api",
+          "right": "mcp",
+          "status": "MATCH",
+          "converted": false,
+          "direction": "SAME"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "MATCH": 5
+  },
+  "passed": 5,
+  "total": 5
+}

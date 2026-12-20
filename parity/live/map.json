@@ -1,0 +1,85 @@
+{
+  "checks": [
+    {
+      "type": "number",
+      "paths": {
+        "web": "price.value",
+        "api": "quote.value",
+        "mcp": "get_price.value"
+      },
+      "units": {
+        "web": "price.unit",
+        "api": "quote.unit",
+        "mcp": "get_price.unit"
+      },
+      "factors": {
+        "元/千克": 1000,
+        "元/吨": 1
+      }
+    },
+    {
+      "type": "number",
+      "paths": {
+        "web": "inventory.value",
+        "api": "stock.value",
+        "mcp": "get_inventory.value"
+      },
+      "units": {
+        "web": "inventory.unit",
+        "api": "stock.unit",
+        "mcp": "get_inventory.unit"
+      },
+      "factors": {
+        "吨": 1
+      }
+    },
+    {
+      "type": "number",
+      "paths": {
+        "web": "shipment.value",
+        "api": "out.value",
+        "mcp": "get_shipment.value"
+      },
+      "units": {
+        "web": "shipment.unit",
+        "api": "out.unit",
+        "mcp": "get_shipment.unit"
+      },
+      "factors": {
+        "吨": 1
+      }
+    },
+    {
+      "type": "number",
+      "paths": {
+        "web": "arrival.value",
+        "api": "in.value",
+        "mcp": "get_arrival.value"
+      },
+      "units": {
+        "web": "arrival.unit",
+        "api": "in.unit",
+        "mcp": "get_arrival.unit"
+      },
+      "factors": {
+        "吨": 1
+      }
+    },
+    {
+      "type": "number",
+      "paths": {
+        "web": "net.value",
+        "api": "net.value",
+        "mcp": "compare_indicators.net"
+      },
+      "units": {
+        "web": "net.unit",
+        "api": "net.unit",
+        "mcp": "compare_indicators.unit"
+      },
+      "factors": {
+        "吨": 1
+      }
+    }
+  ]
+}
