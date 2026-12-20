@@ -1,0 +1,13 @@
+{
+  "name": "mcp-server-test-independent-sdk-check",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test test.mjs",
+    "audit:fixture": "node run.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3"
+  }
+}

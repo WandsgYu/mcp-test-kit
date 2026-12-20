@@ -51,3 +51,7 @@ node mcptest.mjs retest web/retest/faulty.json web/retest/restored.json --en --o
 [Scheduled runs](monitor/README.md) · [Trend reports](regression/README.md) · [Result channel comparison](channels/README.md) · [WorkBuddy pagination](workbuddy/calls/README.md)
 
 [GitHub Action for approved plans](github_action/README.md) · [Anonymous catalog replay on macOS](client_lab/PAGES.md)
+
+[Export offline HTML](docs/cli.md#share-an-offline-report) with `node mcptest.mjs render web/retest/faulty.json --en --anonymous --out report.html`. Add `--before web/retest/normal.json` to show regressions.
+
+[Reproduce paged output validation with the TypeScript SDK](independent_eval/README.md) or [check saved results against all catalog pages](schema_guard/README.md). Each optional tool has its own locked dependencies.

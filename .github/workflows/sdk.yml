@@ -1,0 +1,33 @@
+name: MCP SDK output validation across pages
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixture:
+    if: github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --prefix independent_eval --ignore-scripts --no-fund --no-audit
+      - run: node independent_eval/run.mjs
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: sdk-${{ matrix.os }}
+          path: independent_eval/runs/*/round-*.json
+          if-no-files-found: error
+          retention-days: 3
+      - run: npm ci --prefix schema_guard --ignore-scripts --no-fund --no-audit
+      - run: node --test schema_guard/test.mjs

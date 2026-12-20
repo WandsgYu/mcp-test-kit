@@ -38,6 +38,7 @@ Design and run approved cases
   run --config PLAN.json                  Business checks only, same options as test
   monitor --config PLAN.json --count N --interval SECONDS --max-calls N --out NEW_DIR
   trend --out NEW_DIR REPORT.json ...     Group runs by plan and measure recoveries
+  render REPORT.json --out FILE.html [--before BASE.json] [--en] [--anonymous]
   channels [RESULT.json]                  Compare result text and structuredContent
   history [--json]                        List managed runs
   report --run-id ID [--fix]              Print a saved report
@@ -301,6 +302,14 @@ async function main([action,...args]) {
   switch(action) {
     case 'doctor':return doctor(parsed(args,[],['json']).json)
     case 'demo':return demo(args)
+    case 'render':{
+      const opts=parsed(args.slice(1),['out','before'],['en','anonymous'])
+      if(opts.before)opts.before=JSON.parse(read(opts.before))
+      check(args[0] && opts.out?.endsWith('.html'),'Use render REPORT.json --out NEW_FILE.html')
+      const {html}=await import('./web/business/report.mjs')
+      write(opts.out,html(JSON.parse(read(args[0])),opts))
+      return 0
+    }
     case 'trend':return dispatch('regression/cli.mjs',args,cleanEnv())
     case 'channels':return dispatch('channels/cli.mjs',args,cleanEnv())
     case 'monitor':{

@@ -1,0 +1,66 @@
+{
+  "format": "mcp-schema-guard/1",
+  "source": "RAW_PAGES",
+  "pageCount": 2,
+  "tools": 2,
+  "contracts": [
+    {
+      "toolIndex": 1,
+      "page": 1,
+      "contract": "READY",
+      "dialect": "2020-12"
+    },
+    {
+      "toolIndex": 2,
+      "page": 2,
+      "contract": "READY",
+      "dialect": "2020-12"
+    }
+  ],
+  "counts": {
+    "PASS": 2,
+    "FAIL": 3,
+    "INCONCLUSIVE": 0
+  },
+  "results": [
+    {
+      "call": 1,
+      "toolIndex": 1,
+      "page": 1,
+      "status": "PASS",
+      "code": "VALID"
+    },
+    {
+      "call": 2,
+      "toolIndex": 2,
+      "page": 2,
+      "status": "PASS",
+      "code": "VALID"
+    },
+    {
+      "call": 3,
+      "toolIndex": 1,
+      "page": 1,
+      "status": "FAIL",
+      "code": "SCHEMA_MISMATCH",
+      "keyword": "type",
+      "depth": 1
+    },
+    {
+      "call": 4,
+      "toolIndex": 2,
+      "page": 2,
+      "status": "FAIL",
+      "code": "SCHEMA_MISMATCH",
+      "keyword": "type",
+      "depth": 3
+    },
+    {
+      "call": 5,
+      "toolIndex": 1,
+      "page": 1,
+      "status": "FAIL",
+      "code": "TOOL_ERROR"
+    }
+  ]
+}

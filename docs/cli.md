@@ -130,3 +130,14 @@ node mcptest.mjs channels result.json
 ```
 
 channels 接收工具响应的 result 对象。相同、不同、输入错误和无法直接比较分别返回 0、1、2、3。
+
+## Share an offline report
+
+Generate a self-contained HTML file from a business run. The second command compares completed runs from the same plan. Choose a fresh output path each time.
+
+```sh
+node mcptest.mjs render web/retest/faulty.json --out run.html --en
+node mcptest.mjs render web/retest/restored.json --before web/retest/faulty.json --out fixed.html --anonymous
+```
+
+Open the file locally and expand any row to see its checks and JSON references. The file contains no scripts, external assets, arguments, endpoint or returned values. By default it includes case IDs, tool names, paths, plan hash and run ID. Use `--anonymous` to replace those names with ordinal labels and omit both identifiers. Dates, durations, protocol, counts and status codes remain visible. Review the file before sharing it.

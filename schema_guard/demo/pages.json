@@ -1,0 +1,33 @@
+[
+  {
+    "tools": [
+      {
+        "name": "get_inventory",
+        "outputSchema": {
+          "type": "object",
+          "required": ["date", "value", "unit"],
+          "properties": {
+            "date": {"type": "string", "format": "date"},
+            "value": {"type": "number", "minimum": 0},
+            "unit": {"type": "string", "enum": ["吨"]}
+          }
+        }
+      }
+    ],
+    "nextCursor": "page-2"
+  },
+  {
+    "tools": [
+      {
+        "name": "get_indicator_history",
+        "outputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "$defs": {"point": {"type":"object","required":["value"],"properties":{"value":{"type":"number"}}}},
+          "required": ["prices"],
+          "properties": {"prices":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/point"}}}
+        }
+      }
+    ]
+  }
+]
