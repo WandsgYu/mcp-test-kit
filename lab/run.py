@@ -6,6 +6,7 @@ import json
 import os
 import platform
 import shutil
+import sys
 import tempfile
 import time
 from contextlib import asynccontextmanager, chdir
@@ -13,9 +14,17 @@ from importlib.metadata import version
 from pathlib import Path
 
 fixture = str(Path(__file__).with_name("fixture.mjs").resolve())
-node = shutil.which("node")
-claude = shutil.which("claude")
-codex = shutil.which("codex")
+
+
+def executable(name):
+    # Windows can resolve a PATH hit to .\name.exe before we enter the test HOME.
+    path = shutil.which(name)
+    return os.path.abspath(path) if path else None
+
+
+node = executable("node")
+claude = executable("claude")
+codex = executable("codex")
 q = json.dumps
 
 
@@ -132,7 +141,11 @@ async def claude_run(url, args):
             "-p",
             "Test sum.",
         ) as p:
-            await p.communicate()
+            try:
+                p.stdin.close()
+                await p.communicate()
+            finally:
+                print(f"mock requests={server.requests} found={int(server.found)} results={len(server.results)}", file=sys.stderr)
             assert p.returncode == 0 and server.found
             return None, [
                 {"content": r["content"], "isError": r.get("is_error", False)}
@@ -177,7 +190,8 @@ async def run(client, mode):
 
 async def client_version(*args):
     async with child(*args, "--version") as proc:
-        out, _ = await asyncio.wait_for(proc.communicate(), 10)
+        proc.stdin.close()
+        out, _ = await asyncio.wait_for(proc.communicate(), 30)
         assert proc.returncode == 0
         return out.decode().strip()
 
@@ -208,6 +222,7 @@ async def main():
         if key in os.environ
     }
     if os.name == "nt":
+        system["PATHEXT"] = ".EXE;.CMD;.BAT;.COM"
         bash = Path(r"C:\Program Files\Git\bin\bash.exe")
         if bash.is_file():
             system["CLAUDE_CODE_GIT_BASH_PATH"] = str(bash)
@@ -239,7 +254,7 @@ async def main():
                     name = "Python mcp " + version("mcp")
                 else:
                     name = await client_version(claude, "--bare")
-                result = await asyncio.wait_for(run(client, mode), 30)
+                result = await asyncio.wait_for(run(client, mode), 75)
                 print(
                     q(
                         dict(

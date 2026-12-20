@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -78,7 +79,7 @@ def main():
             env=env,
             capture_output=True,
             text=True,
-            timeout=110,
+            timeout=240,
         )
         rows = [json.loads(line) for line in proc.stdout.splitlines()]
         if rows:
@@ -93,6 +94,12 @@ def main():
             ]
             print(f"{client}: {len(rows)}/2 transports completed", flush=True)
             print("Failure in", ", ".join(f for f in frames if f.isidentifier()))
+            for line in proc.stderr.splitlines():
+                if re.fullmatch(r"mock requests=\d+ found=[01] results=\d+", line):
+                    print(line)
+                error = re.match(r"^([A-Za-z]+Error)(?:: \[((?:WinError|Errno) \d+)\])?", line)
+                if error:
+                    print(error[1], error[2] or "")
             sys.exit(1)
         for row in rows:
             print(

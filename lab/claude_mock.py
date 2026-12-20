@@ -3,7 +3,7 @@
 import json
 import threading
 from contextlib import contextmanager
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -15,6 +15,7 @@ class Handler(BaseHTTPRequestHandler):
         if not self.path.startswith("/v1/messages?") and self.path != "/v1/messages":
             self.send_error(404)
             return
+        self.server.requests += 1
         results = [
             block
             for m in data["messages"]
@@ -76,7 +77,8 @@ class Handler(BaseHTTPRequestHandler):
 
 @contextmanager
 def scripted_model():
-    with HTTPServer(("127.0.0.1", 0), Handler) as server:
+    with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
+        server.requests = 0
         server.results = []
         server.found = False
         thread = threading.Thread(target=server.serve_forever, daemon=True)

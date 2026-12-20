@@ -12,7 +12,7 @@
 
 ## 本地复跑
 
-在独立工作目录中执行，脚本会替换当前目录下同名的 evidence 文件。需要 Node 24 和 Python 3.12。
+在独立工作目录中执行，脚本会替换当前目录下同名的 evidence 文件。需要 Node 24 和 Python 3.13。
 
 ```sh
 python -m pip install --only-binary=:all: mcp==1.30.0
