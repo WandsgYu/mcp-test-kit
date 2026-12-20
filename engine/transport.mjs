@@ -90,10 +90,14 @@ export function stdio(command) {
   }
 }
 
-export function http({ url, token, transport }) {
+export function http({ url, token, transport, header }) {
   const legacy = transport === 'sse'
   const headers = { Accept: 'application/json, text/event-stream' }
   if (token) headers.Authorization = 'Bearer ' + token
+  if (header) {
+    check(/^x-[a-z0-9-]+$/i.test(header.name) && !/^x-(forwarded|real-ip|http-method)/i.test(header.name), 'HEADER')
+    headers[header.name] = header.value
+  }
   const controller = new AbortController()
   let stream, endpoint = url
   async function request(target, method, message, signal = controller.signal) {
@@ -105,7 +109,16 @@ export function http({ url, token, transport }) {
     })
     if (!res.ok) {
       await res.body?.cancel()
-      throw new Failure('HTTP_' + res.status)
+      const error = new Failure('HTTP_' + res.status)
+      if (res.status === 401 || res.status === 403) {
+        const value = res.headers.get('www-authenticate') ?? ''
+        error.auth = {
+          status: res.status === 401 ? 'AUTHENTICATION_REQUIRED' : 'ACCESS_DENIED',
+          scheme: /^Bearer\b/i.test(value) ? 'Bearer' : /^Basic\b/i.test(value) ? 'Basic' : 'unknown',
+          resourceMetadataAdvertised: /\bresource_metadata\s*=/i.test(value)
+        }
+      }
+      throw error
     }
     return res
   }

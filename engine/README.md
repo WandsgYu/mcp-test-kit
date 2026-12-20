@@ -48,3 +48,40 @@ node --test engine/test/*.test.mjs tests/browser-probe.test.mjs
 ```
 
 The suite uses loopback servers and subprocesses. Protocol references include the MCP [transport rules](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports), [lifecycle](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle) and [tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools).
+
+## Capture and compare releases
+
+Capture each catalog on the same machine and with the same authorization scope. The commands below run against the included synthetic copper market. Choose unused file prefixes.
+
+```sh
+node engine/cli.mjs inspect --out base -- node acceptance/server.mjs
+node engine/cli.mjs inspect --out candidate -- node acceptance/server.mjs --faulty
+node engine/cli.mjs diff base.json candidate.json --out changes
+```
+
+These commands produce three files per prefix. The JSON snapshot stores the negotiated version, server metadata, instructions, capabilities, paginated catalog entries, annotations, definition hashes, timings and quality findings. Markdown gives a short review. The `.Fix.md` file points to JSON evidence and suggests regression checks. The demo comparison flags the server version and a short description. Run `node acceptance/run.mjs compare` to exercise the business logic.
+
+Inspection only lists declared tools, resources, resource templates and prompts. It does not invoke tools, fetch resources or expand prompts. Pagination records counts and page numbers. Raw cursors are omitted. Each collection allows up to 100 pages and 10,000 entries. Missing optional capabilities are valid. Duplicate tool names and malformed tool schemas fail inspection. Schema checks cover object roots, type declarations, property schemas, required lists, enumeration shape, items and logical branches. References, patterns, dialect-specific keywords and validator semantics need separate conformance tests. Naming, short or repeated descriptions, undocumented parameters and missing output definitions produce advisory findings.
+
+For a private endpoint, set a short-lived credential in a secret store. Select either bearer authentication or a custom X-prefixed header. Credentials require HTTPS or loopback.
+
+```sh
+node engine/cli.mjs inspect --token-env MCP_TOKEN --out remote https://example.org/mcp
+node engine/cli.mjs inspect --header-env X-API-Key:MCP_KEY --json https://example.org/mcp
+```
+
+HTTP 401 and 403 reports include the challenge scheme when recognized and whether resource metadata was advertised. The client does not follow authentication URLs. Snapshots mask supplied HTTP credential values, common secret fields, bearer strings and URL query values. Sensitive parameter definitions retain their type only. Arbitrary server prose, internal resource paths, annotations and schemas can contain confidential material. Keep snapshots private, inspect them before sharing, and treat all server metadata as untrusted data. Hashes cover sanitized entries. Avoid using query strings for identity since masking can make two resources indistinguishable.
+
+### CI policy
+
+| Change | Classification |
+| --- | --- |
+| Removed tool, resource, template, prompt or capability | Breaking |
+| New required input, narrower input type, tighter range or smaller input enum | Breaking |
+| Output loses a guaranteed field or allows values outside the old type or enum | Breaking |
+| New catalog entry, widened input range or narrowed output enum | Compatible |
+| Description, annotations, protocol, identity, complex schema constraints | Review |
+
+Diff uses a conservative field-level comparison. It counts changed fields, with an added required property potentially affecting both the declaration and required list. A comparison can miss interactions between constraints. Review recommendations include server identity changes and complex keywords. Timing shows two observations in milliseconds and does not gate a release.
+
+Inspect exits 1 on transport or structural failure. Diff exits 1 for breaking changes, 0 for compatible or review-only changes, and 2 for unreadable files, incomplete snapshots or duplicate identifiers. Use `--json` to inspect `counts.review` in stricter pipelines.

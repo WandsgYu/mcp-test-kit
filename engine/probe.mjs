@@ -1,9 +1,9 @@
 import { createHash } from 'node:crypto'
 import { check, Failure, http, stdio } from './transport.mjs'
 
-const versions = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05']
+export const versions = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05']
 const object = x => !!x && typeof x === 'object' && !Array.isArray(x)
-const hints = {
+export const hints = {
   HTTP_401: 'Supply a valid bearer token via --token-env.',
   HTTP_403: 'Check token scopes, endpoint permissions and network allowlists.',
   HTTP_404: 'Check the MCP path and session lifetime.',
@@ -35,7 +35,7 @@ const hints = {
   ASSERTION: 'Check the expected substring against the returned text blocks.',
   'RPC_-32602': 'Check the arguments against the tool input schema.'
 }
-function fingerprint(schema) {
+export function fingerprint(schema) {
   const sorted = JSON.stringify(schema, (_, v) => object(v)
     ? Object.fromEntries(Object.keys(v).sort().map(k => [k, v[k]])) : v)
   return createHash('sha256').update(sorted).digest('hex')
@@ -65,6 +65,7 @@ export async function probe(options) {
       entry.ok = true
       return result
     } catch (err) {
+      if (err.auth) report.auth = err.auth
       entry.code = err instanceof Failure ? err.message : 'CONNECTION'
       entry.fix = hints[entry.code] ?? (entry.code.startsWith('HTTP_')
         ? 'Inspect endpoint and gateway logs for this HTTP status.'
