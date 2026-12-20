@@ -1,0 +1,9 @@
+{
+  "name": "client-catalog-lab",
+  "private": true,
+  "scripts": {"test": "node --test *.test.mjs"},
+  "dependencies": {
+    "@earendil-works/pi-coding-agent": "1.10.0",
+    "@tencent-ai/codebuddy-code": "2.191.3"
+  }
+}
