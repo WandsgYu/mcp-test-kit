@@ -29,3 +29,9 @@
 5. 检查六行 JSONL 中的 declared、events、calls 和 missing。终态 success 表示 CLI 正常结束，业务覆盖率以 coverage 为准。脚本断言当前版本的实测行为；升级后若出现新的游标请求，应比较新旧记录并更新基线。
 
 [手动工作流模板](ci.yml) 供公开仓库审核后放入 .github/workflows。覆盖标准 macOS、Ubuntu、Windows 托管环境。Windows 与 Linux 入口检查 [GitHub 托管环境变量](https://docs.github.com/en/actions/reference/workflows-and-actions/variables)，只在临时托管机运行。macOS 原有系统沙盒继续生效。每台机器独立安装锁定版本，CLI 子进程仅接收指定的临时路径、系统运行参数与禁用遥测、自动更新和跨模型调度的设置。模型、夹具仅监听 127.0.0.1。Linux 和 Windows 未限制操作系统外联。每组保存筛选后的合成记录，不上传原始会话；断言失败后继续下一组并返回非零状态。
+
+### 三系统复现
+
+[工作流 50685183331](https://github.com/WandsgYu/mcp-test-kit/actions/runs/50685183331) · [18 组完整实验](matrix.jsonl)
+
+2026-12-21，Windows、macOS、Ubuntu 各运行两种传输与三种目录顺序。十二个分页会话各调用四个工具，六个单页会话各调用八个，共 96 次业务调用。每个会话均只请求一次 tools/list。检查点包括模型接口收到的可用工具列表、发往服务的工具调用、工具结果回传和断言。脚本提供模型指令。CI 成功代表该版本的行为与这套对照实验相符。
