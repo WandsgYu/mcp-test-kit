@@ -38,3 +38,11 @@ node run.mjs
 安装阶段需要 npm 公共注册表。测试只启动仓库内的 [合成铜市场](../acceptance/server.mjs)，根据 [网页样本](../monitor/example/plan.json) 取三个固定工具、参数和断言，忽略样本中的公网地址。HTTP 使用新建子进程的 127.0.0.1 随机端口，仅允许访问这个地址，禁止重定向。启动器不接收客户地址、命令或凭证。
 
 `node --test test.mjs` 会实跑一轮并检查三份归档。每次 `node run.mjs` 创建新的 `runs/<UUID>/`，按轮保存 JSON。除调用耗时和运行元数据外，对照三轮结果是否一致。升级依赖时，若行为改变，程序会在写入当轮记录后停止。请对比实际变化再更新预期。
+
+## Three-system reproduction
+
+[GitHub Actions 50688983310](https://github.com/WandsgYu/mcp-test-kit/actions/runs/50688983310) ran commit b5557d2 on Node 24.24.0. Each runner executed three rounds over stdio and Streamable HTTP. All 18 faulty sequences produced the same reject → return → reject pattern. The workflows exercised 396 tool calls across normal and fault modes, plus 72 legacy handshake cases.
+
+[Windows x64](ci/windows/) · [macOS arm64](ci/macos/) · [Ubuntu x64](ci/ubuntu/)
+
+Run `node independent_eval/ci/verify.mjs` at the repository root to check the archived results, plan and fixture hashes. This check needs no packages or network.
