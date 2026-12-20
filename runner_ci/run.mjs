@@ -31,11 +31,13 @@ export function hosted(env){
     env.GITHUB_REF==='refs/heads/main'&&env.GITHUB_REPOSITORY===fixedRepo&&env.GITHUB_WORKFLOW==='Public copper client regression'
 }
 
-// Windows/Linux are limited to ephemeral GitHub-hosted runners, without a host sandbox.
+// Hosted macOS Pi 1.10.0 exits with SIGSEGV even on --version under sandbox-exec.
+// Only the fixed public workflow uses fresh temp homes on ephemeral workers.
+// Local rehearsals and the customer CLI always keep the macOS sandbox.
 // Configuration and workspace are fresh and CLI processes receive an explicit environment.
-async function session(client,ports,remaining,fn){
-  if(mac)return isolate(client,ports,remaining,fn)
-  check(hosted(process.env)&&['win32','linux'].includes(process.platform),'HOSTED_ONLY')
+async function session(sandboxed,client,ports,remaining,fn){
+  if(sandboxed)return isolate(client,ports,remaining,fn)
+  check(hosted(process.env)&&['win32','linux','darwin'].includes(process.platform),'HOSTED_ONLY')
   const home=await mkdtemp(join(tmpdir(),'copper-cli-'))
   const cwd=join(home,'empty'),pi=client==='pi',config=join(home,pi?'.pi/agent':'.codebuddy')
   const entry=join(root,'client_lab/node_modules',pi?'@earendil-works/pi-coding-agent/dist/bundle/cli.js':'@tencent-ai/codebuddy-code/bin/codebuddy')
@@ -107,11 +109,12 @@ export function compare(report){
 
 async function exercise(client,layout,approved,localUrl){
   const started=performance.now()
+  const sandboxed=mac&&(!!localUrl||client!=='pi')
   const plan=structuredClone(approved)
   if(localUrl)plan.endpoint=localUrl
   const report={format:'public-copper-clients/1',origin:localUrl?'local-fixture':'public-https',planHash:hash,
     client,layout,proxy:'loopback-streamable-http',driver:'scripted-local-sse',inference:false,
-    isolation:mac?'sandbox-exec':'hosted-temp-home',startedAt:new Date().toISOString(),os:process.platform,release:release(),
+    isolation:sandboxed?'sandbox-exec':'hosted-temp-home',startedAt:new Date().toISOString(),os:process.platform,release:release(),
     arch:process.arch,node:process.version,completed:false,clientPages:0,firstTurnTools:null,requests:0,scans:[],
     results:plan.cases.map(c=>({id:c.id,tool:c.tool,visible:null,attempted:false,code:'BLOCKED'}))}
   const remaining=()=>{
@@ -150,7 +153,7 @@ async function exercise(client,layout,approved,localUrl){
       }
       chunks(res,next)
     }))
-    await session(client,[mcp.port,model.port],remaining,async sandbox=>{
+    await session(sandboxed,client,[mcp.port,model.port],remaining,async sandbox=>{
       report.version=sandbox.version
       active=true
       gate=guard(plan,undefined,()=>{
