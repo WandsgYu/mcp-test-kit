@@ -1,0 +1,38 @@
+name: Approved synthetic MCP plan
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  check:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.repository == 'WandsgYu/mcp-test-kit' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/main' &&
+      github.event.repository.default_branch == 'main'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - name: Read exactly the public dispatch commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q .
+          git -c credential.helper= fetch -q --no-tags --depth=1 https://github.com/WandsgYu/mcp-test-kit.git "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node -e 'if (Number(process.versions.node.split(".")[0]) < 22) process.exit(1)'
+          endpoint="$(cat github_action/smoke-endpoint.txt)"
+          echo "::add-mask::$endpoint"
+          printf 'SYNTHETIC_ENDPOINT=%s\n' "$endpoint" >> "$GITHUB_ENV"
+      - name: Check the three public synthetic cases
+        uses: ./
+        with:
+          plan: monitor/example/plan.json
+          allowed-endpoint: ${{ env.SYNTHETIC_ENDPOINT }}
+          plan-sha256: "126b8635246accd0395dfd39ae25f04a266c2d31e0a23ca491c1e38753f58d69"
+          auth: none

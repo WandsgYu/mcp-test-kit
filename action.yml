@@ -1,0 +1,54 @@
+name: "MCP Server Test"
+description: "Run a reviewed, bound MCP read-only plan and publish aggregate counts only."
+inputs:
+  plan:
+    description: "Workspace-relative JSON plan path, with no symlinks."
+    required: true
+  allowed-endpoint:
+    description: "Independently reviewed exact HTTPS endpoint. Use a protected environment secret."
+    required: true
+  plan-sha256:
+    description: "Approved canonical plan SHA-256 from the offline digest command."
+    required: true
+  auth:
+    description: "Use bearer (default) with MCP_TEST_BEARER, or explicitly select none."
+    required: false
+    default: "bearer"
+outputs:
+  status:
+    description: "PASS, FAIL, INCOMPLETE or REFUSED."
+    value: ${{ steps.check.outputs.status }}
+  passed:
+    description: "Passing cases."
+    value: ${{ steps.check.outputs.passed }}
+  failed:
+    description: "Failed cases."
+    value: ${{ steps.check.outputs.failed }}
+  blocked:
+    description: "Blocked cases."
+    value: ${{ steps.check.outputs.blocked }}
+  errors:
+    description: "Execution errors."
+    value: ${{ steps.check.outputs.errors }}
+  calls:
+    description: "Attempted business calls."
+    value: ${{ steps.check.outputs.calls }}
+runs:
+  using: "composite"
+  steps:
+    - name: Check authorization and run approved cases
+      id: check
+      shell: bash
+      env:
+        MCP_EVENT: ${{ github.event_name }}
+        MCP_REF: ${{ github.ref }}
+        MCP_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        MCP_PLAN_PATH: ${{ inputs.plan }}
+        MCP_ALLOWED_ENDPOINT: ${{ inputs.allowed-endpoint }}
+        MCP_PLAN_SHA256: ${{ inputs.plan-sha256 }}
+        MCP_AUTH_MODE: ${{ inputs.auth }}
+        NODE_OPTIONS: ""
+        NODE_DEBUG: ""
+        NODE_DEBUG_NATIVE: ""
+        BASH_ENV: ""
+      run: node "$GITHUB_ACTION_PATH/github_action/run.mjs"
