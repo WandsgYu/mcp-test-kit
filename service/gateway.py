@@ -3,6 +3,8 @@
 import http.client
 import json
 import secrets
+import ssl
+import time
 import threading
 from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -138,11 +140,13 @@ class State:
             if u.scheme == "https"
             else http.client.HTTPConnection
         )
+        started = time.monotonic()
         conn = transport(u.hostname, u.port, timeout=12)
         try:
             conn.request("POST", u.path or "/", body, headers)
             response = conn.getresponse()
-            self.events.append({"method": method, "status": response.status})
+            self.events.append({"method": method, "status": response.status,
+                                "headers_ms": round((time.monotonic()-started)*1000)})
             if not 200 <= response.status < 300:
                 if method in {"initialize", "tools/list", "tools/call"}:
                     self.problem = f"http_{response.status}"
@@ -212,6 +216,7 @@ class Handler(BaseHTTPRequestHandler):
             or self.headers.get("Host") != f"127.0.0.1:{self.server.server_port}"
         ):
             return self.send(403)
+        msg = None
         try:
             size = int(self.headers.get("Content-Length", "-1"))
             if not 0 < size <= LIMIT:
@@ -223,8 +228,23 @@ class Handler(BaseHTTPRequestHandler):
         except PermissionError:
             state.problem = "blocked_request"
             self.send(403)
-        except Exception:
-            state.problem = "transport_or_format"
+        except Exception as error:
+            if isinstance(error, ssl.SSLCertVerificationError):
+                kind = "certificate"
+            elif isinstance(error, ssl.SSLError):
+                kind = "tls"
+            elif isinstance(error, TimeoutError):
+                kind = "timeout"
+            elif isinstance(error, OSError):
+                kind = "network"
+            elif isinstance(error, (ValueError, TypeError, KeyError, AttributeError)):
+                kind = "format"
+            else:
+                kind = "transport_or_format"
+            method = msg.get("method") if isinstance(msg, dict) else None
+            safe = method if isinstance(method,str) and method in DISCOVERY | {"tools/call"} else "invalid"
+            state.events.append({"method": safe, "error": kind})
+            state.problem = kind
             self.send(502)
 
 
