@@ -1,0 +1,40 @@
+name: WorkBuddy Code CLI discovery
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  discovery:
+    if: github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install pinned Tencent CLI
+        working-directory: workbuddy
+        run: npm ci --omit=optional --ignore-scripts --no-audit --no-fund
+      - name: Record stdio and Streamable HTTP separately
+        shell: bash
+        run: |
+          set -eo pipefail
+          node workbuddy/ci/check.mjs | tee workbuddy/ci/discovery.jsonl
+      - name: Preserve results
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: workbuddy-code-${{ matrix.os }}
+          path: workbuddy/ci/discovery.jsonl
+          retention-days: 7
+          if-no-files-found: warn
