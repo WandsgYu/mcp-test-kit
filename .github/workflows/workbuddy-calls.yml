@@ -1,0 +1,55 @@
+name: WorkBuddy Code CLI pagination
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  copper:
+    if: github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install pinned Code CLI for temporary hosted runner
+        if: runner.os != 'macOS'
+        working-directory: workbuddy
+        run: npm ci --omit=optional --ignore-scripts --no-audit --no-fund
+      - name: Run six isolated cases with local scripted model
+        shell: bash
+        env:
+          WB_PUBLIC_CI: 'true'
+          DISABLE_TELEMETRY: '1'
+          DISABLE_AUTOUPDATER: '1'
+        run: |
+          set -euo pipefail
+          runtime="$(command -v node)"
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            test -x /usr/bin/sandbox-exec
+            sandbox_dir="$(mktemp -d /private/tmp/wb-ci.XXXXXXXX)"
+            trap 'rm -rf "$sandbox_dir"' EXIT
+            cp "$runtime" "$sandbox_dir/node"
+            runtime="$sandbox_dir/node"
+            export TMPDIR="$sandbox_dir"
+          fi
+          "$runtime" workbuddy/calls/check.mjs | tee workbuddy/calls/discovery.jsonl
+          test "$(wc -l < workbuddy/calls/discovery.jsonl)" -eq 6
+      - name: Save synthetic reports
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: workbuddy-code-copper-${{ matrix.os }}
+          path: workbuddy/calls/discovery.jsonl
+          retention-days: 7
+          if-no-files-found: warn
