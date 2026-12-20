@@ -1,0 +1,1081 @@
+{
+  "format": "mcp-regression/1",
+  "runs": 3,
+  "duplicates": 0,
+  "methods": {
+    "time": "UTC",
+    "latency": "PASS and FAIL responses excluding timeout",
+    "p95": "nearest rank, n >= 20",
+    "version": "protocol + observed case definition hashes",
+    "intermittent": "two failure episodes separated by a pass under one continuous case definition"
+  },
+  "groups": [
+    {
+      "id": "P01",
+      "planRef": "20187964b304",
+      "history": [
+        {
+          "run": "R01",
+          "at": "2026-12-20T21:22:27.079Z",
+          "version": "V01",
+          "complete": true,
+          "counts": {
+            "PASS": 10,
+            "FAIL": 0,
+            "ERROR": 0,
+            "BLOCKED": 0
+          },
+          "latencyMs": {
+            "n": 10,
+            "timeouts": 0,
+            "min": 0.43,
+            "median": 0.645,
+            "p95": null,
+            "max": 1.41
+          }
+        },
+        {
+          "run": "R02",
+          "at": "2026-12-20T21:22:27.224Z",
+          "version": "V02",
+          "complete": true,
+          "counts": {
+            "PASS": 5,
+            "FAIL": 5,
+            "ERROR": 0,
+            "BLOCKED": 0
+          },
+          "latencyMs": {
+            "n": 9,
+            "timeouts": 1,
+            "min": 0.34,
+            "median": 0.67,
+            "p95": null,
+            "max": 0.95
+          }
+        },
+        {
+          "run": "R03",
+          "at": "2026-12-20T21:22:28.118Z",
+          "version": "V01",
+          "complete": true,
+          "counts": {
+            "PASS": 10,
+            "FAIL": 0,
+            "ERROR": 0,
+            "BLOCKED": 0
+          },
+          "latencyMs": {
+            "n": 10,
+            "timeouts": 0,
+            "min": 0.31,
+            "median": 0.63,
+            "p95": null,
+            "max": 1.03
+          }
+        }
+      ],
+      "versions": [
+        {
+          "version": "V01",
+          "protocol": "2025-11-25",
+          "runs": [
+            "R01",
+            "R03"
+          ],
+          "counts": {
+            "PASS": 20,
+            "FAIL": 0,
+            "ERROR": 0,
+            "BLOCKED": 0
+          },
+          "latencyMs": {
+            "n": 20,
+            "timeouts": 0,
+            "min": 0.31,
+            "median": 0.63,
+            "p95": 1.03,
+            "max": 1.41
+          }
+        },
+        {
+          "version": "V02",
+          "protocol": "2025-11-25",
+          "runs": [
+            "R02"
+          ],
+          "counts": {
+            "PASS": 5,
+            "FAIL": 5,
+            "ERROR": 0,
+            "BLOCKED": 0
+          },
+          "latencyMs": {
+            "n": 9,
+            "timeouts": 1,
+            "min": 0.34,
+            "median": 0.67,
+            "p95": null,
+            "max": 0.95
+          }
+        }
+      ],
+      "cases": [
+        {
+          "id": "C01",
+          "tool": "T01",
+          "state": "RECOVERED",
+          "consecutiveFailures": 0,
+          "firstRegression": "R02",
+          "regressions": [
+            "R02"
+          ],
+          "recoveries": [
+            "R03"
+          ],
+          "intermittent": false,
+          "counts": {
+            "PASS": 2,
+            "FAIL": 1,
+            "ERROR": 0,
+            "BLOCKED": 0
+          },
+          "latencyMs": {
+            "n": 3,
+            "timeouts": 0,
+            "min": 0.73,
+            "median": 0.78,
+            "p95": null,
+            "max": 1.03
+          },
+          "byVersion": [
+            {
+              "version": "V01",
+              "state": "PASS_WITHOUT_BASELINE",
+              "consecutiveFailures": 0,
+              "firstRegression": null,
+              "regressions": [],
+              "recoveries": [],
+              "intermittent": false,
+              "counts": {
+                "PASS": 2,
+                "FAIL": 0,
+                "ERROR": 0,
+                "BLOCKED": 0
+              },
+              "latencyMs": {
+                "n": 2,
+                "timeouts": 0,
+                "min": 0.78,
+                "median": 0.905,
+                "p95": null,
+                "max": 1.03
+              }
+            },
+            {
+              "version": "V02",
+              "state": "FAIL_WITHOUT_BASELINE",
+              "consecutiveFailures": 1,
+              "firstRegression": null,
+              "regressions": [],
+              "recoveries": [],
+              "intermittent": false,
+              "counts": {
+                "PASS": 0,
+                "FAIL": 1,
+                "ERROR": 0,
+                "BLOCKED": 0
+              },
+              "latencyMs": {
+                "n": 1,
+                "timeouts": 0,
+                "min": 0.73,
+                "median": 0.73,
+                "p95": null,
+                "max": 0.73
+              }
+            }
+          ],
+          "history": [
+            {
+              "run": "R01",
+              "status": "PASS",
+              "timeout": false,
+              "definition": "D01"
+            },
+            {
+              "run": "R02",
+              "status": "FAIL",
+              "timeout": false,
+              "definition": "D01"
+            },
+            {
+              "run": "R03",
+              "status": "PASS",
+              "timeout": false,
+              "definition": "D01"
+            }
+          ]
+        },
+        {
+          "id": "C02",
+          "tool": "T02",
+          "state": "RECOVERED",
+          "consecutiveFailures": 0,
+          "firstRegression": "R02",
+          "regressions": [
+            "R02"
+          ],
+          "recoveries": [
+            "R03"
+          ],
+          "intermittent": false,
+          "counts": {
+            "PASS": 2,
+            "FAIL": 1,
+            "ERROR": 0,
+            "BLOCKED": 0
+          },
+          "latencyMs": {
+            "n": 3,
+            "timeouts": 0,
+            "min": 0.67,
+            "median": 0.68,
+            "p95": null,
+            "max": 0.96
+          },
+          "byVersion": [
+            {
+              "version": "V01",
+              "state": "PASS_WITHOUT_BASELINE",
+              "consecutiveFailures": 0,
+              "firstRegression": null,
+              "regressions": [],
+              "recoveries": [],
+              "intermittent": false,
+              "counts": {
+                "PASS": 2,
+                "FAIL": 0,
+                "ERROR": 0,
+                "BLOCKED": 0
+              },
+              "latencyMs": {
+                "n": 2,
+                "timeouts": 0,
+                "min": 0.68,
+                "median": 0.82,
+                "p95": null,
+                "max": 0.96
+              }
+            },
+            {
+              "version": "V02",
+              "state": "FAIL_WITHOUT_BASELINE",
+              "consecutiveFailures": 1,
+              "firstRegression": null,
+              "regressions": [],
+              "recoveries": [],
+              "intermittent": false,
+              "counts": {
+                "PASS": 0,
+                "FAIL": 1,
+                "ERROR": 0,
+                "BLOCKED": 0
+              },
+              "latencyMs": {
+                "n": 1,
+                "timeouts": 0,
+                "min": 0.67,
+                "median": 0.67,
+                "p95": null,
+                "max": 0.67
+              }
+            }
+          ],
+          "history": [
+            {
+              "run": "R01",
+              "status": "PASS",
+              "timeout": false,
+              "definition": "D01"
+            },
+            {
+              "run": "R02",
+              "status": "FAIL",
+              "timeout": false,
+              "definition": "D01"
+            },
+            {
+              "run": "R03",
+              "status": "PASS",
+              "timeout": false,
+              "definition": "D01"
+            }
+          ]
+        },
+        {
+          "id": "C03",
+          "tool": "T03",
+          "state": "RECOVERED",
+          "consecutiveFailures": 0,
+          "firstRegression": "R02",
+          "regressions": [
+            "R02"
+          ],
+          "recoveries": [
+            "R03"
+          ],
+          "intermittent": false,
+          "counts": {
+            "PASS": 2,
+            "FAIL": 1,
+            "ERROR": 0,
+            "BLOCKED": 0
+          },
+          "latencyMs": {
+            "n": 3,
+            "timeouts": 0,
+            "min": 0.61,
+            "median": 0.62,
+            "p95": null,
+            "max": 0.65
+          },
+          "byVersion": [
+            {
+              "version": "V01",
+              "state": "PASS_WITHOUT_BASELINE",
+              "consecutiveFailures": 0,
+              "firstRegression": null,
+              "regressions": [],
+              "recoveries": [],
+              "intermittent": false,
+              "counts": {
+                "PASS": 2,
+                "FAIL": 0,
+                "ERROR": 0,
+                "BLOCKED": 0
+              },
+              "latencyMs": {
+                "n": 2,
+                "timeouts": 0,
+                "min": 0.61,
+                "median": 0.63,
+                "p95": null,
+                "max": 0.65
+              }
+            },
+            {
+              "version": "V02",
+              "state": "FAIL_WITHOUT_BASELINE",
+              "consecutiveFailures": 1,
+              "firstRegression": null,
+              "regressions": [],
+              "recoveries": [],
+              "intermittent": false,
+              "counts": {
+                "PASS": 0,
+                "FAIL": 1,
+                "ERROR": 0,
+                "BLOCKED": 0
+              },
+              "latencyMs": {
+                "n": 1,
+                "timeouts": 0,
+                "min": 0.62,
+                "median": 0.62,
+                "p95": null,
+                "max": 0.62
+              }
+            }
+          ],
+          "history": [
+            {
+              "run": "R01",
+              "status": "PASS",
+              "timeout": false,
+              "definition": "D01"
+            },
+            {
+              "run": "R02",
+              "status": "FAIL",
+              "timeout": false,
+              "definition": "D01"
+            },
+            {
+              "run": "R03",
+              "status": "PASS",
+              "timeout": false,
+              "definition": "D01"
+            }
+          ]
+        },
+        {
+          "id": "C04",
+          "tool": "T04",
+          "state": "RECOVERED",
+          "consecutiveFailures": 0,
+          "firstRegression": "R02",
+          "regressions": [
+            "R02"
+          ],
+          "recoveries": [
+            "R03"
+          ],
+          "intermittent": false,
+          "counts": {
+            "PASS": 2,
+            "FAIL": 1,
+            "ERROR": 0,
+            "BLOCKED": 0
+          },
+          "latencyMs": {
+            "n": 2,
+            "timeouts": 1,
+            "min": 0.58,
+            "median": 0.595,
+            "p95": null,
+            "max": 0.61
+          },
+          "byVersion": [
+            {
+              "version": "V01",
+              "state": "PASS_WITHOUT_BASELINE",
+              "consecutiveFailures": 0,
+              "firstRegression": null,
+              "regressions": [],
+              "recoveries": [],
+              "intermittent": false,
+              "counts": {
+                "PASS": 2,
+                "FAIL": 0,
+                "ERROR": 0,
+                "BLOCKED": 0
+              },
+              "latencyMs": {
+                "n": 2,
+                "timeouts": 0,
+                "min": 0.58,
+                "median": 0.595,
+                "p95": null,
+                "max": 0.61
+              }
+            },
+            {
+              "version": "V02",
+              "state": "FAIL_WITHOUT_BASELINE",
+              "consecutiveFailures": 1,
+              "firstRegression": null,
+              "regressions": [],
+              "recoveries": [],
+              "intermittent": false,
+              "counts": {
+                "PASS": 0,
+                "FAIL": 1,
+                "ERROR": 0,
+                "BLOCKED": 0
+              },
+              "latencyMs": {
+                "n": 0,
+                "timeouts": 1,
+                "min": null,
+                "median": null,
+                "p95": null,
+                "max": null
+              }
+            }
+          ],
+          "history": [
+            {
+              "run": "R01",
+              "status": "PASS",
+              "timeout": false,
+              "definition": "D01"
+            },
+            {
+              "run": "R02",
+              "status": "FAIL",
+              "timeout": true,
+              "definition": "D01"
+            },
+            {
+              "run": "R03",
+              "status": "PASS",
+              "timeout": false,
+              "definition": "D01"
+            }
+          ]
+        },
+        {
+          "id": "C05",
+          "tool": "T05",
+          "state": "RECOVERED",
+          "consecutiveFailures": 0,
+          "firstRegression": "R02",
+          "regressions": [
+            "R02"
+          ],
+          "recoveries": [
+            "R03"
+          ],
+          "intermittent": false,
+          "counts": {
+            "PASS": 2,
+            "FAIL": 1,
+            "ERROR": 0,
+            "BLOCKED": 0
+          },
+          "latencyMs": {
+            "n": 3,
+            "timeouts": 0,
+            "min": 0.8,
+            "median": 0.95,
+            "p95": null,
+            "max": 0.99
+          },
+          "byVersion": [
+            {
+              "version": "V01",
+              "state": "PASS_WITHOUT_BASELINE",
+              "consecutiveFailures": 0,
+              "firstRegression": null,
+              "regressions": [],
+              "recoveries": [],
+              "intermittent": false,
+              "counts": {
+                "PASS": 2,
+                "FAIL": 0,
+                "ERROR": 0,
+                "BLOCKED": 0
+              },
+              "latencyMs": {
+                "n": 2,
+                "timeouts": 0,
+                "min": 0.8,
+                "median": 0.895,
+                "p95": null,
+                "max": 0.99
+              }
+            },
+            {
+              "version": "V02",
+              "state": "FAIL_WITHOUT_BASELINE",
+              "consecutiveFailures": 1,
+              "firstRegression": null,
+              "regressions": [],
+              "recoveries": [],
+              "intermittent": false,
+              "counts": {
+                "PASS": 0,
+                "FAIL": 1,
+                "ERROR": 0,
+                "BLOCKED": 0
+              },
+              "latencyMs": {
+                "n": 1,
+                "timeouts": 0,
+                "min": 0.95,
+                "median": 0.95,
+                "p95": null,
+                "max": 0.95
+              }
+            }
+          ],
+          "history": [
+            {
+              "run": "R01",
+              "status": "PASS",
+              "timeout": false,
+              "definition": "D01"
+            },
+            {
+              "run": "R02",
+              "status": "FAIL",
+              "timeout": false,
+              "definition": "D01"
+            },
+            {
+              "run": "R03",
+              "status": "PASS",
+              "timeout": false,
+              "definition": "D01"
+            }
+          ]
+        },
+        {
+          "id": "C06",
+          "tool": "T06",
+          "state": "PASS",
+          "consecutiveFailures": 0,
+          "firstRegression": null,
+          "regressions": [],
+          "recoveries": [],
+          "intermittent": false,
+          "counts": {
+            "PASS": 3,
+            "FAIL": 0,
+            "ERROR": 0,
+            "BLOCKED": 0
+          },
+          "latencyMs": {
+            "n": 3,
+            "timeouts": 0,
+            "min": 0.76,
+            "median": 0.85,
+            "p95": null,
+            "max": 0.89
+          },
+          "byVersion": [
+            {
+              "version": "V01",
+              "state": "PASS_WITHOUT_BASELINE",
+              "consecutiveFailures": 0,
+              "firstRegression": null,
+              "regressions": [],
+              "recoveries": [],
+              "intermittent": false,
+              "counts": {
+                "PASS": 2,
+                "FAIL": 0,
+                "ERROR": 0,
+                "BLOCKED": 0
+              },
+              "latencyMs": {
+                "n": 2,
+                "timeouts": 0,
+                "min": 0.76,
+                "median": 0.805,
+                "p95": null,
+                "max": 0.85
+              }
+            },
+            {
+              "version": "V02",
+              "state": "PASS_WITHOUT_BASELINE",
+              "consecutiveFailures": 0,
+              "firstRegression": null,
+              "regressions": [],
+              "recoveries": [],
+              "intermittent": false,
+              "counts": {
+                "PASS": 1,
+                "FAIL": 0,
+                "ERROR": 0,
+                "BLOCKED": 0
+              },
+              "latencyMs": {
+                "n": 1,
+                "timeouts": 0,
+                "min": 0.89,
+                "median": 0.89,
+                "p95": null,
+                "max": 0.89
+              }
+            }
+          ],
+          "history": [
+            {
+              "run": "R01",
+              "status": "PASS",
+              "timeout": false,
+              "definition": "D01"
+            },
+            {
+              "run": "R02",
+              "status": "PASS",
+              "timeout": false,
+              "definition": "D01"
+            },
+            {
+              "run": "R03",
+              "status": "PASS",
+              "timeout": false,
+              "definition": "D01"
+            }
+          ]
+        },
+        {
+          "id": "C07",
+          "tool": "T07",
+          "state": "PASS",
+          "consecutiveFailures": 0,
+          "firstRegression": null,
+          "regressions": [],
+          "recoveries": [],
+          "intermittent": false,
+          "counts": {
+            "PASS": 3,
+            "FAIL": 0,
+            "ERROR": 0,
+            "BLOCKED": 0
+          },
+          "latencyMs": {
+            "n": 3,
+            "timeouts": 0,
+            "min": 0.51,
+            "median": 0.71,
+            "p95": null,
+            "max": 1.41
+          },
+          "byVersion": [
+            {
+              "version": "V01",
+              "state": "PASS_WITHOUT_BASELINE",
+              "consecutiveFailures": 0,
+              "firstRegression": null,
+              "regressions": [],
+              "recoveries": [],
+              "intermittent": false,
+              "counts": {
+                "PASS": 2,
+                "FAIL": 0,
+                "ERROR": 0,
+                "BLOCKED": 0
+              },
+              "latencyMs": {
+                "n": 2,
+                "timeouts": 0,
+                "min": 0.51,
+                "median": 0.96,
+                "p95": null,
+                "max": 1.41
+              }
+            },
+            {
+              "version": "V02",
+              "state": "PASS_WITHOUT_BASELINE",
+              "consecutiveFailures": 0,
+              "firstRegression": null,
+              "regressions": [],
+              "recoveries": [],
+              "intermittent": false,
+              "counts": {
+                "PASS": 1,
+                "FAIL": 0,
+                "ERROR": 0,
+                "BLOCKED": 0
+              },
+              "latencyMs": {
+                "n": 1,
+                "timeouts": 0,
+                "min": 0.71,
+                "median": 0.71,
+                "p95": null,
+                "max": 0.71
+              }
+            }
+          ],
+          "history": [
+            {
+              "run": "R01",
+              "status": "PASS",
+              "timeout": false,
+              "definition": "D01"
+            },
+            {
+              "run": "R02",
+              "status": "PASS",
+              "timeout": false,
+              "definition": "D02"
+            },
+            {
+              "run": "R03",
+              "status": "PASS",
+              "timeout": false,
+              "definition": "D01"
+            }
+          ]
+        },
+        {
+          "id": "C08",
+          "tool": "T08",
+          "state": "PASS",
+          "consecutiveFailures": 0,
+          "firstRegression": null,
+          "regressions": [],
+          "recoveries": [],
+          "intermittent": false,
+          "counts": {
+            "PASS": 3,
+            "FAIL": 0,
+            "ERROR": 0,
+            "BLOCKED": 0
+          },
+          "latencyMs": {
+            "n": 3,
+            "timeouts": 0,
+            "min": 0.39,
+            "median": 0.54,
+            "p95": null,
+            "max": 0.56
+          },
+          "byVersion": [
+            {
+              "version": "V01",
+              "state": "PASS_WITHOUT_BASELINE",
+              "consecutiveFailures": 0,
+              "firstRegression": null,
+              "regressions": [],
+              "recoveries": [],
+              "intermittent": false,
+              "counts": {
+                "PASS": 2,
+                "FAIL": 0,
+                "ERROR": 0,
+                "BLOCKED": 0
+              },
+              "latencyMs": {
+                "n": 2,
+                "timeouts": 0,
+                "min": 0.39,
+                "median": 0.475,
+                "p95": null,
+                "max": 0.56
+              }
+            },
+            {
+              "version": "V02",
+              "state": "PASS_WITHOUT_BASELINE",
+              "consecutiveFailures": 0,
+              "firstRegression": null,
+              "regressions": [],
+              "recoveries": [],
+              "intermittent": false,
+              "counts": {
+                "PASS": 1,
+                "FAIL": 0,
+                "ERROR": 0,
+                "BLOCKED": 0
+              },
+              "latencyMs": {
+                "n": 1,
+                "timeouts": 0,
+                "min": 0.54,
+                "median": 0.54,
+                "p95": null,
+                "max": 0.54
+              }
+            }
+          ],
+          "history": [
+            {
+              "run": "R01",
+              "status": "PASS",
+              "timeout": false,
+              "definition": "D01"
+            },
+            {
+              "run": "R02",
+              "status": "PASS",
+              "timeout": false,
+              "definition": "D01"
+            },
+            {
+              "run": "R03",
+              "status": "PASS",
+              "timeout": false,
+              "definition": "D01"
+            }
+          ]
+        },
+        {
+          "id": "C09",
+          "tool": "T06",
+          "state": "PASS",
+          "consecutiveFailures": 0,
+          "firstRegression": null,
+          "regressions": [],
+          "recoveries": [],
+          "intermittent": false,
+          "counts": {
+            "PASS": 3,
+            "FAIL": 0,
+            "ERROR": 0,
+            "BLOCKED": 0
+          },
+          "latencyMs": {
+            "n": 3,
+            "timeouts": 0,
+            "min": 0.31,
+            "median": 0.34,
+            "p95": null,
+            "max": 0.43
+          },
+          "byVersion": [
+            {
+              "version": "V01",
+              "state": "PASS_WITHOUT_BASELINE",
+              "consecutiveFailures": 0,
+              "firstRegression": null,
+              "regressions": [],
+              "recoveries": [],
+              "intermittent": false,
+              "counts": {
+                "PASS": 2,
+                "FAIL": 0,
+                "ERROR": 0,
+                "BLOCKED": 0
+              },
+              "latencyMs": {
+                "n": 2,
+                "timeouts": 0,
+                "min": 0.31,
+                "median": 0.37,
+                "p95": null,
+                "max": 0.43
+              }
+            },
+            {
+              "version": "V02",
+              "state": "PASS_WITHOUT_BASELINE",
+              "consecutiveFailures": 0,
+              "firstRegression": null,
+              "regressions": [],
+              "recoveries": [],
+              "intermittent": false,
+              "counts": {
+                "PASS": 1,
+                "FAIL": 0,
+                "ERROR": 0,
+                "BLOCKED": 0
+              },
+              "latencyMs": {
+                "n": 1,
+                "timeouts": 0,
+                "min": 0.34,
+                "median": 0.34,
+                "p95": null,
+                "max": 0.34
+              }
+            }
+          ],
+          "history": [
+            {
+              "run": "R01",
+              "status": "PASS",
+              "timeout": false,
+              "definition": "D01"
+            },
+            {
+              "run": "R02",
+              "status": "PASS",
+              "timeout": false,
+              "definition": "D01"
+            },
+            {
+              "run": "R03",
+              "status": "PASS",
+              "timeout": false,
+              "definition": "D01"
+            }
+          ]
+        },
+        {
+          "id": "C10",
+          "tool": "T05",
+          "state": "PASS",
+          "consecutiveFailures": 0,
+          "firstRegression": null,
+          "regressions": [],
+          "recoveries": [],
+          "intermittent": false,
+          "counts": {
+            "PASS": 3,
+            "FAIL": 0,
+            "ERROR": 0,
+            "BLOCKED": 0
+          },
+          "latencyMs": {
+            "n": 3,
+            "timeouts": 0,
+            "min": 0.35,
+            "median": 0.4,
+            "p95": null,
+            "max": 0.48
+          },
+          "byVersion": [
+            {
+              "version": "V01",
+              "state": "PASS_WITHOUT_BASELINE",
+              "consecutiveFailures": 0,
+              "firstRegression": null,
+              "regressions": [],
+              "recoveries": [],
+              "intermittent": false,
+              "counts": {
+                "PASS": 2,
+                "FAIL": 0,
+                "ERROR": 0,
+                "BLOCKED": 0
+              },
+              "latencyMs": {
+                "n": 2,
+                "timeouts": 0,
+                "min": 0.35,
+                "median": 0.415,
+                "p95": null,
+                "max": 0.48
+              }
+            },
+            {
+              "version": "V02",
+              "state": "PASS_WITHOUT_BASELINE",
+              "consecutiveFailures": 0,
+              "firstRegression": null,
+              "regressions": [],
+              "recoveries": [],
+              "intermittent": false,
+              "counts": {
+                "PASS": 1,
+                "FAIL": 0,
+                "ERROR": 0,
+                "BLOCKED": 0
+              },
+              "latencyMs": {
+                "n": 1,
+                "timeouts": 0,
+                "min": 0.4,
+                "median": 0.4,
+                "p95": null,
+                "max": 0.4
+              }
+            }
+          ],
+          "history": [
+            {
+              "run": "R01",
+              "status": "PASS",
+              "timeout": false,
+              "definition": "D01"
+            },
+            {
+              "run": "R02",
+              "status": "PASS",
+              "timeout": false,
+              "definition": "D01"
+            },
+            {
+              "run": "R03",
+              "status": "PASS",
+              "timeout": false,
+              "definition": "D01"
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "counts": {
+          "PASS": 25,
+          "FAIL": 5,
+          "ERROR": 0,
+          "BLOCKED": 0
+        },
+        "incompleteRuns": 0,
+        "persistent": 0,
+        "firstRegressionNow": 0,
+        "recoveredNow": 5,
+        "intermittent": 0,
+        "unavailableNow": 0
+      }
+    }
+  ]
+}

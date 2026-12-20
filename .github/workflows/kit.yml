@@ -24,4 +24,4 @@ jobs:
       - name: Offline acceptance
         run: node mcptest.mjs demo --out demo-result
       - name: Component tests
-        run: node --test --test-concurrency=1 tests/cli.test.mjs tests/retest.test.mjs design/test.mjs engine/test/probe.test.mjs engine/test/catalog.test.mjs onboarding/test.mjs universal/runner.test.mjs acceptance/acceptance.test.mjs
+        run: node --test --test-concurrency=1 tests/cli.test.mjs tests/retest.test.mjs monitor/test.mjs regression/test.mjs channels/test.mjs design/test.mjs engine/test/probe.test.mjs engine/test/catalog.test.mjs onboarding/test.mjs universal/runner.test.mjs acceptance/acceptance.test.mjs

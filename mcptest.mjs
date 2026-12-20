@@ -36,6 +36,9 @@ Design and run approved cases
   retest FIRST.json SECOND.json [--out FILE.md] [--json] [--en]
   test --config PLAN.json [--out NEW_DIR] [--token-env NAME] [--baseline REPORT.json]
   run --config PLAN.json                  Business checks only, same options as test
+  monitor --config PLAN.json --count N --interval SECONDS --max-calls N --out NEW_DIR
+  trend --out NEW_DIR REPORT.json ...     Group runs by plan and measure recoveries
+  channels [RESULT.json]                  Compare result text and structuredContent
   history [--json]                        List managed runs
   report --run-id ID [--fix]              Print a saved report
   report --dir DIR [--fix]                Print a report from a custom output directory
@@ -298,6 +301,19 @@ async function main([action,...args]) {
   switch(action) {
     case 'doctor':return doctor(parsed(args,[],['json']).json)
     case 'demo':return demo(args)
+    case 'trend':return dispatch('regression/cli.mjs',args,cleanEnv())
+    case 'channels':return dispatch('channels/cli.mjs',args,cleanEnv())
+    case 'monitor':{
+      const opts=parsed(args,['config','count','interval','max-calls','out','token-env','allow-endpoint'])
+      const env=cleanEnv()
+      if(opts['token-env']){
+        const key=opts['token-env']
+        check(/^[a-zA-Z_][a-zA-Z_0-9]*$/.test(key)&&process.env[key],'Provide the named token variable.')
+        env.MCP_MONITOR_TOKEN=process.env[key]
+        opts['token-env']='MCP_MONITOR_TOKEN'
+      }
+      return dispatch('monitor/watch.mjs',Object.entries(opts).map(([key,value])=>'--'+key+'='+value),env)
+    }
     case 'design':return dispatch('design/cli.mjs',args,cleanEnv())
     case 'retest':return retest(args)
     case 'test':case 'run':return business(action,args)

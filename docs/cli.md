@@ -119,3 +119,14 @@ node mcptest.mjs retest web/retest/faulty.json web/retest/restored.json --out re
 ```
 
 首条命令主动展示故障，返回 1。第二条展示恢复，返回 0。参数、文件或计划不匹配返回 2。仅工具定义发生改变时计入 definitionsChanged，业务断言全部通过时返回 0。用 --en 生成英文修复单。
+
+## 按发布窗口复测
+
+用 [monitor](../monitor/README.md) 在预计的发布窗口内限定执行次数和工具调用预算，通过 [trend](../regression/README.md) 生成多轮结果。用 [channels](../channels/README.md) 在本地比对单个工具返回的文本和结构化对象。
+
+```sh
+node mcptest.mjs trend --demo --out sample-trend
+node mcptest.mjs channels result.json
+```
+
+channels 接收工具响应的 result 对象。相同、不同、输入错误和无法直接比较分别返回 0、1、2、3。

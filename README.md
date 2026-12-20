@@ -47,3 +47,5 @@ node mcptest.mjs retest web/retest/faulty.json web/retest/restored.json --en --o
 ```
 
 [Pi business calls](pi_calls/README.md) · [WorkBuddy Code CLI discovery](workbuddy/ci/README.md)
+
+[Scheduled runs](monitor/README.md) · [Trend reports](regression/README.md) · [Result channel comparison](channels/README.md) · [WorkBuddy pagination](workbuddy/calls/README.md)
