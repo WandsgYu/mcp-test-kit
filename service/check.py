@@ -9,7 +9,7 @@ import re
 import sys
 import tempfile
 import time
-from contextlib import chdir, redirect_stderr
+from contextlib import chdir, redirect_stderr, contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -17,6 +17,25 @@ from clients import claude, claude_run, codex, codex_run, sdk_run, version
 from gateway import Handler, State, endpoint, listening, normalized
 
 drivers = {"codex": codex_run, "sdk": sdk_run, "claude": claude_run}
+
+
+@contextmanager
+def isolated_home(base):
+    # Windows may retain file handles briefly after a client exits.
+    home = tempfile.TemporaryDirectory(dir=base)
+    try:
+        with chdir(home.name):
+            yield home.name
+    finally:
+        for delay in (0, .1, .3, 1, 2, 4):
+            if delay:
+                time.sleep(delay)
+            try:
+                home.cleanup()
+                break
+            except PermissionError:
+                if os.name != "nt" or delay == 4:
+                    raise
 
 
 def validate(cases):
@@ -179,7 +198,7 @@ async def main():
         if bash.is_file():
             system["CLAUDE_CODE_GIT_BASH_PATH"] = str(bash)
     for key in args.clients:
-        with tempfile.TemporaryDirectory(dir=tmp) as d, chdir(d):
+        with isolated_home(tmp) as d:
             os.environ.clear()
             os.environ.update(system)
             os.environ.update(

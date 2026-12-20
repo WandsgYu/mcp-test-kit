@@ -46,7 +46,7 @@ async def child(*args):
 async def codex_run(url, args):
     config = f"url = {q(url)}" if url else f"command = {q(node)}\nargs = {q(args)}"
     Path("config.toml").write_text("[mcp_servers.lab]\n" + config + "\n")
-    async with child(codex, "app-server") as p:
+    async with child(codex, "--disable", "plugins", "app-server") as p:
         seq = 0
 
         async def rpc(method, **params):
