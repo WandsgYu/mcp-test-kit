@@ -46,3 +46,19 @@ node runner_ci/rehearse.mjs
 - visible、attempted 分开表示工具可见、已尝试调用。server 和 client 各自判断上游结果及客户端带回模型的文本。upstreamValue 与 clientValue 只记录选定的合成值或数组长度。其余内容不进报告。
 - ALL_PASS 要求两侧均通过，且声明和请求数量符合预期。KNOWN_PAGE_GAP 专指 WorkBuddy 原分页只读一页、仅前两项通过且 C03 不可见，保留 ok 为 false。其余不完整或不符结果记为 REGRESSION 并返回非零。工作流成功表示未新增回归，请同时看每组通过数。
 - 本机演练及托管 macOS 的 WorkBuddy 使用 sandbox-exec。托管 macOS 的 Pi 1.10.0 在受限配置中查询版本时收到 SIGSEGV，普通临时目录返回正确版本。仅自有合成公开任务改用与另外两个系统相同的临时环境。客户运行器保持原隔离。托管 Pi 以及 Ubuntu 和 Windows 使用临时托管环境、独立主目录、最小环境和关闭遥测的设置，没有系统级出站隔离。请勿改成自托管或装入个人账号。
+
+## 公网记录
+
+每轮覆盖 Windows、macOS 和 Ubuntu 上各四个 CLI 会话。每次入口都连接同一个自有公网目标。合并页由本机代理构造。每次原分页 WorkBuddy 都缺少历史工具。
+
+| 工作流 | 实际调用 | 工具不可见 | 启动中止的用例 | 上游 POST |
+|---|---:|---:|---:|---:|
+| [第一轮](https://github.com/WandsgYu/mcp-test-kit/actions/runs/50692311584) | 27 | 3 | 6 | 121 |
+| [定位启动问题](https://github.com/WandsgYu/mcp-test-kit/actions/runs/50692657586) | 27 | 3 | 6 | 121 |
+| [调整托管运行环境后](https://github.com/WandsgYu/mcp-test-kit/actions/runs/50692858623) | 33 | 3 | 0 | 147 |
+
+[第三轮记录](archive/50692858623) 逐项核对服务和模型接口的返回值。每个系统 Pi 6/6，WorkBuddy 原分页 2/3、合并 3/3。前两次的失败分开计数。用以下命令核查全部 36 个会话，包括中止项，无需联网或安装客户端。
+
+```sh
+node runner_ci/verify.mjs
+```
