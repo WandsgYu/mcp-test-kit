@@ -1,0 +1,1078 @@
+{
+  "run": "50682605213",
+  "target": "https://mcpservertest.com/mcp",
+  "rows": [
+    {
+      "client": "codex",
+      "runner": "windows",
+      "outcome": "missing-artifact"
+    },
+    {
+      "client": "codex",
+      "runner": "macos",
+      "outcome": "pass",
+      "passed": 8,
+      "evidence": {
+        "utc": "2026-12-20T21:31:24.203926+00:00",
+        "os": "Darwin",
+        "arch": "arm64",
+        "planned": 8,
+        "runs": [
+          {
+            "client": "codex",
+            "version": "0.179.0",
+            "visible": 8,
+            "checks": [
+              {
+                "case": 1,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 2,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 3,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 4,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 5,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 6,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 7,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 8,
+                "passed": true,
+                "reason": "ok"
+              }
+            ],
+            "error": null,
+            "pages": 2,
+            "tools": 8,
+            "protocol": "2025-06-18",
+            "calls": 8,
+            "events": [
+              {
+                "method": "initialize",
+                "status": 200,
+                "headers_ms": 827
+              },
+              {
+                "method": "notifications/initialized",
+                "status": 202,
+                "headers_ms": 603
+              },
+              {
+                "method": "tools/list",
+                "status": 200,
+                "headers_ms": 594
+              },
+              {
+                "method": "tools/list",
+                "status": 200,
+                "headers_ms": 617
+              },
+              {
+                "method": "resources/list",
+                "status": 200,
+                "headers_ms": 606
+              },
+              {
+                "method": "resources/templates/list",
+                "status": 200,
+                "headers_ms": 601
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 602
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 594
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 600
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 598
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 593
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 602
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 623
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 606
+              }
+            ],
+            "elapsed_ms": 45498
+          }
+        ]
+      }
+    },
+    {
+      "client": "codex",
+      "runner": "ubuntu",
+      "outcome": "pass",
+      "passed": 8,
+      "evidence": {
+        "utc": "2026-12-20T21:31:27.902952+00:00",
+        "os": "Linux",
+        "arch": "x86_64",
+        "planned": 8,
+        "runs": [
+          {
+            "client": "codex",
+            "version": "0.179.0",
+            "visible": 8,
+            "checks": [
+              {
+                "case": 1,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 2,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 3,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 4,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 5,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 6,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 7,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 8,
+                "passed": true,
+                "reason": "ok"
+              }
+            ],
+            "error": null,
+            "pages": 2,
+            "tools": 8,
+            "protocol": "2025-06-18",
+            "calls": 8,
+            "events": [
+              {
+                "method": "initialize",
+                "status": 200,
+                "headers_ms": 808
+              },
+              {
+                "method": "notifications/initialized",
+                "status": 202,
+                "headers_ms": 767
+              },
+              {
+                "method": "tools/list",
+                "status": 200,
+                "headers_ms": 774
+              },
+              {
+                "method": "tools/list",
+                "status": 200,
+                "headers_ms": 950
+              },
+              {
+                "method": "resources/templates/list",
+                "status": 200,
+                "headers_ms": 981
+              },
+              {
+                "method": "resources/list",
+                "status": 200,
+                "headers_ms": 768
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 771
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 1001
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 759
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 963
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 763
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 965
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 982
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 783
+              }
+            ],
+            "elapsed_ms": 12486
+          }
+        ]
+      }
+    },
+    {
+      "client": "claude",
+      "runner": "windows",
+      "outcome": "pass",
+      "passed": 8,
+      "evidence": {
+        "utc": "2026-12-20T21:31:34.468761+00:00",
+        "os": "Windows",
+        "arch": "AMD64",
+        "planned": 8,
+        "runs": [
+          {
+            "client": "claude",
+            "version": "2.1.353",
+            "visible": 8,
+            "checks": [
+              {
+                "case": 1,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 2,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 3,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 4,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 5,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 6,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 7,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 8,
+                "passed": true,
+                "reason": "ok"
+              }
+            ],
+            "error": null,
+            "pages": 2,
+            "tools": 8,
+            "protocol": "2025-11-25",
+            "calls": 8,
+            "events": [
+              {
+                "method": "server/discover",
+                "status": 200,
+                "headers_ms": 1043
+              },
+              {
+                "method": "initialize",
+                "status": 200,
+                "headers_ms": 736
+              },
+              {
+                "method": "notifications/initialized",
+                "status": 202,
+                "headers_ms": 743
+              },
+              {
+                "method": "tools/list",
+                "status": 200,
+                "headers_ms": 728
+              },
+              {
+                "method": "tools/list",
+                "status": 200,
+                "headers_ms": 763
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 733
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 738
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 722
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 747
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 750
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 725
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 731
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 752
+              }
+            ],
+            "elapsed_ms": 12226
+          }
+        ]
+      }
+    },
+    {
+      "client": "claude",
+      "runner": "macos",
+      "outcome": "pass",
+      "passed": 8,
+      "evidence": {
+        "utc": "2026-12-20T21:31:19.297605+00:00",
+        "os": "Darwin",
+        "arch": "arm64",
+        "planned": 8,
+        "runs": [
+          {
+            "client": "claude",
+            "version": "2.1.353",
+            "visible": 8,
+            "checks": [
+              {
+                "case": 1,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 2,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 3,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 4,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 5,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 6,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 7,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 8,
+                "passed": true,
+                "reason": "ok"
+              }
+            ],
+            "error": null,
+            "pages": 2,
+            "tools": 8,
+            "protocol": "2025-11-25",
+            "calls": 8,
+            "events": [
+              {
+                "method": "server/discover",
+                "status": 200,
+                "headers_ms": 937
+              },
+              {
+                "method": "initialize",
+                "status": 200,
+                "headers_ms": 668
+              },
+              {
+                "method": "notifications/initialized",
+                "status": 202,
+                "headers_ms": 669
+              },
+              {
+                "method": "tools/list",
+                "status": 200,
+                "headers_ms": 685
+              },
+              {
+                "method": "tools/list",
+                "status": 200,
+                "headers_ms": 669
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 672
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 669
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 669
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 672
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 671
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 670
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 684
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 676
+              }
+            ],
+            "elapsed_ms": 46102
+          }
+        ]
+      }
+    },
+    {
+      "client": "claude",
+      "runner": "ubuntu",
+      "outcome": "pass",
+      "passed": 8,
+      "evidence": {
+        "utc": "2026-12-20T21:31:22.764228+00:00",
+        "os": "Linux",
+        "arch": "x86_64",
+        "planned": 8,
+        "runs": [
+          {
+            "client": "claude",
+            "version": "2.1.353",
+            "visible": 8,
+            "checks": [
+              {
+                "case": 1,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 2,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 3,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 4,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 5,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 6,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 7,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 8,
+                "passed": true,
+                "reason": "ok"
+              }
+            ],
+            "error": null,
+            "pages": 2,
+            "tools": 8,
+            "protocol": "2025-11-25",
+            "calls": 8,
+            "events": [
+              {
+                "method": "server/discover",
+                "status": 200,
+                "headers_ms": 1097
+              },
+              {
+                "method": "initialize",
+                "status": 200,
+                "headers_ms": 854
+              },
+              {
+                "method": "notifications/initialized",
+                "status": 202,
+                "headers_ms": 840
+              },
+              {
+                "method": "tools/list",
+                "status": 200,
+                "headers_ms": 609
+              },
+              {
+                "method": "tools/list",
+                "status": 200,
+                "headers_ms": 864
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 880
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 877
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 805
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 838
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 806
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 607
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 879
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 845
+              }
+            ],
+            "elapsed_ms": 11733
+          }
+        ]
+      }
+    },
+    {
+      "client": "sdk",
+      "runner": "windows",
+      "outcome": "pass",
+      "passed": 8,
+      "evidence": {
+        "utc": "2026-12-20T21:31:54.324747+00:00",
+        "os": "Windows",
+        "arch": "AMD64",
+        "planned": 8,
+        "runs": [
+          {
+            "client": "sdk",
+            "version": "1.30.0",
+            "visible": 8,
+            "checks": [
+              {
+                "case": 1,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 2,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 3,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 4,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 5,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 6,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 7,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 8,
+                "passed": true,
+                "reason": "ok"
+              }
+            ],
+            "error": null,
+            "pages": 2,
+            "tools": 8,
+            "protocol": "2025-11-25",
+            "calls": 8,
+            "events": [
+              {
+                "method": "initialize",
+                "status": 200,
+                "headers_ms": 870
+              },
+              {
+                "method": "notifications/initialized",
+                "status": 202,
+                "headers_ms": 534
+              },
+              {
+                "method": "tools/list",
+                "status": 200,
+                "headers_ms": 540
+              },
+              {
+                "method": "tools/list",
+                "status": 200,
+                "headers_ms": 535
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 549
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 536
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 532
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 534
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 532
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 542
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 533
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 532
+              }
+            ],
+            "elapsed_ms": 8732
+          }
+        ]
+      }
+    },
+    {
+      "client": "sdk",
+      "runner": "macos",
+      "outcome": "pass",
+      "passed": 8,
+      "evidence": {
+        "utc": "2026-12-20T21:31:23.887641+00:00",
+        "os": "Darwin",
+        "arch": "arm64",
+        "planned": 8,
+        "runs": [
+          {
+            "client": "sdk",
+            "version": "1.30.0",
+            "visible": 8,
+            "checks": [
+              {
+                "case": 1,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 2,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 3,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 4,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 5,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 6,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 7,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 8,
+                "passed": true,
+                "reason": "ok"
+              }
+            ],
+            "error": null,
+            "pages": 2,
+            "tools": 8,
+            "protocol": "2025-11-25",
+            "calls": 8,
+            "events": [
+              {
+                "method": "initialize",
+                "status": 200,
+                "headers_ms": 820
+              },
+              {
+                "method": "notifications/initialized",
+                "status": 202,
+                "headers_ms": 592
+              },
+              {
+                "method": "tools/list",
+                "status": 200,
+                "headers_ms": 613
+              },
+              {
+                "method": "tools/list",
+                "status": 200,
+                "headers_ms": 595
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 599
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 609
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 600
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 611
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 611
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 604
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 597
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 601
+              }
+            ],
+            "elapsed_ms": 43397
+          }
+        ]
+      }
+    },
+    {
+      "client": "sdk",
+      "runner": "ubuntu",
+      "outcome": "pass",
+      "passed": 8,
+      "evidence": {
+        "utc": "2026-12-20T21:31:30.539941+00:00",
+        "os": "Linux",
+        "arch": "x86_64",
+        "planned": 8,
+        "runs": [
+          {
+            "client": "sdk",
+            "version": "1.30.0",
+            "visible": 8,
+            "checks": [
+              {
+                "case": 1,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 2,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 3,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 4,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 5,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 6,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 7,
+                "passed": true,
+                "reason": "ok"
+              },
+              {
+                "case": 8,
+                "passed": true,
+                "reason": "ok"
+              }
+            ],
+            "error": null,
+            "pages": 2,
+            "tools": 8,
+            "protocol": "2025-11-25",
+            "calls": 8,
+            "events": [
+              {
+                "method": "initialize",
+                "status": 200,
+                "headers_ms": 1187
+              },
+              {
+                "method": "notifications/initialized",
+                "status": 202,
+                "headers_ms": 949
+              },
+              {
+                "method": "tools/list",
+                "status": 200,
+                "headers_ms": 908
+              },
+              {
+                "method": "tools/list",
+                "status": 200,
+                "headers_ms": 979
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 1173
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 676
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 892
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 871
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 678
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 913
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 896
+              },
+              {
+                "method": "tools/call",
+                "status": 200,
+                "headers_ms": 879
+              }
+            ],
+            "elapsed_ms": 11747
+          }
+        ]
+      }
+    }
+  ]
+}
