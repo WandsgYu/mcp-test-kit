@@ -48,6 +48,7 @@ jobs:
             trap 'rm -rf "$sandbox_dir"' EXIT
             cp "$runtime" "$sandbox_dir/node"
             runtime="$sandbox_dir/node"
+            "$runtime" runner_ci/startup.mjs
           fi
           status=0
           "$runtime" runner_ci/run.mjs | tee runner_ci/result.jsonl || status=$?
