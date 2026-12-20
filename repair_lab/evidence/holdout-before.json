@@ -1,0 +1,721 @@
+{
+  "format": "mcp-business/1",
+  "runId": "e05874cb-5a61-4940-a072-11cd17525e59",
+  "planHash": "cebb20e45c949708819f164bfb246289f874388b0d97287e7298d5efc04a4bdc",
+  "startedAt": "2026-12-20T23:40:30.626Z",
+  "transport": "Streamable HTTP",
+  "auth": "none",
+  "timeoutMs": 4000,
+  "budgetMs": 30000,
+  "steps": [
+    {
+      "method": "initialize",
+      "id": 1,
+      "at": "2026-12-20T23:40:30.626Z",
+      "code": "OK",
+      "ms": 1.85
+    },
+    {
+      "method": "notifications/initialized",
+      "at": "2026-12-20T23:40:30.628Z",
+      "code": "OK",
+      "ms": 0.49
+    },
+    {
+      "method": "tools/list",
+      "id": 2,
+      "at": "2026-12-20T23:40:30.628Z",
+      "code": "OK",
+      "ms": 0.29,
+      "preflight": {
+        "afterStep": 2,
+        "tools": 2,
+        "expectedHash": "7c9adf96e7e14416c64e08754e1460783dd15bb67e43c59615c57b66487236c8",
+        "observedHash": "7c9adf96e7e14416c64e08754e1460783dd15bb67e43c59615c57b66487236c8",
+        "code": "OK"
+      }
+    },
+    {
+      "method": "tools/call",
+      "id": 3,
+      "caseId": "balance-18",
+      "at": "2026-12-20T23:40:30.629Z",
+      "code": "OK",
+      "ms": 0.34
+    },
+    {
+      "method": "tools/call",
+      "id": 4,
+      "caseId": "rows-18-1",
+      "at": "2026-12-20T23:40:30.629Z",
+      "code": "OK",
+      "ms": 0.33
+    },
+    {
+      "method": "tools/call",
+      "id": 5,
+      "caseId": "rows-18-3",
+      "at": "2026-12-20T23:40:30.630Z",
+      "code": "OK",
+      "ms": 0.32
+    },
+    {
+      "method": "tools/call",
+      "id": 6,
+      "caseId": "rows-18-20",
+      "at": "2026-12-20T23:40:30.630Z",
+      "code": "OK",
+      "ms": 0.54
+    },
+    {
+      "method": "tools/call",
+      "id": 7,
+      "caseId": "balance-19",
+      "at": "2026-12-20T23:40:30.630Z",
+      "code": "OK",
+      "ms": 0.23
+    },
+    {
+      "method": "tools/call",
+      "id": 8,
+      "caseId": "rows-19-1",
+      "at": "2026-12-20T23:40:30.631Z",
+      "code": "OK",
+      "ms": 0.22
+    },
+    {
+      "method": "tools/call",
+      "id": 9,
+      "caseId": "rows-19-3",
+      "at": "2026-12-20T23:40:30.631Z",
+      "code": "OK",
+      "ms": 0.26
+    },
+    {
+      "method": "tools/call",
+      "id": 10,
+      "caseId": "rows-19-20",
+      "at": "2026-12-20T23:40:30.631Z",
+      "code": "OK",
+      "ms": 0.28
+    },
+    {
+      "method": "tools/call",
+      "id": 11,
+      "caseId": "balance-20",
+      "at": "2026-12-20T23:40:30.631Z",
+      "code": "OK",
+      "ms": 0.25
+    },
+    {
+      "method": "tools/call",
+      "id": 12,
+      "caseId": "rows-20-1",
+      "at": "2026-12-20T23:40:30.632Z",
+      "code": "OK",
+      "ms": 0.26
+    },
+    {
+      "method": "tools/call",
+      "id": 13,
+      "caseId": "rows-20-3",
+      "at": "2026-12-20T23:40:30.632Z",
+      "code": "OK",
+      "ms": 0.25
+    },
+    {
+      "method": "tools/call",
+      "id": 14,
+      "caseId": "rows-20-20",
+      "at": "2026-12-20T23:40:30.632Z",
+      "code": "OK",
+      "ms": 0.26
+    },
+    {
+      "method": "tools/call",
+      "id": 15,
+      "caseId": "balance-21",
+      "at": "2026-12-20T23:40:30.633Z",
+      "code": "OK",
+      "ms": 0.24
+    },
+    {
+      "method": "tools/call",
+      "id": 16,
+      "caseId": "rows-21-1",
+      "at": "2026-12-20T23:40:30.633Z",
+      "code": "OK",
+      "ms": 0.24
+    },
+    {
+      "method": "tools/call",
+      "id": 17,
+      "caseId": "rows-21-3",
+      "at": "2026-12-20T23:40:30.633Z",
+      "code": "OK",
+      "ms": 0.24
+    },
+    {
+      "method": "tools/call",
+      "id": 18,
+      "caseId": "rows-21-20",
+      "at": "2026-12-20T23:40:30.633Z",
+      "code": "OK",
+      "ms": 0.22
+    },
+    {
+      "method": "tools/call",
+      "id": 19,
+      "caseId": "balance-22",
+      "at": "2026-12-20T23:40:30.633Z",
+      "code": "OK",
+      "ms": 0.23
+    },
+    {
+      "method": "tools/call",
+      "id": 20,
+      "caseId": "rows-22-1",
+      "at": "2026-12-20T23:40:30.634Z",
+      "code": "OK",
+      "ms": 0.26
+    },
+    {
+      "method": "tools/call",
+      "id": 21,
+      "caseId": "rows-22-3",
+      "at": "2026-12-20T23:40:30.634Z",
+      "code": "OK",
+      "ms": 0.23
+    },
+    {
+      "method": "tools/call",
+      "id": 22,
+      "caseId": "rows-22-20",
+      "at": "2026-12-20T23:40:30.634Z",
+      "code": "OK",
+      "ms": 0.22
+    }
+  ],
+  "results": [
+    {
+      "id": "balance-18",
+      "tool": "get_stock",
+      "definitionHash": "39eee44a12701cdac7888405ea563d9034531bc65396beb6e1aa0095385a7deb",
+      "status": "FAIL",
+      "ms": 0.34,
+      "code": "ASSERTION",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "value",
+          "predicates": [
+            "type",
+            "equals"
+          ],
+          "ok": false,
+          "examined": 1,
+          "observedType": "string"
+        },
+        {
+          "index": 1,
+          "path": "unit",
+          "predicates": [
+            "equals"
+          ],
+          "ok": true,
+          "examined": 1
+        }
+      ],
+      "step": 3
+    },
+    {
+      "id": "rows-18-1",
+      "tool": "list_movements",
+      "definitionHash": "3a554e115b9428fc9db35ec2f9f346b27b816f88667507c776a549c08646f3ac",
+      "status": "PASS",
+      "ms": 0.33,
+      "code": "OK",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "ids",
+          "predicates": [
+            "equals"
+          ],
+          "ok": true,
+          "examined": 1
+        }
+      ],
+      "step": 4
+    },
+    {
+      "id": "rows-18-3",
+      "tool": "list_movements",
+      "definitionHash": "3a554e115b9428fc9db35ec2f9f346b27b816f88667507c776a549c08646f3ac",
+      "status": "PASS",
+      "ms": 0.32,
+      "code": "OK",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "ids",
+          "predicates": [
+            "equals"
+          ],
+          "ok": true,
+          "examined": 1
+        }
+      ],
+      "step": 5
+    },
+    {
+      "id": "rows-18-20",
+      "tool": "list_movements",
+      "definitionHash": "3a554e115b9428fc9db35ec2f9f346b27b816f88667507c776a549c08646f3ac",
+      "status": "PASS",
+      "ms": 0.54,
+      "code": "OK",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "ids",
+          "predicates": [
+            "equals"
+          ],
+          "ok": true,
+          "examined": 1
+        }
+      ],
+      "step": 6
+    },
+    {
+      "id": "balance-19",
+      "tool": "get_stock",
+      "definitionHash": "39eee44a12701cdac7888405ea563d9034531bc65396beb6e1aa0095385a7deb",
+      "status": "FAIL",
+      "ms": 0.23,
+      "code": "ASSERTION",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "value",
+          "predicates": [
+            "type",
+            "equals"
+          ],
+          "ok": false,
+          "examined": 1,
+          "observedType": "string"
+        },
+        {
+          "index": 1,
+          "path": "unit",
+          "predicates": [
+            "equals"
+          ],
+          "ok": true,
+          "examined": 1
+        }
+      ],
+      "step": 7
+    },
+    {
+      "id": "rows-19-1",
+      "tool": "list_movements",
+      "definitionHash": "3a554e115b9428fc9db35ec2f9f346b27b816f88667507c776a549c08646f3ac",
+      "status": "FAIL",
+      "ms": 0.22,
+      "code": "ASSERTION",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "ids",
+          "predicates": [
+            "equals"
+          ],
+          "ok": false,
+          "examined": 1,
+          "observedType": "array",
+          "observedLength": 0
+        }
+      ],
+      "step": 8
+    },
+    {
+      "id": "rows-19-3",
+      "tool": "list_movements",
+      "definitionHash": "3a554e115b9428fc9db35ec2f9f346b27b816f88667507c776a549c08646f3ac",
+      "status": "FAIL",
+      "ms": 0.26,
+      "code": "ASSERTION",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "ids",
+          "predicates": [
+            "equals"
+          ],
+          "ok": false,
+          "examined": 1,
+          "observedType": "array",
+          "observedLength": 0
+        }
+      ],
+      "step": 9
+    },
+    {
+      "id": "rows-19-20",
+      "tool": "list_movements",
+      "definitionHash": "3a554e115b9428fc9db35ec2f9f346b27b816f88667507c776a549c08646f3ac",
+      "status": "FAIL",
+      "ms": 0.28,
+      "code": "ASSERTION",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "ids",
+          "predicates": [
+            "equals"
+          ],
+          "ok": false,
+          "examined": 1,
+          "observedType": "array",
+          "observedLength": 0
+        }
+      ],
+      "step": 10
+    },
+    {
+      "id": "balance-20",
+      "tool": "get_stock",
+      "definitionHash": "39eee44a12701cdac7888405ea563d9034531bc65396beb6e1aa0095385a7deb",
+      "status": "FAIL",
+      "ms": 0.25,
+      "code": "ASSERTION",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "value",
+          "predicates": [
+            "type",
+            "equals"
+          ],
+          "ok": false,
+          "examined": 1,
+          "observedType": "string"
+        },
+        {
+          "index": 1,
+          "path": "unit",
+          "predicates": [
+            "equals"
+          ],
+          "ok": true,
+          "examined": 1
+        }
+      ],
+      "step": 11
+    },
+    {
+      "id": "rows-20-1",
+      "tool": "list_movements",
+      "definitionHash": "3a554e115b9428fc9db35ec2f9f346b27b816f88667507c776a549c08646f3ac",
+      "status": "FAIL",
+      "ms": 0.26,
+      "code": "ASSERTION",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "ids",
+          "predicates": [
+            "equals"
+          ],
+          "ok": false,
+          "examined": 1,
+          "observedType": "array",
+          "observedLength": 1
+        }
+      ],
+      "step": 12
+    },
+    {
+      "id": "rows-20-3",
+      "tool": "list_movements",
+      "definitionHash": "3a554e115b9428fc9db35ec2f9f346b27b816f88667507c776a549c08646f3ac",
+      "status": "FAIL",
+      "ms": 0.25,
+      "code": "ASSERTION",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "ids",
+          "predicates": [
+            "equals"
+          ],
+          "ok": false,
+          "examined": 1,
+          "observedType": "array",
+          "observedLength": 1
+        }
+      ],
+      "step": 13
+    },
+    {
+      "id": "rows-20-20",
+      "tool": "list_movements",
+      "definitionHash": "3a554e115b9428fc9db35ec2f9f346b27b816f88667507c776a549c08646f3ac",
+      "status": "FAIL",
+      "ms": 0.26,
+      "code": "ASSERTION",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "ids",
+          "predicates": [
+            "equals"
+          ],
+          "ok": false,
+          "examined": 1,
+          "observedType": "array",
+          "observedLength": 1
+        }
+      ],
+      "step": 14
+    },
+    {
+      "id": "balance-21",
+      "tool": "get_stock",
+      "definitionHash": "39eee44a12701cdac7888405ea563d9034531bc65396beb6e1aa0095385a7deb",
+      "status": "FAIL",
+      "ms": 0.24,
+      "code": "ASSERTION",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "value",
+          "predicates": [
+            "type",
+            "equals"
+          ],
+          "ok": false,
+          "examined": 1,
+          "observedType": "string"
+        },
+        {
+          "index": 1,
+          "path": "unit",
+          "predicates": [
+            "equals"
+          ],
+          "ok": true,
+          "examined": 1
+        }
+      ],
+      "step": 15
+    },
+    {
+      "id": "rows-21-1",
+      "tool": "list_movements",
+      "definitionHash": "3a554e115b9428fc9db35ec2f9f346b27b816f88667507c776a549c08646f3ac",
+      "status": "FAIL",
+      "ms": 0.24,
+      "code": "ASSERTION",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "ids",
+          "predicates": [
+            "equals"
+          ],
+          "ok": false,
+          "examined": 1,
+          "observedType": "array",
+          "observedLength": 1
+        }
+      ],
+      "step": 16
+    },
+    {
+      "id": "rows-21-3",
+      "tool": "list_movements",
+      "definitionHash": "3a554e115b9428fc9db35ec2f9f346b27b816f88667507c776a549c08646f3ac",
+      "status": "FAIL",
+      "ms": 0.24,
+      "code": "ASSERTION",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "ids",
+          "predicates": [
+            "equals"
+          ],
+          "ok": false,
+          "examined": 1,
+          "observedType": "array",
+          "observedLength": 3
+        }
+      ],
+      "step": 17
+    },
+    {
+      "id": "rows-21-20",
+      "tool": "list_movements",
+      "definitionHash": "3a554e115b9428fc9db35ec2f9f346b27b816f88667507c776a549c08646f3ac",
+      "status": "FAIL",
+      "ms": 0.22,
+      "code": "ASSERTION",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "ids",
+          "predicates": [
+            "equals"
+          ],
+          "ok": false,
+          "examined": 1,
+          "observedType": "array",
+          "observedLength": 3
+        }
+      ],
+      "step": 18
+    },
+    {
+      "id": "balance-22",
+      "tool": "get_stock",
+      "definitionHash": "39eee44a12701cdac7888405ea563d9034531bc65396beb6e1aa0095385a7deb",
+      "status": "FAIL",
+      "ms": 0.23,
+      "code": "ASSERTION",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "value",
+          "predicates": [
+            "type",
+            "equals"
+          ],
+          "ok": false,
+          "examined": 1,
+          "observedType": "string"
+        },
+        {
+          "index": 1,
+          "path": "unit",
+          "predicates": [
+            "equals"
+          ],
+          "ok": true,
+          "examined": 1
+        }
+      ],
+      "step": 19
+    },
+    {
+      "id": "rows-22-1",
+      "tool": "list_movements",
+      "definitionHash": "3a554e115b9428fc9db35ec2f9f346b27b816f88667507c776a549c08646f3ac",
+      "status": "FAIL",
+      "ms": 0.26,
+      "code": "ASSERTION",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "ids",
+          "predicates": [
+            "equals"
+          ],
+          "ok": false,
+          "examined": 1,
+          "observedType": "array",
+          "observedLength": 1
+        }
+      ],
+      "step": 20
+    },
+    {
+      "id": "rows-22-3",
+      "tool": "list_movements",
+      "definitionHash": "3a554e115b9428fc9db35ec2f9f346b27b816f88667507c776a549c08646f3ac",
+      "status": "FAIL",
+      "ms": 0.23,
+      "code": "ASSERTION",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "ids",
+          "predicates": [
+            "equals"
+          ],
+          "ok": false,
+          "examined": 1,
+          "observedType": "array",
+          "observedLength": 3
+        }
+      ],
+      "step": 21
+    },
+    {
+      "id": "rows-22-20",
+      "tool": "list_movements",
+      "definitionHash": "3a554e115b9428fc9db35ec2f9f346b27b816f88667507c776a549c08646f3ac",
+      "status": "FAIL",
+      "ms": 0.22,
+      "code": "ASSERTION",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "ids",
+          "predicates": [
+            "equals"
+          ],
+          "ok": false,
+          "examined": 1,
+          "observedType": "array",
+          "observedLength": 6
+        }
+      ],
+      "step": 22
+    }
+  ],
+  "warnings": [],
+  "complete": true,
+  "ok": false,
+  "preflight": [
+    {
+      "afterStep": 2,
+      "tools": 2,
+      "expectedHash": "7c9adf96e7e14416c64e08754e1460783dd15bb67e43c59615c57b66487236c8",
+      "observedHash": "7c9adf96e7e14416c64e08754e1460783dd15bb67e43c59615c57b66487236c8",
+      "code": "OK"
+    }
+  ],
+  "protocol": "2025-11-25",
+  "durationMs": 8,
+  "counts": {
+    "PASS": 3,
+    "FAIL": 17,
+    "BLOCKED": 0,
+    "ERROR": 0
+  },
+  "calls": 20
+}

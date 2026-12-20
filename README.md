@@ -88,3 +88,14 @@ Use `--auto` in place of `--map FILE` to compare identical paths. Align array or
 node mcptest.mjs share pack private-summary raw_client/evidence/normal.jsonl
 node mcptest.mjs share review private-summary/case.md --json
 ```
+
+## From failed checks to reviewed patches
+
+Two independent Codex CLI sessions received the same original synthetic warehouse module. One used a private plan, JSON report and repair notes. The other received a [single Markdown handoff](repair_lab/evidence/brief.md) alongside the code. Both proposed patches passed 9 original cases and 20 held-out cases. [Review the experiment](repair_lab/README.md) and rerun all 87 tool calls locally without a model or account.
+
+```sh
+node repair_lab/verify.mjs
+node mcptest.mjs repair --config repair_lab/evidence/plan.json --report repair_lab/evidence/before.json --examples --out Warehouse.md
+```
+
+Leave out `--examples` to omit argument and expectation values. Review the brief before giving it to a coding agent. Retest separately under the original authorization.

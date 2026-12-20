@@ -195,3 +195,12 @@ node mcptest.mjs parity --auto --api api.json --mcp mcp.json
 node mcptest.mjs share pack private-summary raw_client/evidence/normal.jsonl
 node mcptest.mjs share review private-summary/case.md
 ```
+
+## 生成修复单
+
+```sh
+node mcptest.mjs repair --config mcp-plan.json --report first/report.json --out Fix.md
+node repair_lab/verify.mjs
+```
+
+第一条在本机生成针对失败用例的[修复任务](../repair/README.md)。需要在一份文件中交接参数和期望值时，使用 --examples 并确认每个值可以共享。第二条独立复跑[合成仓库两版真实补丁](../repair_lab/README.md)，不调用模型。

@@ -38,6 +38,7 @@ Design and run approved cases
   run --config PLAN.json                  Business checks only, same options as test
   monitor --config PLAN.json --count N --interval SECONDS --max-calls N --out NEW_DIR
   trend --out NEW_DIR REPORT.json ...     Group runs by plan and measure recoveries
+  repair --config PLAN.json --report REPORT.json --out NEW.md [--examples] [--en]
   parity --map FILE|--auto --api FILE --mcp FILE [--web FILE]   Compare two or three JSON samples
   share pack|retest|review ...            Remove paths and times from a Pi / WorkBuddy comparison
   client pi|workbuddy|compare ...        Local client checks on macOS, offline report comparison
@@ -317,6 +318,7 @@ async function main([action,...args]) {
       write(opts.out,html(JSON.parse(read(args[0])),opts))
       return 0
     }
+    case 'repair':return dispatch('repair/cli.mjs',args,cleanEnv())
     case 'parity':return dispatch('parity/cli.mjs',args,cleanEnv())
     case 'share':return dispatch('client_pack/cli.mjs',args,cleanEnv())
     case 'client':return dispatch('raw_client/cli.mjs',args,cleanEnv())

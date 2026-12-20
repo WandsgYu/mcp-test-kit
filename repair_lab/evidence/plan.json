@@ -1,0 +1,194 @@
+{
+  "version": 2,
+  "authorizeReadOnly": true,
+  "endpoint": "http://127.0.0.1:64790/mcp",
+  "timeoutMs": 4000,
+  "budgetMs": 30000,
+  "allowedTools": [
+    "get_stock",
+    "list_movements"
+  ],
+  "binding": {
+    "protocol": "2025-11-25",
+    "identityHash": "57995e1c0008a1387616c2e0fa6adad07f55e5a905a15033ed2d10134842c259",
+    "namesHash": "e2ce003727f93ef9de9af6ad8d4cbb3ea78b9f40c6f377db1fdc299564b604cc",
+    "definitionsHash": "0bb17b1a3a7a39b9f7f5b751d602090f83a3bdcdf3f47fecc710f804711a1dd7"
+  },
+  "cases": [
+    {
+      "id": "stock-before",
+      "tool": "get_stock",
+      "args": {
+        "sku": "CU",
+        "through": "2026-12-16"
+      },
+      "expect": [
+        {
+          "path": "value",
+          "type": "number",
+          "equals": 0
+        },
+        {
+          "path": "unit",
+          "equals": "kg"
+        },
+        {
+          "path": "sku",
+          "equals": "CU"
+        }
+      ]
+    },
+    {
+      "id": "stock-end",
+      "tool": "get_stock",
+      "args": {
+        "sku": "CU",
+        "through": "2026-12-20"
+      },
+      "expect": [
+        {
+          "path": "value",
+          "type": "number",
+          "equals": 10.75
+        },
+        {
+          "path": "unit",
+          "equals": "kg"
+        },
+        {
+          "path": "sku",
+          "equals": "CU"
+        }
+      ]
+    },
+    {
+      "id": "stock-day",
+      "tool": "get_stock",
+      "args": {
+        "sku": "CU",
+        "through": "2026-12-18"
+      },
+      "expect": [
+        {
+          "path": "value",
+          "type": "number",
+          "equals": 11.125
+        },
+        {
+          "path": "unit",
+          "equals": "kg"
+        },
+        {
+          "path": "sku",
+          "equals": "CU"
+        }
+      ]
+    },
+    {
+      "id": "stock-inactive",
+      "tool": "get_stock",
+      "args": {
+        "sku": "ZN",
+        "through": "2026-12-20"
+      },
+      "expect": [
+        {
+          "path": "value",
+          "type": "number",
+          "equals": 0
+        },
+        {
+          "path": "unit",
+          "equals": "kg"
+        },
+        {
+          "path": "sku",
+          "equals": "ZN"
+        }
+      ]
+    },
+    {
+      "id": "recent",
+      "tool": "list_movements",
+      "args": {
+        "sku": "CU",
+        "through": "2026-12-20",
+        "limit": 3
+      },
+      "expect": [
+        {
+          "path": "ids",
+          "equals": [
+            "G",
+            "H",
+            "C"
+          ],
+          "length": 3
+        }
+      ]
+    },
+    {
+      "id": "ties",
+      "tool": "list_movements",
+      "args": {
+        "sku": "CU",
+        "through": "2026-12-18",
+        "limit": 2
+      },
+      "expect": [
+        {
+          "path": "ids",
+          "equals": [
+            "H",
+            "C"
+          ],
+          "length": 2
+        }
+      ]
+    },
+    {
+      "id": "other-sku",
+      "tool": "list_movements",
+      "args": {
+        "sku": "AL",
+        "through": "2026-12-20",
+        "limit": 3
+      },
+      "expect": [
+        {
+          "path": "ids",
+          "equals": [
+            "F"
+          ],
+          "length": 1
+        }
+      ]
+    },
+    {
+      "id": "no-rows",
+      "tool": "list_movements",
+      "args": {
+        "sku": "ZN",
+        "through": "2026-12-20",
+        "limit": 4
+      },
+      "expect": [
+        {
+          "path": "ids",
+          "equals": [],
+          "length": 0
+        }
+      ]
+    },
+    {
+      "id": "bad-limit",
+      "tool": "list_movements",
+      "args": {
+        "sku": "CU",
+        "through": "2026-12-20",
+        "limit": 0
+      },
+      "rpcError": -32602
+    }
+  ]
+}

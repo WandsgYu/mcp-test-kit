@@ -25,5 +25,7 @@ jobs:
         run: node mcptest.mjs demo --out demo-result
       - name: Replay client archive
         run: node runner_ci/verify.mjs
+      - name: Replay warehouse repairs
+        run: node repair_lab/verify.mjs
       - name: Component tests
-        run: node --test --test-concurrency=1 tests/cli.test.mjs tests/report.test.mjs catalog_review/test.mjs selection/test.mjs case_writer/test.mjs selection/phrasing/test.mjs raw_client/compare.test.mjs client_pack/test.mjs parity/test.mjs tests/retest.test.mjs monitor/test.mjs regression/test.mjs channels/test.mjs design/test.mjs engine/test/probe.test.mjs engine/test/catalog.test.mjs onboarding/test.mjs universal/runner.test.mjs acceptance/acceptance.test.mjs
+        run: node --test --test-concurrency=1 tests/cli.test.mjs tests/report.test.mjs catalog_review/test.mjs selection/test.mjs case_writer/test.mjs selection/phrasing/test.mjs raw_client/compare.test.mjs client_pack/test.mjs repair/test.mjs parity/test.mjs tests/retest.test.mjs monitor/test.mjs regression/test.mjs channels/test.mjs design/test.mjs engine/test/probe.test.mjs engine/test/catalog.test.mjs onboarding/test.mjs universal/runner.test.mjs acceptance/acceptance.test.mjs

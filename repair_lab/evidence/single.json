@@ -1,0 +1,419 @@
+{
+  "format": "mcp-business/1",
+  "runId": "08e732a9-a0d3-41f0-a1ee-3d00971f8dbd",
+  "planHash": "d89dde54d35ada95b1ac2ede80a015c0aa4e68ccbe252e82466d77be9cd2ea5b",
+  "startedAt": "2026-12-20T23:45:41.735Z",
+  "transport": "Streamable HTTP",
+  "auth": "none",
+  "timeoutMs": 4000,
+  "budgetMs": 30000,
+  "steps": [
+    {
+      "method": "initialize",
+      "id": 1,
+      "at": "2026-12-20T23:45:41.735Z",
+      "code": "OK",
+      "ms": 9.35
+    },
+    {
+      "method": "notifications/initialized",
+      "at": "2026-12-20T23:45:41.745Z",
+      "code": "OK",
+      "ms": 1.26
+    },
+    {
+      "method": "tools/list",
+      "id": 2,
+      "at": "2026-12-20T23:45:41.746Z",
+      "code": "OK",
+      "ms": 0.86,
+      "preflight": {
+        "afterStep": 2,
+        "tools": 2,
+        "expectedHash": "7c9adf96e7e14416c64e08754e1460783dd15bb67e43c59615c57b66487236c8",
+        "observedHash": "7c9adf96e7e14416c64e08754e1460783dd15bb67e43c59615c57b66487236c8",
+        "code": "OK"
+      }
+    },
+    {
+      "method": "tools/call",
+      "id": 3,
+      "caseId": "stock-before",
+      "at": "2026-12-20T23:45:41.747Z",
+      "code": "OK",
+      "ms": 0.9
+    },
+    {
+      "method": "tools/call",
+      "id": 4,
+      "caseId": "stock-end",
+      "at": "2026-12-20T23:45:41.748Z",
+      "code": "OK",
+      "ms": 0.77
+    },
+    {
+      "method": "tools/call",
+      "id": 5,
+      "caseId": "stock-day",
+      "at": "2026-12-20T23:45:41.749Z",
+      "code": "OK",
+      "ms": 0.6
+    },
+    {
+      "method": "tools/call",
+      "id": 6,
+      "caseId": "stock-inactive",
+      "at": "2026-12-20T23:45:41.750Z",
+      "code": "OK",
+      "ms": 0.58
+    },
+    {
+      "method": "tools/call",
+      "id": 7,
+      "caseId": "recent",
+      "at": "2026-12-20T23:45:41.750Z",
+      "code": "OK",
+      "ms": 1.01
+    },
+    {
+      "method": "tools/call",
+      "id": 8,
+      "caseId": "ties",
+      "at": "2026-12-20T23:45:41.751Z",
+      "code": "OK",
+      "ms": 0.53
+    },
+    {
+      "method": "tools/call",
+      "id": 9,
+      "caseId": "other-sku",
+      "at": "2026-12-20T23:45:41.752Z",
+      "code": "OK",
+      "ms": 0.55
+    },
+    {
+      "method": "tools/call",
+      "id": 10,
+      "caseId": "no-rows",
+      "at": "2026-12-20T23:45:41.752Z",
+      "code": "OK",
+      "ms": 0.36
+    },
+    {
+      "method": "tools/call",
+      "id": 11,
+      "caseId": "bad-limit",
+      "at": "2026-12-20T23:45:41.753Z",
+      "code": "RPC_-32602",
+      "ms": 0.31
+    }
+  ],
+  "results": [
+    {
+      "id": "stock-before",
+      "tool": "get_stock",
+      "definitionHash": "39eee44a12701cdac7888405ea563d9034531bc65396beb6e1aa0095385a7deb",
+      "status": "PASS",
+      "ms": 0.9,
+      "code": "OK",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "value",
+          "predicates": [
+            "type",
+            "equals"
+          ],
+          "ok": true,
+          "examined": 1
+        },
+        {
+          "index": 1,
+          "path": "unit",
+          "predicates": [
+            "equals"
+          ],
+          "ok": true,
+          "examined": 1
+        },
+        {
+          "index": 2,
+          "path": "sku",
+          "predicates": [
+            "equals"
+          ],
+          "ok": true,
+          "examined": 1
+        }
+      ],
+      "step": 3,
+      "change": "RECOVERED",
+      "deltaMs": 0.23,
+      "definitionChanged": false
+    },
+    {
+      "id": "stock-end",
+      "tool": "get_stock",
+      "definitionHash": "39eee44a12701cdac7888405ea563d9034531bc65396beb6e1aa0095385a7deb",
+      "status": "PASS",
+      "ms": 0.77,
+      "code": "OK",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "value",
+          "predicates": [
+            "type",
+            "equals"
+          ],
+          "ok": true,
+          "examined": 1
+        },
+        {
+          "index": 1,
+          "path": "unit",
+          "predicates": [
+            "equals"
+          ],
+          "ok": true,
+          "examined": 1
+        },
+        {
+          "index": 2,
+          "path": "sku",
+          "predicates": [
+            "equals"
+          ],
+          "ok": true,
+          "examined": 1
+        }
+      ],
+      "step": 4,
+      "change": "RECOVERED",
+      "deltaMs": 0.23,
+      "definitionChanged": false
+    },
+    {
+      "id": "stock-day",
+      "tool": "get_stock",
+      "definitionHash": "39eee44a12701cdac7888405ea563d9034531bc65396beb6e1aa0095385a7deb",
+      "status": "PASS",
+      "ms": 0.6,
+      "code": "OK",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "value",
+          "predicates": [
+            "type",
+            "equals"
+          ],
+          "ok": true,
+          "examined": 1
+        },
+        {
+          "index": 1,
+          "path": "unit",
+          "predicates": [
+            "equals"
+          ],
+          "ok": true,
+          "examined": 1
+        },
+        {
+          "index": 2,
+          "path": "sku",
+          "predicates": [
+            "equals"
+          ],
+          "ok": true,
+          "examined": 1
+        }
+      ],
+      "step": 5,
+      "change": "RECOVERED",
+      "deltaMs": 0.09,
+      "definitionChanged": false
+    },
+    {
+      "id": "stock-inactive",
+      "tool": "get_stock",
+      "definitionHash": "39eee44a12701cdac7888405ea563d9034531bc65396beb6e1aa0095385a7deb",
+      "status": "PASS",
+      "ms": 0.58,
+      "code": "OK",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "value",
+          "predicates": [
+            "type",
+            "equals"
+          ],
+          "ok": true,
+          "examined": 1
+        },
+        {
+          "index": 1,
+          "path": "unit",
+          "predicates": [
+            "equals"
+          ],
+          "ok": true,
+          "examined": 1
+        },
+        {
+          "index": 2,
+          "path": "sku",
+          "predicates": [
+            "equals"
+          ],
+          "ok": true,
+          "examined": 1
+        }
+      ],
+      "step": 6,
+      "change": "RECOVERED",
+      "deltaMs": 0.08,
+      "definitionChanged": false
+    },
+    {
+      "id": "recent",
+      "tool": "list_movements",
+      "definitionHash": "3a554e115b9428fc9db35ec2f9f346b27b816f88667507c776a549c08646f3ac",
+      "status": "PASS",
+      "ms": 1.01,
+      "code": "OK",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "ids",
+          "predicates": [
+            "equals",
+            "length"
+          ],
+          "ok": true,
+          "examined": 1
+        }
+      ],
+      "step": 7,
+      "change": "RECOVERED",
+      "deltaMs": 0.56,
+      "definitionChanged": false
+    },
+    {
+      "id": "ties",
+      "tool": "list_movements",
+      "definitionHash": "3a554e115b9428fc9db35ec2f9f346b27b816f88667507c776a549c08646f3ac",
+      "status": "PASS",
+      "ms": 0.53,
+      "code": "OK",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "ids",
+          "predicates": [
+            "equals",
+            "length"
+          ],
+          "ok": true,
+          "examined": 1
+        }
+      ],
+      "step": 8,
+      "change": "RECOVERED",
+      "deltaMs": -0.35,
+      "definitionChanged": false
+    },
+    {
+      "id": "other-sku",
+      "tool": "list_movements",
+      "definitionHash": "3a554e115b9428fc9db35ec2f9f346b27b816f88667507c776a549c08646f3ac",
+      "status": "PASS",
+      "ms": 0.55,
+      "code": "OK",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "ids",
+          "predicates": [
+            "equals",
+            "length"
+          ],
+          "ok": true,
+          "examined": 1
+        }
+      ],
+      "step": 9,
+      "change": "UNCHANGED",
+      "deltaMs": 0.04,
+      "definitionChanged": false
+    },
+    {
+      "id": "no-rows",
+      "tool": "list_movements",
+      "definitionHash": "3a554e115b9428fc9db35ec2f9f346b27b816f88667507c776a549c08646f3ac",
+      "status": "PASS",
+      "ms": 0.36,
+      "code": "OK",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "ids",
+          "predicates": [
+            "equals",
+            "length"
+          ],
+          "ok": true,
+          "examined": 1
+        }
+      ],
+      "step": 10,
+      "change": "UNCHANGED",
+      "deltaMs": -0.01,
+      "definitionChanged": false
+    },
+    {
+      "id": "bad-limit",
+      "tool": "list_movements",
+      "definitionHash": "3a554e115b9428fc9db35ec2f9f346b27b816f88667507c776a549c08646f3ac",
+      "status": "PASS",
+      "ms": 0.31,
+      "code": "RPC_-32602",
+      "step": 11,
+      "change": "UNCHANGED",
+      "deltaMs": -0.01,
+      "definitionChanged": false
+    }
+  ],
+  "warnings": [],
+  "complete": true,
+  "ok": true,
+  "preflight": [
+    {
+      "afterStep": 2,
+      "tools": 2,
+      "expectedHash": "7c9adf96e7e14416c64e08754e1460783dd15bb67e43c59615c57b66487236c8",
+      "observedHash": "7c9adf96e7e14416c64e08754e1460783dd15bb67e43c59615c57b66487236c8",
+      "code": "OK"
+    }
+  ],
+  "protocol": "2025-11-25",
+  "durationMs": 19,
+  "counts": {
+    "PASS": 9,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "ERROR": 0
+  },
+  "calls": 9,
+  "baseline": "a0dbb178-7ad2-4446-b5b0-696d84173eb2"
+}

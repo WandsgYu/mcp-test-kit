@@ -1,0 +1,377 @@
+{
+  "version": 2,
+  "authorizeReadOnly": true,
+  "endpoint": "http://127.0.0.1:64793/mcp",
+  "timeoutMs": 4000,
+  "budgetMs": 30000,
+  "allowedTools": [
+    "get_stock",
+    "list_movements"
+  ],
+  "binding": {
+    "protocol": "2025-11-25",
+    "identityHash": "57995e1c0008a1387616c2e0fa6adad07f55e5a905a15033ed2d10134842c259",
+    "namesHash": "e2ce003727f93ef9de9af6ad8d4cbb3ea78b9f40c6f377db1fdc299564b604cc",
+    "definitionsHash": "0bb17b1a3a7a39b9f7f5b751d602090f83a3bdcdf3f47fecc710f804711a1dd7"
+  },
+  "cases": [
+    {
+      "id": "balance-18",
+      "tool": "get_stock",
+      "args": {
+        "sku": "SN",
+        "through": "2026-12-18"
+      },
+      "expect": [
+        {
+          "path": "value",
+          "type": "number",
+          "equals": 0
+        },
+        {
+          "path": "unit",
+          "equals": "kg"
+        }
+      ]
+    },
+    {
+      "id": "rows-18-1",
+      "tool": "list_movements",
+      "args": {
+        "sku": "SN",
+        "through": "2026-12-18",
+        "limit": 1
+      },
+      "expect": [
+        {
+          "path": "ids",
+          "equals": []
+        }
+      ]
+    },
+    {
+      "id": "rows-18-3",
+      "tool": "list_movements",
+      "args": {
+        "sku": "SN",
+        "through": "2026-12-18",
+        "limit": 3
+      },
+      "expect": [
+        {
+          "path": "ids",
+          "equals": []
+        }
+      ]
+    },
+    {
+      "id": "rows-18-20",
+      "tool": "list_movements",
+      "args": {
+        "sku": "SN",
+        "through": "2026-12-18",
+        "limit": 20
+      },
+      "expect": [
+        {
+          "path": "ids",
+          "equals": []
+        }
+      ]
+    },
+    {
+      "id": "balance-19",
+      "tool": "get_stock",
+      "args": {
+        "sku": "SN",
+        "through": "2026-12-19"
+      },
+      "expect": [
+        {
+          "path": "value",
+          "type": "number",
+          "equals": -0.001
+        },
+        {
+          "path": "unit",
+          "equals": "kg"
+        }
+      ]
+    },
+    {
+      "id": "rows-19-1",
+      "tool": "list_movements",
+      "args": {
+        "sku": "SN",
+        "through": "2026-12-19",
+        "limit": 1
+      },
+      "expect": [
+        {
+          "path": "ids",
+          "equals": [
+            "M1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rows-19-3",
+      "tool": "list_movements",
+      "args": {
+        "sku": "SN",
+        "through": "2026-12-19",
+        "limit": 3
+      },
+      "expect": [
+        {
+          "path": "ids",
+          "equals": [
+            "M1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rows-19-20",
+      "tool": "list_movements",
+      "args": {
+        "sku": "SN",
+        "through": "2026-12-19",
+        "limit": 20
+      },
+      "expect": [
+        {
+          "path": "ids",
+          "equals": [
+            "M1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance-20",
+      "tool": "get_stock",
+      "args": {
+        "sku": "SN",
+        "through": "2026-12-20"
+      },
+      "expect": [
+        {
+          "path": "value",
+          "type": "number",
+          "equals": 0.199
+        },
+        {
+          "path": "unit",
+          "equals": "kg"
+        }
+      ]
+    },
+    {
+      "id": "rows-20-1",
+      "tool": "list_movements",
+      "args": {
+        "sku": "SN",
+        "through": "2026-12-20",
+        "limit": 1
+      },
+      "expect": [
+        {
+          "path": "ids",
+          "equals": [
+            "M3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rows-20-3",
+      "tool": "list_movements",
+      "args": {
+        "sku": "SN",
+        "through": "2026-12-20",
+        "limit": 3
+      },
+      "expect": [
+        {
+          "path": "ids",
+          "equals": [
+            "M3",
+            "M1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rows-20-20",
+      "tool": "list_movements",
+      "args": {
+        "sku": "SN",
+        "through": "2026-12-20",
+        "limit": 20
+      },
+      "expect": [
+        {
+          "path": "ids",
+          "equals": [
+            "M3",
+            "M1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance-21",
+      "tool": "get_stock",
+      "args": {
+        "sku": "SN",
+        "through": "2026-12-21"
+      },
+      "expect": [
+        {
+          "path": "value",
+          "type": "number",
+          "equals": 0.266
+        },
+        {
+          "path": "unit",
+          "equals": "kg"
+        }
+      ]
+    },
+    {
+      "id": "rows-21-1",
+      "tool": "list_movements",
+      "args": {
+        "sku": "SN",
+        "through": "2026-12-21",
+        "limit": 1
+      },
+      "expect": [
+        {
+          "path": "ids",
+          "equals": [
+            "M5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rows-21-3",
+      "tool": "list_movements",
+      "args": {
+        "sku": "SN",
+        "through": "2026-12-21",
+        "limit": 3
+      },
+      "expect": [
+        {
+          "path": "ids",
+          "equals": [
+            "M5",
+            "M2",
+            "M3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rows-21-20",
+      "tool": "list_movements",
+      "args": {
+        "sku": "SN",
+        "through": "2026-12-21",
+        "limit": 20
+      },
+      "expect": [
+        {
+          "path": "ids",
+          "equals": [
+            "M5",
+            "M2",
+            "M3",
+            "M1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance-22",
+      "tool": "get_stock",
+      "args": {
+        "sku": "SN",
+        "through": "2026-12-22"
+      },
+      "expect": [
+        {
+          "path": "value",
+          "type": "number",
+          "equals": 11.485
+        },
+        {
+          "path": "unit",
+          "equals": "kg"
+        }
+      ]
+    },
+    {
+      "id": "rows-22-1",
+      "tool": "list_movements",
+      "args": {
+        "sku": "SN",
+        "through": "2026-12-22",
+        "limit": 1
+      },
+      "expect": [
+        {
+          "path": "ids",
+          "equals": [
+            "M9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rows-22-3",
+      "tool": "list_movements",
+      "args": {
+        "sku": "SN",
+        "through": "2026-12-22",
+        "limit": 3
+      },
+      "expect": [
+        {
+          "path": "ids",
+          "equals": [
+            "M9",
+            "M7",
+            "M5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rows-22-20",
+      "tool": "list_movements",
+      "args": {
+        "sku": "SN",
+        "through": "2026-12-22",
+        "limit": 20
+      },
+      "expect": [
+        {
+          "path": "ids",
+          "equals": [
+            "M9",
+            "M7",
+            "M5",
+            "M2",
+            "M3",
+            "M1"
+          ]
+        }
+      ]
+    }
+  ]
+}
