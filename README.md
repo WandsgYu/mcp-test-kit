@@ -37,3 +37,13 @@ node mcptest.mjs diff before.json after.json --out release
 - [匿名交接](onboarding/README.md) · [授权多客户端运行](service/README.md)
 
 Claude Code compatibility fixtures use scripted Messages API responses. Codex app-server tests use direct calls. Model-assisted generation and Codex tasks are separate opt-in commands and can consume your subscription usage.
+
+## Release checks
+
+[Design an approved plan](design/README.md) from a snapshot, run it twice, then [compare reports in your browser](https://mcpservertest.com/retest/?en) or use the bundled samples locally.
+
+```sh
+node mcptest.mjs retest web/retest/faulty.json web/retest/restored.json --en --out recovery.md --json
+```
+
+[Pi business calls](pi_calls/README.md) · [WorkBuddy Code CLI discovery](workbuddy/ci/README.md)

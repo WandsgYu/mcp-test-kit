@@ -31,7 +31,9 @@ Inspect a release
   TARGET = URL | --config PLAN.json | -- COMMAND [ARGS...]
   Use --token-env NAME for a remote bearer token. Place options before --.
 
-Run approved cases
+Design and run approved cases
+  design draft|select|compile|verify ...   Review test cases from an inspection snapshot
+  retest FIRST.json SECOND.json [--out FILE.md] [--json] [--en]
   test --config PLAN.json [--out NEW_DIR] [--token-env NAME] [--baseline REPORT.json]
   run --config PLAN.json                  Business checks only, same options as test
   history [--json]                        List managed runs
@@ -130,6 +132,7 @@ function engine(action,args) {
     json:{type:'boolean'},help:{type:'boolean',short:'h'}
   }})
   if(plan && action==='call') {
+    check(plan.version===1,'Use run or test for bound plans.')
     const args = JSON.parse(values['args-env']?process.env[values['args-env']]:values.args??'{}')
     check(plan.cases.some(c=>c.tool===values.call && isDeepStrictEqual(c.args,args)),'Use an exact authorized call from the supplied plan.')
   }
@@ -140,6 +143,30 @@ function engine(action,args) {
   }
   const prefix=action==='diff'?['diff']:['inspect','analyze'].includes(action)?['inspect']:[]
   return dispatch('engine/cli.mjs',[...prefix,...before,...child])
+}
+
+async function retest([a,b,...args]) {
+  const opts=parsed(args,['out'],['json','en'])
+  check(a && b,'Supply two business reports, oldest first.')
+  const model=await import('./web/retest/model.mjs')
+  let data
+  try {
+    data=model.compare(model.read(read(a)),model.read(read(b)))
+  } catch(e) {
+    throw new PlanError(({SAME_RUN:'Choose distinct runs.',ORDER:'Use the earlier report first.',PLAN:'Reports must use the same plan.'})[e.message] || 'Supply complete mcp-business/1 reports up to 2 MB each.')
+  }
+  const summary={cases:data.rows.length,failed:0,regressions:0,recovered:0,definitionsChanged:0}
+  for(const row of data.rows) {
+    if(row.status==='FAIL')summary.failed++
+    if(row.regression)summary.regressions++
+    if(row.recovery)summary.recovered++
+    if(row.changed)summary.definitionsChanged++
+  }
+  const report=model.brief(data,opts.en)
+  if(opts.out)write(opts.out,report)
+  if(opts.json)console.log(JSON.stringify(summary))
+  else console.log(report)
+  return summary.failed ? 1 : 0
 }
 
 async function business(action,args) {
@@ -271,6 +298,8 @@ async function main([action,...args]) {
   switch(action) {
     case 'doctor':return doctor(parsed(args,[],['json']).json)
     case 'demo':return demo(args)
+    case 'design':return dispatch('design/cli.mjs',args,cleanEnv())
+    case 'retest':return retest(args)
     case 'test':case 'run':return business(action,args)
     case 'history':case 'report':return saved(action,args)
     case 'validate':{

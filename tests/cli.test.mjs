@@ -93,3 +93,16 @@ test('real local Streamable HTTP plan, retest, baseline and failure exit',async 
   cli(['test',...args,'--out','failed'],1)
   assert.match(cli(['report','--dir','failed','--fix']),/ASSERTION/)
 })
+
+test('offline design and retest with CI output and overwrite guard',t=>{
+  const {cli,file}=context(t)
+  const [a,b,c]=['normal','faulty','restored'].map(x=>join(here,'web','retest',x+'.json'))
+  assert.match(cli(['design','--help']),/compile/)
+  const broken=JSON.parse(cli(['retest',a,b,'--json','--out','repair.md'],1))
+  assert.deepEqual(broken,{cases:10,failed:5,regressions:5,recovered:0,definitionsChanged:1})
+  cli(['retest',b,c,'--out','repair.md'],2)
+  assert.match(readFileSync(file('repair.md'),'utf8'),/unit/)
+  assert.match(cli(['retest',b,c,'--en']),/5 recoveries/)
+  cli(['retest',b,a],2)
+  cli(['retest',a,a],2)
+})

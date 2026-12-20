@@ -1,0 +1,427 @@
+{
+  "format": "mcp-business/1",
+  "runId": "3e2a0a8b-3755-4085-b1bf-be2dcd68e7ca",
+  "planHash": "20187964b304fe1de9a6714d52d217bad9e4c6cea991b167cca674249246e5b2",
+  "startedAt": "2026-12-20T21:22:28.118Z",
+  "transport": "Streamable HTTP",
+  "auth": "none",
+  "timeoutMs": 750,
+  "budgetMs": 30000,
+  "steps": [
+    {
+      "method": "initialize",
+      "id": 1,
+      "at": "2026-12-20T21:22:28.118Z",
+      "code": "OK",
+      "ms": 19.8
+    },
+    {
+      "method": "notifications/initialized",
+      "at": "2026-12-20T21:22:28.138Z",
+      "code": "OK",
+      "ms": 1.63
+    },
+    {
+      "method": "tools/list",
+      "id": 2,
+      "at": "2026-12-20T21:22:28.140Z",
+      "code": "OK",
+      "ms": 0.99
+    },
+    {
+      "method": "tools/list",
+      "id": 3,
+      "at": "2026-12-20T21:22:28.141Z",
+      "code": "OK",
+      "ms": 0.87
+    },
+    {
+      "method": "tools/call",
+      "id": 4,
+      "caseId": "price",
+      "at": "2026-12-20T21:22:28.142Z",
+      "code": "OK",
+      "ms": 1.03
+    },
+    {
+      "method": "tools/call",
+      "id": 5,
+      "caseId": "inventory",
+      "at": "2026-12-20T21:22:28.143Z",
+      "code": "OK",
+      "ms": 0.96
+    },
+    {
+      "method": "tools/call",
+      "id": 6,
+      "caseId": "shipment",
+      "at": "2026-12-20T21:22:28.144Z",
+      "code": "OK",
+      "ms": 0.65
+    },
+    {
+      "method": "tools/call",
+      "id": 7,
+      "caseId": "arrival",
+      "at": "2026-12-20T21:22:28.145Z",
+      "code": "OK",
+      "ms": 0.61
+    },
+    {
+      "method": "tools/call",
+      "id": 8,
+      "caseId": "history",
+      "at": "2026-12-20T21:22:28.146Z",
+      "code": "OK",
+      "ms": 0.99
+    },
+    {
+      "method": "tools/call",
+      "id": 9,
+      "caseId": "search",
+      "at": "2026-12-20T21:22:28.147Z",
+      "code": "OK",
+      "ms": 0.76
+    },
+    {
+      "method": "tools/call",
+      "id": 10,
+      "caseId": "metadata",
+      "at": "2026-12-20T21:22:28.147Z",
+      "code": "OK",
+      "ms": 0.51
+    },
+    {
+      "method": "tools/call",
+      "id": 11,
+      "caseId": "balance",
+      "at": "2026-12-20T21:22:28.148Z",
+      "code": "OK",
+      "ms": 0.39
+    },
+    {
+      "method": "tools/call",
+      "id": 12,
+      "caseId": "not-found",
+      "at": "2026-12-20T21:22:28.148Z",
+      "code": "OK",
+      "ms": 0.31
+    },
+    {
+      "method": "tools/call",
+      "id": 13,
+      "caseId": "invalid-days",
+      "at": "2026-12-20T21:22:28.149Z",
+      "code": "RPC_-32602",
+      "ms": 0.35
+    }
+  ],
+  "results": [
+    {
+      "id": "price",
+      "tool": "get_price",
+      "definitionHash": "222629ee267f7e3ce0e72d03708f5fc6aae6e2654a1efd6e41ab1ebac00c7f62",
+      "status": "PASS",
+      "ms": 1.03,
+      "code": "OK",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "unit",
+          "predicates": [
+            "equals"
+          ],
+          "ok": true,
+          "examined": 1
+        },
+        {
+          "index": 1,
+          "path": "value",
+          "predicates": [
+            "min",
+            "max"
+          ],
+          "ok": true,
+          "examined": 1
+        },
+        {
+          "index": 2,
+          "path": "source",
+          "predicates": [
+            "equals"
+          ],
+          "ok": true,
+          "examined": 1
+        }
+      ],
+      "step": 4,
+      "change": "RECOVERED",
+      "deltaMs": 0.3,
+      "definitionChanged": false
+    },
+    {
+      "id": "inventory",
+      "tool": "get_inventory",
+      "definitionHash": "05017a6046daf94d1263a2bb5c96e029b465c099693cac07c61944b2a6ad8432",
+      "status": "PASS",
+      "ms": 0.96,
+      "code": "OK",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "value",
+          "predicates": [
+            "equals"
+          ],
+          "ok": true,
+          "examined": 1
+        },
+        {
+          "index": 1,
+          "path": "unit",
+          "predicates": [
+            "equals"
+          ],
+          "ok": true,
+          "examined": 1
+        }
+      ],
+      "step": 5,
+      "change": "RECOVERED",
+      "deltaMs": 0.29,
+      "definitionChanged": false
+    },
+    {
+      "id": "shipment",
+      "tool": "get_shipment",
+      "definitionHash": "396637ceacb30adb884973e035efec13c8d9a0d3488c4bf3b998b651f0b7fec1",
+      "status": "PASS",
+      "ms": 0.65,
+      "code": "OK",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "value",
+          "predicates": [
+            "min"
+          ],
+          "ok": true,
+          "examined": 1
+        }
+      ],
+      "step": 6,
+      "change": "RECOVERED",
+      "deltaMs": 0.03,
+      "definitionChanged": false
+    },
+    {
+      "id": "arrival",
+      "tool": "get_arrival",
+      "definitionHash": "a6e3573172475987a621339d1870e4ae4cc8ba3e2ca6dd8e297df8631e4a096e",
+      "status": "PASS",
+      "ms": 0.61,
+      "code": "OK",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "value",
+          "predicates": [
+            "equals"
+          ],
+          "ok": true,
+          "examined": 1
+        }
+      ],
+      "step": 7,
+      "change": "RECOVERED",
+      "deltaMs": -752.19,
+      "definitionChanged": false
+    },
+    {
+      "id": "history",
+      "tool": "get_indicator_history",
+      "definitionHash": "39e05eda9e0043d3b552c382be7b45e22f671f0e5a77cd5efeb529c0dc33670f",
+      "status": "PASS",
+      "ms": 0.99,
+      "code": "OK",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "prices",
+          "predicates": [
+            "length"
+          ],
+          "ok": true,
+          "examined": 1
+        },
+        {
+          "index": 1,
+          "path": "prices.0.date",
+          "predicates": [
+            "equals"
+          ],
+          "ok": true,
+          "examined": 1
+        },
+        {
+          "index": 2,
+          "path": "prices.2.value",
+          "predicates": [
+            "equals"
+          ],
+          "ok": true,
+          "examined": 1
+        },
+        {
+          "index": 3,
+          "path": "prices.*.value",
+          "predicates": [
+            "min",
+            "max"
+          ],
+          "ok": true,
+          "examined": 3
+        }
+      ],
+      "step": 8,
+      "change": "RECOVERED",
+      "deltaMs": 0.04,
+      "definitionChanged": false
+    },
+    {
+      "id": "search",
+      "tool": "search_indicator",
+      "definitionHash": "ef9391998f451fe49b7464c8c253ab466c12d94fa90997e26f4119a0e8f4cdc9",
+      "status": "PASS",
+      "ms": 0.76,
+      "code": "OK",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "matches",
+          "predicates": [
+            "length"
+          ],
+          "ok": true,
+          "examined": 1
+        },
+        {
+          "index": 1,
+          "path": "matches.*.label",
+          "predicates": [
+            "contains"
+          ],
+          "ok": true,
+          "examined": 4
+        }
+      ],
+      "step": 9,
+      "change": "UNCHANGED",
+      "deltaMs": -0.13,
+      "definitionChanged": false
+    },
+    {
+      "id": "metadata",
+      "tool": "get_indicator_metadata",
+      "definitionHash": "35ef252c0cf7d363b6de9ead0bddabf8ee972357c88c20ce2ce10bc285d41fd4",
+      "status": "PASS",
+      "ms": 0.51,
+      "code": "OK",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "unit",
+          "predicates": [
+            "equals"
+          ],
+          "ok": true,
+          "examined": 1
+        }
+      ],
+      "step": 10,
+      "change": "UNCHANGED",
+      "deltaMs": -0.2,
+      "definitionChanged": true
+    },
+    {
+      "id": "balance",
+      "tool": "compare_indicators",
+      "definitionHash": "017b41344a57943d61d21bdd13be0c7957050ff64304282abed572aabb59c779",
+      "status": "PASS",
+      "ms": 0.39,
+      "code": "OK",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "net",
+          "predicates": [
+            "equals"
+          ],
+          "ok": true,
+          "examined": 1
+        }
+      ],
+      "step": 11,
+      "change": "UNCHANGED",
+      "deltaMs": -0.15,
+      "definitionChanged": false
+    },
+    {
+      "id": "not-found",
+      "tool": "search_indicator",
+      "definitionHash": "ef9391998f451fe49b7464c8c253ab466c12d94fa90997e26f4119a0e8f4cdc9",
+      "status": "PASS",
+      "ms": 0.31,
+      "code": "OK",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "matches",
+          "predicates": [
+            "length"
+          ],
+          "ok": true,
+          "examined": 1
+        }
+      ],
+      "step": 12,
+      "change": "UNCHANGED",
+      "deltaMs": -0.03,
+      "definitionChanged": false
+    },
+    {
+      "id": "invalid-days",
+      "tool": "get_indicator_history",
+      "definitionHash": "39e05eda9e0043d3b552c382be7b45e22f671f0e5a77cd5efeb529c0dc33670f",
+      "status": "PASS",
+      "ms": 0.35,
+      "code": "RPC_-32602",
+      "step": 13,
+      "change": "UNCHANGED",
+      "deltaMs": -0.05,
+      "definitionChanged": false
+    }
+  ],
+  "warnings": [],
+  "complete": true,
+  "ok": true,
+  "protocol": "2025-11-25",
+  "durationMs": 32,
+  "counts": {
+    "PASS": 10,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "ERROR": 0
+  },
+  "calls": 10,
+  "baseline": "196df5ea-5823-4851-bba4-4cc28e52b9c1"
+}

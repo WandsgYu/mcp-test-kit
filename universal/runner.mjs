@@ -1,3 +1,5 @@
+import { redact } from '../engine/inspect.mjs'
+import { bindCatalog, mismatch } from './binding.mjs'
 import { randomUUID } from 'node:crypto'
 import { check, Failure, http } from '../engine/transport.mjs'
 import { fingerprint, versions } from '../engine/probe.mjs'
@@ -32,6 +34,9 @@ export async function run(plan,{ token, previous } = {}) {
   const report = { format:'mcp-business/1', runId:randomUUID(), planHash,
     startedAt:new Date().toISOString(), transport:'Streamable HTTP', auth:token ? 'Bearer' : 'none',
     timeoutMs:plan.timeoutMs, budgetMs:plan.budgetMs, steps:[], results:[], warnings:[], complete:false, ok:false }
+  const bound = plan.version === 2
+  if (bound) report.preflight = []
+  const secrets = token ? [token] : []
   let client, seq = 0
   async function send(method,params,caseId) {
     const begun = performance.now()
@@ -75,6 +80,7 @@ export async function run(plan,{ token, previous } = {}) {
     report.protocol = init.protocolVersion
     await send('notifications/initialized')
     const catalog = new Map(), cursors = new Set()
+    const hashes = []
     let cursor
     do {
       const page = await send('tools/list',cursor === undefined ? {} : { cursor })
@@ -83,9 +89,11 @@ export async function run(plan,{ token, previous } = {}) {
         check(typeof tool?.name === 'string' && tool.name && tool.inputSchema?.type === 'object','LIST')
         check(!catalog.has(tool.name),'DUPLICATE')
         check(catalog.size < 10000,'SIZE')
+        const hash = bound ? fingerprint(redact(tool,secrets)) : null
+        if (bound) hashes.push([tool.name,hash])
         if (plan.allowedTools.includes(tool.name)) {
           const denied = tool.annotations?.readOnlyHint === false || tool.annotations?.destructiveHint === true
-          catalog.set(tool.name,{ denied, hash:fingerprint(tool) })
+          catalog.set(tool.name,{ denied, hash:hash ?? fingerprint(tool) })
         } else catalog.set(tool.name,null)
       }
       cursor = page.nextCursor
@@ -94,6 +102,15 @@ export async function run(plan,{ token, previous } = {}) {
         cursors.add(cursor)
       }
     } while (cursor !== undefined)
+    if (bound) {
+      const observed = bindCatalog(init.protocolVersion,redact(init.serverInfo,secrets),hashes)
+      const error = mismatch(plan.binding,observed)
+      const evidence = { afterStep:report.steps.length-1, tools:hashes.length,
+        expectedHash:fingerprint(plan.binding), observedHash:fingerprint(observed), code:error ?? 'OK' }
+      report.preflight.push(evidence)
+      report.steps.at(-1).preflight = evidence
+      check(!error,error)
+    }
     return catalog
   }
   let catalog

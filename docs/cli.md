@@ -92,3 +92,30 @@ node mcptest.mjs harness codex --out next-harness --use-subscription
 ```sh
 node --test tests/cli.test.mjs
 ```
+
+## 设计用例和复测
+
+用快照起草测试，给业务人员审核。脚本生成的候选项没有调用权限。选定项目后，填写只读授权、调用参数和来自独立业务依据的断言。完整的输入示例见[用例设计](../design/README.md)。
+
+```sh
+node mcptest.mjs inspect --out current https://mcpservertest.com/mcp
+node mcptest.mjs design draft current.json proposals
+node mcptest.mjs design select proposals/draft.json review.json C008 C015
+```
+
+审核后再编译。执行器在调用前复核工具目录，遇到版本和工具变化会停止，重新评审快照后再运行。
+
+```sh
+node mcptest.mjs design compile current.json proposals/draft.json review.json approved
+node mcptest.mjs run --config approved/plan.json --out first
+node mcptest.mjs design verify approved/manifest.json first/report.json
+```
+
+在同一计划的两次完整运行间比较结果。附带的三份文件取自本地合成实验。实际使用时改为自己的报告路径。命令也可用[浏览器复测](https://mcpservertest.com/retest/)完成。
+
+```sh
+node mcptest.mjs retest web/retest/normal.json web/retest/faulty.json --out regression.md --json
+node mcptest.mjs retest web/retest/faulty.json web/retest/restored.json --out recovered.md --json
+```
+
+首条命令主动展示故障，返回 1。第二条展示恢复，返回 0。参数、文件或计划不匹配返回 2。仅工具定义发生改变时计入 definitionsChanged，业务断言全部通过时返回 0。用 --en 生成英文修复单。

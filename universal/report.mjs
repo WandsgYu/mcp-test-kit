@@ -1,5 +1,9 @@
 import { hints } from '../engine/probe.mjs'
 const fixes = {
+  PROTOCOL_CHANGED:'Reinspect the endpoint and review the new negotiated protocol before approval.',
+  SERVER_CHANGED:'Check the endpoint and server version against the approved snapshot.',
+  TOOL_SET_CHANGED:'Compare current and approved catalogs. Review added and removed tools before compiling again.',
+  TOOL_DEFINITION_CHANGED:'Compare tool schemas, descriptions and annotations. Reapprove the updated catalog before testing.',
   ASSERTION:'Compare the failing paths with the private plan. Preserve unit, type and array order. Add a regression case for every mismatch.',
   EXPECTED_ERROR_ABSENT:'Check input validation and preserve the documented error contract.',
   READ_ONLY_CONFLICT:'Review the tool implementation and permissions before authorizing a read-only alternative.',
@@ -12,6 +16,7 @@ export function markdown(r,fix = false) {
     r.runId + ' · ' + r.startedAt + ' · ' + r.durationMs + ' ms','',
     'Plan SHA-256 `' + r.planHash + '`','',
     r.counts.PASS + '/' + r.results.length + ' passed · ' + r.counts.FAIL + ' failed · ' + r.counts.BLOCKED + ' blocked · ' + r.counts.ERROR + ' errors · ' + r.calls + ' calls','']
+  for (const p of r.preflight ?? []) lines.push('Catalog check after step '+p.afterStep+' · '+p.tools+' tools · '+p.code,'')
   if (r.baseline) lines.push('Baseline `' + r.baseline + '`','')
   if (fix) lines.push('Use the matching private plan from the project owner. Resolve evidence references against report.json. Do not infer argument values from these identifiers.','')
   else {

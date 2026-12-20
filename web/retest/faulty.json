@@ -1,0 +1,436 @@
+{
+  "format": "mcp-business/1",
+  "runId": "196df5ea-5823-4851-bba4-4cc28e52b9c1",
+  "planHash": "20187964b304fe1de9a6714d52d217bad9e4c6cea991b167cca674249246e5b2",
+  "startedAt": "2026-12-20T21:22:27.224Z",
+  "transport": "Streamable HTTP",
+  "auth": "none",
+  "timeoutMs": 750,
+  "budgetMs": 30000,
+  "steps": [
+    {
+      "method": "initialize",
+      "id": 1,
+      "at": "2026-12-20T21:22:27.225Z",
+      "code": "OK",
+      "ms": 15.63
+    },
+    {
+      "method": "notifications/initialized",
+      "at": "2026-12-20T21:22:27.240Z",
+      "code": "OK",
+      "ms": 1.45
+    },
+    {
+      "method": "tools/list",
+      "id": 2,
+      "at": "2026-12-20T21:22:27.242Z",
+      "code": "OK",
+      "ms": 1.04
+    },
+    {
+      "method": "tools/list",
+      "id": 3,
+      "at": "2026-12-20T21:22:27.243Z",
+      "code": "OK",
+      "ms": 0.74
+    },
+    {
+      "method": "tools/call",
+      "id": 4,
+      "caseId": "price",
+      "at": "2026-12-20T21:22:27.244Z",
+      "code": "OK",
+      "ms": 0.73
+    },
+    {
+      "method": "tools/call",
+      "id": 5,
+      "caseId": "inventory",
+      "at": "2026-12-20T21:22:27.245Z",
+      "code": "OK",
+      "ms": 0.67
+    },
+    {
+      "method": "tools/call",
+      "id": 6,
+      "caseId": "shipment",
+      "at": "2026-12-20T21:22:27.245Z",
+      "code": "OK",
+      "ms": 0.62
+    },
+    {
+      "method": "tools/call",
+      "id": 7,
+      "caseId": "arrival",
+      "at": "2026-12-20T21:22:27.246Z",
+      "code": "TIMEOUT",
+      "ms": 752.8
+    },
+    {
+      "method": "initialize",
+      "id": 8,
+      "at": "2026-12-20T21:22:28.002Z",
+      "code": "OK",
+      "ms": 4.38
+    },
+    {
+      "method": "notifications/initialized",
+      "at": "2026-12-20T21:22:28.006Z",
+      "code": "OK",
+      "ms": 3.88
+    },
+    {
+      "method": "tools/list",
+      "id": 9,
+      "at": "2026-12-20T21:22:28.010Z",
+      "code": "OK",
+      "ms": 1.92
+    },
+    {
+      "method": "tools/list",
+      "id": 10,
+      "at": "2026-12-20T21:22:28.012Z",
+      "code": "OK",
+      "ms": 1.07
+    },
+    {
+      "method": "tools/call",
+      "id": 11,
+      "caseId": "history",
+      "at": "2026-12-20T21:22:28.013Z",
+      "code": "OK",
+      "ms": 0.95
+    },
+    {
+      "method": "tools/call",
+      "id": 12,
+      "caseId": "search",
+      "at": "2026-12-20T21:22:28.014Z",
+      "code": "OK",
+      "ms": 0.89
+    },
+    {
+      "method": "tools/call",
+      "id": 13,
+      "caseId": "metadata",
+      "at": "2026-12-20T21:22:28.015Z",
+      "code": "OK",
+      "ms": 0.71
+    },
+    {
+      "method": "tools/call",
+      "id": 14,
+      "caseId": "balance",
+      "at": "2026-12-20T21:22:28.016Z",
+      "code": "OK",
+      "ms": 0.54
+    },
+    {
+      "method": "tools/call",
+      "id": 15,
+      "caseId": "not-found",
+      "at": "2026-12-20T21:22:28.016Z",
+      "code": "OK",
+      "ms": 0.34
+    },
+    {
+      "method": "tools/call",
+      "id": 16,
+      "caseId": "invalid-days",
+      "at": "2026-12-20T21:22:28.017Z",
+      "code": "RPC_-32602",
+      "ms": 0.4
+    }
+  ],
+  "results": [
+    {
+      "id": "price",
+      "tool": "get_price",
+      "definitionHash": "222629ee267f7e3ce0e72d03708f5fc6aae6e2654a1efd6e41ab1ebac00c7f62",
+      "status": "FAIL",
+      "ms": 0.73,
+      "code": "ASSERTION",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "unit",
+          "predicates": [
+            "equals"
+          ],
+          "ok": false,
+          "examined": 1,
+          "observedType": "string"
+        },
+        {
+          "index": 1,
+          "path": "value",
+          "predicates": [
+            "min",
+            "max"
+          ],
+          "ok": true,
+          "examined": 1
+        },
+        {
+          "index": 2,
+          "path": "source",
+          "predicates": [
+            "equals"
+          ],
+          "ok": true,
+          "examined": 1
+        }
+      ],
+      "step": 4,
+      "change": "REGRESSION",
+      "deltaMs": -0.05,
+      "definitionChanged": false
+    },
+    {
+      "id": "inventory",
+      "tool": "get_inventory",
+      "definitionHash": "05017a6046daf94d1263a2bb5c96e029b465c099693cac07c61944b2a6ad8432",
+      "status": "FAIL",
+      "ms": 0.67,
+      "code": "ASSERTION",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "value",
+          "predicates": [
+            "equals"
+          ],
+          "ok": false,
+          "examined": 1,
+          "observedType": "string"
+        },
+        {
+          "index": 1,
+          "path": "unit",
+          "predicates": [
+            "equals"
+          ],
+          "ok": true,
+          "examined": 1
+        }
+      ],
+      "step": 5,
+      "change": "REGRESSION",
+      "deltaMs": -0.01,
+      "definitionChanged": false
+    },
+    {
+      "id": "shipment",
+      "tool": "get_shipment",
+      "definitionHash": "396637ceacb30adb884973e035efec13c8d9a0d3488c4bf3b998b651f0b7fec1",
+      "status": "FAIL",
+      "ms": 0.62,
+      "code": "TOOL_ERROR",
+      "step": 6,
+      "change": "REGRESSION",
+      "deltaMs": 0.01,
+      "definitionChanged": false
+    },
+    {
+      "id": "arrival",
+      "tool": "get_arrival",
+      "definitionHash": "a6e3573172475987a621339d1870e4ae4cc8ba3e2ca6dd8e297df8631e4a096e",
+      "status": "FAIL",
+      "ms": 752.8,
+      "code": "TIMEOUT",
+      "step": 7,
+      "change": "REGRESSION",
+      "deltaMs": 752.22,
+      "definitionChanged": false
+    },
+    {
+      "id": "history",
+      "tool": "get_indicator_history",
+      "definitionHash": "39e05eda9e0043d3b552c382be7b45e22f671f0e5a77cd5efeb529c0dc33670f",
+      "status": "FAIL",
+      "ms": 0.95,
+      "code": "ASSERTION",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "prices",
+          "predicates": [
+            "length"
+          ],
+          "ok": false,
+          "examined": 1,
+          "observedType": "array",
+          "observedLength": 2
+        },
+        {
+          "index": 1,
+          "path": "prices.0.date",
+          "predicates": [
+            "equals"
+          ],
+          "ok": false,
+          "examined": 1,
+          "observedType": "string"
+        },
+        {
+          "index": 2,
+          "path": "prices.2.value",
+          "predicates": [
+            "equals"
+          ],
+          "ok": false,
+          "examined": 0,
+          "missingSegment": 1
+        },
+        {
+          "index": 3,
+          "path": "prices.*.value",
+          "predicates": [
+            "min",
+            "max"
+          ],
+          "ok": true,
+          "examined": 2
+        }
+      ],
+      "step": 12,
+      "change": "REGRESSION",
+      "deltaMs": 0.15,
+      "definitionChanged": false
+    },
+    {
+      "id": "search",
+      "tool": "search_indicator",
+      "definitionHash": "ef9391998f451fe49b7464c8c253ab466c12d94fa90997e26f4119a0e8f4cdc9",
+      "status": "PASS",
+      "ms": 0.89,
+      "code": "OK",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "matches",
+          "predicates": [
+            "length"
+          ],
+          "ok": true,
+          "examined": 1
+        },
+        {
+          "index": 1,
+          "path": "matches.*.label",
+          "predicates": [
+            "contains"
+          ],
+          "ok": true,
+          "examined": 4
+        }
+      ],
+      "step": 13,
+      "change": "UNCHANGED",
+      "deltaMs": 0.04,
+      "definitionChanged": false
+    },
+    {
+      "id": "metadata",
+      "tool": "get_indicator_metadata",
+      "definitionHash": "c9f58add4dec3c19eff697d2d4ae1e4da610cad378a56a8166482e4901289976",
+      "status": "PASS",
+      "ms": 0.71,
+      "code": "OK",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "unit",
+          "predicates": [
+            "equals"
+          ],
+          "ok": true,
+          "examined": 1
+        }
+      ],
+      "step": 14,
+      "change": "UNCHANGED",
+      "deltaMs": -0.7,
+      "definitionChanged": true
+    },
+    {
+      "id": "balance",
+      "tool": "compare_indicators",
+      "definitionHash": "017b41344a57943d61d21bdd13be0c7957050ff64304282abed572aabb59c779",
+      "status": "PASS",
+      "ms": 0.54,
+      "code": "OK",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "net",
+          "predicates": [
+            "equals"
+          ],
+          "ok": true,
+          "examined": 1
+        }
+      ],
+      "step": 15,
+      "change": "UNCHANGED",
+      "deltaMs": -0.02,
+      "definitionChanged": false
+    },
+    {
+      "id": "not-found",
+      "tool": "search_indicator",
+      "definitionHash": "ef9391998f451fe49b7464c8c253ab466c12d94fa90997e26f4119a0e8f4cdc9",
+      "status": "PASS",
+      "ms": 0.34,
+      "code": "OK",
+      "source": "structuredContent",
+      "assertions": [
+        {
+          "index": 0,
+          "path": "matches",
+          "predicates": [
+            "length"
+          ],
+          "ok": true,
+          "examined": 1
+        }
+      ],
+      "step": 16,
+      "change": "UNCHANGED",
+      "deltaMs": -0.09,
+      "definitionChanged": false
+    },
+    {
+      "id": "invalid-days",
+      "tool": "get_indicator_history",
+      "definitionHash": "39e05eda9e0043d3b552c382be7b45e22f671f0e5a77cd5efeb529c0dc33670f",
+      "status": "PASS",
+      "ms": 0.4,
+      "code": "RPC_-32602",
+      "step": 17,
+      "change": "UNCHANGED",
+      "deltaMs": -0.08,
+      "definitionChanged": false
+    }
+  ],
+  "warnings": [],
+  "complete": true,
+  "ok": false,
+  "protocol": "2025-11-25",
+  "durationMs": 793,
+  "counts": {
+    "PASS": 5,
+    "FAIL": 5,
+    "BLOCKED": 0,
+    "ERROR": 0
+  },
+  "calls": 10,
+  "baseline": "a7539ccb-4e8c-46aa-ac84-cf856a64b94a"
+}

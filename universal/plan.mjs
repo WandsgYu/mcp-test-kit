@@ -1,5 +1,5 @@
 import { isDeepStrictEqual as equal } from 'node:util'
-import { fingerprint } from '../engine/probe.mjs'
+import { fingerprint, versions } from '../engine/probe.mjs'
 
 export class PlanError extends Error {}
 function requireValid(condition,message) {
@@ -26,7 +26,16 @@ function validRule(rule) {
   return !(rule.min > rule.max)
 }
 export function validate(plan) {
-  requireValid(keys(plan,['version','endpoint','authorizeReadOnly','allowedTools','timeoutMs','budgetMs','cases']) && plan.version === 1,'Use a version 1 plan with supported keys.')
+  const fields=['version','endpoint','authorizeReadOnly','allowedTools','timeoutMs','budgetMs','cases']
+  if (plan?.version === 2) {
+    fields.push('binding')
+    const hashes=['identityHash','namesHash','definitionsHash']
+    const b=plan.binding
+    requireValid(keys(b,['protocol',...hashes]) && versions.includes(b.protocol)
+      && hashes.every(key=>typeof b[key]==='string' && /^[a-f0-9]{64}$/.test(b[key])),
+      'Version 2 plans must include the complete binding produced by design compile.')
+  }
+  requireValid(keys(plan,fields) && [1,2].includes(plan.version),'Use a supported version 1 or version 2 plan.')
   requireValid(plan.authorizeReadOnly === true,'Explicit read-only authorization required.')
   let endpoint
   try { endpoint = new URL(plan.endpoint) } catch { throw new PlanError('Invalid endpoint.') }
