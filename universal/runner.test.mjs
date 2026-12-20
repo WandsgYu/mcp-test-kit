@@ -131,3 +131,18 @@ test('auth errors do not expose challenge data and stop calls',async t => {
   assert.equal(report.calls,0)
   assert.ok(!JSON.stringify(report).includes(secret))
 })
+
+test('a bound plan requests its reviewed protocol and stops before a call on negotiated drift',async t=>{
+ const fixture=await launch(0,false)
+ t.after(()=>fixture.close())
+ const plan=JSON.parse(await readFile(join(root,'../monitor/example/plan.json')))
+ plan.endpoint=fixture.endpoint
+ plan.binding.protocol='2025-06-18'
+ const good=await run(plan)
+ assert.equal(good.protocol,'2025-06-18')
+ assert.equal(good.counts.PASS,3)
+ plan.binding.protocol='2025-03-26'
+ const blocked=await run(plan)
+ assert.equal(blocked.error,'PROTOCOL_CHANGED')
+ assert.equal(blocked.calls,0)
+})

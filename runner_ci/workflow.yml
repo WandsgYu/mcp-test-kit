@@ -1,0 +1,64 @@
+name: Public copper client regression
+on:
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: public-copper-regression
+  cancel-in-progress: false
+jobs:
+  clients:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.repository == 'WandsgYu/mcp-test-kit' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/main' &&
+      github.event.repository.default_branch == 'main'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - name: Fetch the exact public commit without checkout credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q .
+          git -c credential.helper= -c core.autocrlf=false fetch -q --no-tags --depth=1 https://github.com/WandsgYu/mcp-test-kit.git "$GITHUB_SHA"
+          git -c core.autocrlf=false checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check the fixed plan and error handling
+        run: node --test runner_ci/test.mjs
+      - name: Install locked clients without lifecycle scripts
+        working-directory: client_lab
+        run: npm ci --omit=optional --ignore-scripts --no-audit --no-fund
+      - name: Compare original pagination and merged-page control
+        shell: bash
+        run: |
+          set -euo pipefail
+          runtime="$(command -v node)"
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            test -x /usr/bin/sandbox-exec
+            sandbox_dir="$(mktemp -d /private/tmp/runner-ci.XXXXXXXX)"
+            trap 'rm -rf "$sandbox_dir"' EXIT
+            cp "$runtime" "$sandbox_dir/node"
+            runtime="$sandbox_dir/node"
+          fi
+          status=0
+          "$runtime" runner_ci/run.mjs | tee runner_ci/result.jsonl || status=$?
+          test "$(wc -l < runner_ci/result.jsonl)" -eq 4
+          "$runtime" runner_ci/summary.mjs >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+      - name: Preserve only the public measurements
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: public-copper-${{ matrix.os }}
+          path: runner_ci/result.jsonl
+          retention-days: 7
+          if-no-files-found: warn

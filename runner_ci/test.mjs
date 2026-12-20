@@ -1,0 +1,67 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {join} from 'node:path'
+import {spawnSync} from 'node:child_process'
+import {fixedPlan,compare,hosted,measure} from './run.mjs'
+
+const read=name=>readFileSync(join(import.meta.dirname,name),'utf8')
+const rows=read('local-macos.jsonl').trim().split('\n').map(line=>JSON.parse(line))
+
+test('fixed website plan is accepted without runtime options',async()=>{
+  const plan=await fixedPlan()
+  assert.equal(plan.endpoint,'https://mcpservertest.com/mcp')
+  assert.deepEqual(plan.cases.map(c=>[c.tool,c.args,c.expect]),[
+    ['get_price',{},[{path:'unit',equals:'元/吨'}]],
+    ['get_inventory',{},[{path:'value',equals:860}]],
+    ['get_indicator_history',{days:3},[{path:'prices',length:3}]]
+  ])
+  const env={GITHUB_ACTIONS:'true',RUNNER_ENVIRONMENT:'github-hosted',GITHUB_EVENT_NAME:'workflow_dispatch',
+    GITHUB_REF:'refs/heads/main',GITHUB_REPOSITORY:'WandsgYu/mcp-test-kit',GITHUB_WORKFLOW:'Public copper client regression'}
+  assert.equal(hosted(env),true)
+  for(const key of Object.keys(env))assert.equal(hosted({...env,[key]:'other'}),false)
+  const yaml=read('workflow.yml')
+  assert.match(yaml,/permissions: \{\}/)
+  assert.match(yaml,/github.event.repository.private == false/)
+  assert.doesNotMatch(yaml,/pull_request|inputs:|secrets\.|workflow_call/)
+})
+
+test('reject arguments and non-hosted execution before accessing any service',()=>{
+  for(const args of [[],['--endpoint','https://example.org'],['--token-stdin']]){
+    const p=spawnSync(process.execPath,[join(import.meta.dirname,'run.mjs'),...args],{env:{},encoding:'utf8',timeout:5000})
+    assert.equal(p.status,2)
+    assert.equal(p.stdout,'')
+    assert.doesNotMatch(p.stderr,/example.org/)
+  }
+})
+
+test('actual Mac rehearsal includes both CLI paths and both pagination modes',()=>{
+  assert.deepEqual(rows.map(row=>[row.client,row.layout,row.clientPages,row.firstTurnTools,row.passed,row.requests]),[
+    ['pi','paged',2,8,3,13],['pi','merged',1,8,3,13],
+    ['workbuddy','paged',1,4,2,10],['workbuddy','merged',1,8,3,13]
+  ])
+  for(const row of rows){
+    assert.equal(row.origin,'local-fixture')
+    assert.equal(row.os,'darwin')
+    assert.deepEqual(compare(row),{ok:row.ok,comparison:row.comparison,passed:row.passed})
+    assert.equal(row.comparison,row.passed===2?'KNOWN_PAGE_GAP':'ALL_PASS')
+    assert.equal(row.ok,row.passed===3)
+    assert.deepEqual(row.results.map(r=>r.upstreamValue),['元/吨',860,row.ok?3:undefined])
+    assert.deepEqual(row.results.map(r=>r.clientValue),row.results.map(r=>r.upstreamValue))
+  }
+})
+
+test('known gap cannot mask a different failure or incomplete evidence',()=>{
+  for(const mutate of [r=>r.completed=false,r=>r.results[0].clientValue=null,r=>r.results[1].server.code='ASSERTION',
+    r=>r.results[2].attempted=true,r=>r.scans.pop(),r=>r.requests++,r=>r.firstTurnTools=5,
+    r=>r.driver='other',r=>r.results[1].clientValue='860',r=>r.version='other',r=>r.upstreamPages=[8]]){
+    const r=structuredClone(rows[2])
+    mutate(r)
+    assert.equal(compare(r).comparison,'REGRESSION')
+  }
+})
+test('other content never enters measurement fields',()=>{
+  assert.equal(measure('C01',{unit:'unexpected text'}),null)
+  assert.equal(measure('C02',{value:'unexpected text'}),null)
+  assert.equal(measure('C03',{prices:['private entry']}),1)
+})

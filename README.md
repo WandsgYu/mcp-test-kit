@@ -57,3 +57,15 @@ node mcptest.mjs retest web/retest/faulty.json web/retest/restored.json --en --o
 [Reproduce paged output validation with the TypeScript SDK](independent_eval/README.md) or [check saved results against all catalog pages](schema_guard/README.md). Each optional tool has its own locked dependencies.
 
 [Review catalog design](catalog_review/README.md) without a model using `node mcptest.mjs review --demo --lang en`. For tool choice and argument evaluation, [connect a local model](selection/README.md) to a saved catalog. The evaluator records proposals and never executes them.
+
+[Draft user questions locally](case_writer/README.md) · [Check tool and argument choices](selection/README.md)
+
+[Pi and WorkBuddy Code CLI on your own Mac](raw_client/README.md) · Compare two recorded runs on any OS with Node 22+.
+
+```sh
+node mcptest.mjs client compare raw_client/evidence/normal.jsonl --lang en
+```
+
+The example exits with status 1. The third task was missing from the WorkBuddy model request.
+
+[Reproduce the three-system paginated and single-page client regression](runner_ci/README.md)

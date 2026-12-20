@@ -1,0 +1,10 @@
+{
+  "cn": ["铜现货现在什么价？","仓里还剩多少吨铜？","过去三天每天的铜价分别是多少？"],
+  "en": ["What's the latest spot price of copper?","How many tonnes of copper do we have in stock?","Give me the daily copper spot prices for the last three days."],
+  "short": ["铜价","铜库存","近3日铜价"],
+  "unit": ["买一吨现货铜现在要多少钱？","现有铜存量是多少吨？","列出最近三天每吨铜的现货报价。"],
+  "trade": ["请报一下今天铜的现货盘面。","铜还有多少现货在库？","我想看最近三个交易日的现货铜价走势。"],
+  "upper": ["LATEST COPPER PRICE","COPPER INVENTORY","COPPER SPOT PRICE LAST 3 DAYS"],
+  "mix": ["铜的 spot price 现在多少？","现在铜 stock 是多少吨？","给我一个铜价的 3-day history。"],
+  "negative": ["只看最新铜价，不看库存。","只要铜库存，不要今天的到货量。","别只给我今天的价格，把最近三天的铜价都给我。"]
+}

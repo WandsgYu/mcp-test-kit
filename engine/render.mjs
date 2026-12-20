@@ -15,6 +15,7 @@ export function render(report, fix = false) {
     }
   } else {
     lines.push([report.transport,report.protocol,report.durationMs + ' ms'].filter(Boolean).join(' · '),'')
+    if (report.offered) lines.push("Offered " + label(report.offered) + " → negotiated " + (report.protocol || "—"),"")
     if (report.auth.status) lines.push(report.auth.status + ' · ' + report.auth.scheme,'')
     if (!fix) {
       for (const key of ['tools','resources','resourceTemplates','prompts']) lines.push('- ' + key + ' · ' + report[key].length)

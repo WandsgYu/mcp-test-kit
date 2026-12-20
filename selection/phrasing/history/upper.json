@@ -1,0 +1,90 @@
+{
+  "format": "mcp-selection-result/1",
+  "runId": "1cf79e78-efb3-42d7-aa96-45c520be9008",
+  "startedAt": "2026-12-20T22:57:43.472Z",
+  "questionHash": "3219f60c3e4388da8290a27c99d8037271c5f70ad1132f383430e9dada5c471e",
+  "catalogHash": "ed553f3540f704c05c5b6be780015a2169a4474b119dda4f864e58f4ec16b45b",
+  "planHash": "126b8635246accd0395dfd39ae25f04a266c2d31e0a23ca491c1e38753f58d69",
+  "provider": {
+    "provider": "openai_compatible",
+    "requestedModel": "qwen-local",
+    "local": true,
+    "nativeToolCalling": "requested-on-demand",
+    "structuredOutput": "requested-on-demand",
+    "retries": 0,
+    "maxRequests": 3,
+    "timeoutMs": 30000
+  },
+  "layout": "all",
+  "declared": 8,
+  "total": 8,
+  "rows": [
+    {
+      "id": "C001",
+      "expected": "T001",
+      "visible": true,
+      "ms": 1012,
+      "usage": {
+        "input": 780,
+        "output": 16,
+        "cachedInput": null,
+        "reasoning": null,
+        "total": 796
+      },
+      "actualModel": "mlx-community/Qwen3-1.7B-4bit",
+      "selected": [
+        "T001"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "C002",
+      "expected": "T002",
+      "visible": true,
+      "ms": 978,
+      "usage": {
+        "input": 780,
+        "output": 13,
+        "cachedInput": null,
+        "reasoning": null,
+        "total": 793
+      },
+      "actualModel": "mlx-community/Qwen3-1.7B-4bit",
+      "selected": [
+        "T002"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "C003",
+      "expected": "T008",
+      "visible": true,
+      "ms": 1068,
+      "usage": {
+        "input": 785,
+        "output": 21,
+        "cachedInput": null,
+        "reasoning": null,
+        "total": 806
+      },
+      "actualModel": "mlx-community/Qwen3-1.7B-4bit",
+      "selected": [
+        "T008"
+      ],
+      "status": "PASS"
+    }
+  ],
+  "mcpCalls": 0,
+  "passed": 3,
+  "complete": true,
+  "providerUsage": {
+    "requests": 3,
+    "retries": 0,
+    "completed": 3,
+    "missingUsage": 0,
+    "input": 2345,
+    "output": 50,
+    "remaining": 0
+  },
+  "ms": 3057
+}

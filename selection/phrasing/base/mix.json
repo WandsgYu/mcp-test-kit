@@ -1,0 +1,90 @@
+{
+  "format": "mcp-selection-result/1",
+  "runId": "f051e54f-5315-4db0-8f91-08380acf60c7",
+  "startedAt": "2026-12-20T22:56:44.111Z",
+  "questionHash": "c0212bc489f31c92edc0063de7ecc2c009d9025d980a7dfcf1eae7c68e6ec880",
+  "catalogHash": "1187eaf8c0a45d3ebabc69d74b6231aee5f181103db70d45c46eff8dfd956105",
+  "planHash": "126b8635246accd0395dfd39ae25f04a266c2d31e0a23ca491c1e38753f58d69",
+  "provider": {
+    "provider": "openai_compatible",
+    "requestedModel": "qwen-local",
+    "local": true,
+    "nativeToolCalling": "requested-on-demand",
+    "structuredOutput": "requested-on-demand",
+    "retries": 0,
+    "maxRequests": 3,
+    "timeoutMs": 30000
+  },
+  "layout": "all",
+  "declared": 8,
+  "total": 8,
+  "rows": [
+    {
+      "id": "C001",
+      "expected": "T001",
+      "visible": true,
+      "ms": 967,
+      "usage": {
+        "input": 772,
+        "output": 13,
+        "cachedInput": null,
+        "reasoning": null,
+        "total": 785
+      },
+      "actualModel": "mlx-community/Qwen3-1.7B-4bit",
+      "selected": [
+        "T001"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "C002",
+      "expected": "T002",
+      "visible": true,
+      "ms": 932,
+      "usage": {
+        "input": 769,
+        "output": 13,
+        "cachedInput": null,
+        "reasoning": null,
+        "total": 782
+      },
+      "actualModel": "mlx-community/Qwen3-1.7B-4bit",
+      "selected": [
+        "T002"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "C003",
+      "expected": "T008",
+      "visible": true,
+      "ms": 1047,
+      "usage": {
+        "input": 772,
+        "output": 21,
+        "cachedInput": null,
+        "reasoning": null,
+        "total": 793
+      },
+      "actualModel": "mlx-community/Qwen3-1.7B-4bit",
+      "selected": [
+        "T008"
+      ],
+      "status": "PASS"
+    }
+  ],
+  "mcpCalls": 0,
+  "passed": 3,
+  "complete": true,
+  "providerUsage": {
+    "requests": 3,
+    "retries": 0,
+    "completed": 3,
+    "missingUsage": 0,
+    "input": 2313,
+    "output": 47,
+    "remaining": 0
+  },
+  "ms": 2946
+}

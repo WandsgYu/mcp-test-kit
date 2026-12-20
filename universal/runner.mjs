@@ -73,7 +73,7 @@ export async function run(plan,{ token, previous } = {}) {
   }
   async function discover() {
     client = http({ url:plan.endpoint, token })
-    const init = await send('initialize',{ protocolVersion:versions[0], capabilities:{}, clientInfo:{ name:'mcp-business',version:'1.0.0' } })
+    const init = await send('initialize',{ protocolVersion:plan.binding?.protocol??versions[0], capabilities:{}, clientInfo:{ name:'mcp-business',version:'1.0.0' } })
     check(versions.includes(init.protocolVersion),'VERSION')
     check(typeof init.serverInfo?.name === 'string' && typeof init.serverInfo.version === 'string','INIT')
     check(object(init.capabilities?.tools),'CAPABILITY')

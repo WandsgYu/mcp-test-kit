@@ -2,7 +2,7 @@
 import { parseArgs } from 'node:util'
 import { fileURLToPath } from 'node:url'
 import { readFile, writeFile } from 'node:fs/promises'
-import { probe, markdown } from './probe.mjs'
+import { probe, markdown, versions } from './probe.mjs'
 
 import { inspect } from './inspect.mjs'
 import { diff } from './diff.mjs'
@@ -15,6 +15,7 @@ const usage = `MCP Server Test
   node cli.mjs inspect [options] URL | -- node server.mjs
   node cli.mjs diff BEFORE.json AFTER.json [--out PREFIX] [--json]
   --header-env X-NAME:ENV  Inspect only, custom credential from environment
+  --protocol YYYY-MM-DD  Inspect only, offer the target client’s protocol version
   --transport http|sse   Streamable HTTP (default) or legacy SSE
   --token-env NAME       Read bearer token from environment
   --timeout MS           Per step (default 10000, max 120000)
@@ -30,7 +31,7 @@ function requireArg(condition) {
 function parse(argv) {
   const action = ['inspect','diff'].includes(argv[0]) ? argv.shift() : 'probe'
   const index = argv.indexOf('--')
-  const values = ['transport','token-env','timeout','call','args','args-env','contains','out','header-env']
+  const values = ['protocol','transport','token-env','timeout','call','args','args-env','contains','out','header-env']
   const { values: v, positionals } = parseArgs({
     args: index < 0 ? argv : argv.slice(0, index), allowPositionals: true,
     options: {
@@ -46,13 +47,14 @@ function parse(argv) {
     requireArg(index < 0 && positionals.length === 2 && Object.keys(v).every(k => ['out','json'].includes(k)))
     return { ...v, action, positionals }
   }
+  requireArg(!v.protocol || (action==='inspect' && versions.includes(v.protocol)))
   requireArg(action === 'probe' || (!v.demo && !v.call))
   requireArg(!v['header-env'] || (action === 'inspect' && index < 0 && !v['token-env']))
   requireArg(!(v.args && v['args-env']))
   requireArg(v.call || !(v.contains || v.args || v['args-env']))
   const args = JSON.parse(v['args-env'] ? process.env[v['args-env']] : v.args ?? '{}')
   requireArg(args && typeof args === 'object' && !Array.isArray(args))
-  const o = { action, timeout, args, call: v.call, contains: v.contains, out: v.out, json: v.json }
+  const o = { action, protocol:v.protocol, timeout, args, call: v.call, contains: v.contains, out: v.out, json: v.json }
   if (v.demo || index >= 0) {
     requireArg(!v.transport && !v['token-env'] && !positionals.length)
     if (v.demo) {

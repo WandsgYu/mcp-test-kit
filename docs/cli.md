@@ -141,3 +141,41 @@ node mcptest.mjs render web/retest/restored.json --before web/retest/faulty.json
 ```
 
 Open the file locally and expand any row to see its checks and JSON references. The file contains no scripts, external assets, arguments, endpoint or returned values. By default it includes case IDs, tool names, paths, plan hash and run ID. Use `--anonymous` to replace those names with ordinal labels and omit both identifiers. Dates, durations, protocol, counts and status codes remain visible. Review the file before sharing it.
+
+## Select a protocol version
+
+Offer the target client's version when collecting the approval snapshot. Review both the offered and negotiated versions. A v2 business plan requests its approved protocol and checks the actual negotiated result before any tool call.
+
+```sh
+node mcptest.mjs inspect --protocol 2025-06-18 --out client-version https://mcpservertest.com/mcp
+```
+
+## 指定握手版本
+
+计划绑定协商后的协议。检查客户环境前，在连接测试页选择客户端实际请求的版本，或在命令行指定版本。服务端可以协商为另一个版本，先核对结果再生成计划。
+
+```sh
+node mcptest.mjs inspect --protocol 2025-06-18 --out codex https://mcpservertest.com/mcp
+```
+
+## 让本地模型起草自然语言问题
+
+需要本机可信并兼容 OpenAI Chat Completions 的推理服务。示例使用 9166 端口。首条命令只起草问题，逐题检查并保存后再执行第二条，模型会看到真实工具定义和问题。两步均不向 MCP 发送请求。
+
+```sh
+node mcptest.mjs questions selection/example/snapshot.json monitor/example/plan.json --model qwen-local --port 9166 --allow-local-model --out draft
+node mcptest.mjs route run selection/example/snapshot.json monitor/example/plan.json draft/questions.json --model qwen-local --port 9166 --allow-local-model --out decisions
+```
+
+[问题生成记录](../case_writer/README.md) · [如何判断工具和参数选择](../selection/README.md)
+
+## 同计划跨客户端对比
+
+```sh
+node mcptest.mjs client compare raw_client/evidence/normal.jsonl
+node mcptest.mjs client compare raw_client/evidence/faulty.jsonl --lang en
+```
+
+两份示例的退出状态都是 1。正常组第三项未出现在 WorkBuddy 的模型请求中，故障组还出现业务断言失败。每行是一款客户端的记录。也可以传入同一计划的两份 JSON，顺序任意。比较过程不联网。退出 0 表示全部用例在两款客户端均通过，2 表示输入不满足比较条件。
+
+在 Mac 上实跑自己的计划，需要 Node.js 24、已安装的指定版本客户端和单独授权。见[准备与复测](../raw_client/README.md)。原始报告留在本机。

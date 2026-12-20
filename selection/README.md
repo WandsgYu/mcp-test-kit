@@ -24,3 +24,5 @@ node mcptest.mjs route run selection/example/snapshot.json monitor/example/plan.
 5. 将示例运行命令中的三个输入依次换成 snapshot.json、plan.json 和 questions.json。模型服务收到的是提议请求，任何工具名与参数都只作比对。多工具、等价路径、最终答案和实际业务值另做端到端测试。
 
 题号 C001 对应计划的第一条用例，T001 对应快照的第一个工具。报告只保留序号、字段位置、模型标识、配置摘要、判定和计量信息。原始输入文件应留在私有目录，模型标识可能带内部信息，分享报告前请检查。
+
+[为什么“近3日铜价”只给今天？96 次本地工具选择对照](phrasing/README.md)

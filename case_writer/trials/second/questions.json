@@ -1,0 +1,19 @@
+{
+  "format": "mcp-selection/1",
+  "planHash": "126b8635246accd0395dfd39ae25f04a266c2d31e0a23ca491c1e38753f58d69",
+  "catalogHash": "1187eaf8c0a45d3ebabc69d74b6231aee5f181103db70d45c46eff8dfd956105",
+  "questions": [
+    {
+      "id": "C01",
+      "text": ""
+    },
+    {
+      "id": "C02",
+      "text": ""
+    },
+    {
+      "id": "C03",
+      "text": ""
+    }
+  ]
+}

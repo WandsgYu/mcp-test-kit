@@ -38,6 +38,8 @@ Design and run approved cases
   run --config PLAN.json                  Business checks only, same options as test
   monitor --config PLAN.json --count N --interval SECONDS --max-calls N --out NEW_DIR
   trend --out NEW_DIR REPORT.json ...     Group runs by plan and measure recoveries
+  client pi|workbuddy|compare ...        Local client checks on macOS, offline report comparison
+  questions SNAPSHOT PLAN ...            Draft natural questions with a local model
   route prepare|run ...                  Test model selection locally, without executing tools
   review SNAPSHOT.json [--out NEW_DIR] [--lang zh|en]   Review tool descriptions and schemas
   render REPORT.json --out FILE.html [--before BASE.json] [--en] [--anonymous]
@@ -53,7 +55,7 @@ Specialized workflows
   verify [DIR]                            Replay existing generated copper cases locally
   generate --out NEW_DIR --count 24 --use-subscription
   harness codex --out NEW_DIR --use-subscription
-Only the last two workflows intentionally request model turns on the synthetic fixture.
+Generate and harness codex can consume subscription usage. Questions and route use a local model.
 See docs/cli.md for evidence, permissions and exit codes.`
 
 const here = fileURLToPath(new URL('./',import.meta.url))
@@ -132,11 +134,12 @@ function engine(action,args) {
     check(index!==-1 && before[index+1] && !before[index+1].startsWith('-'),'Use --tool NAME to authorize a single invocation.')
     before[index]='--call'
   }
-  const strings=['timeout','call','args','args-env','contains','token-env','header-env','transport','out']
+  const strings=['protocol','timeout','call','args','args-env','contains','token-env','header-env','transport','out']
   const {values}=parseArgs({args:before,allowPositionals:true,options:{
     ...Object.fromEntries(strings.map(k=>[k,{type:'string'}])),
     json:{type:'boolean'},help:{type:'boolean',short:'h'}
   }})
+  if(plan?.version===2&&['inspect','analyze'].includes(action)&&!values.protocol)before.push('--protocol',plan.binding.protocol)
   if(plan && action==='call') {
     check(plan.version===1,'Use run or test for bound plans.')
     const args = JSON.parse(values['args-env']?process.env[values['args-env']]:values.args??'{}')
@@ -187,7 +190,7 @@ async function business(action,args) {
   console.log('Reports',dir)
   let analysis
   if(action==='test') {
-    analysis=await inspect({url:new URL(plan.endpoint),token,timeout:plan.timeoutMs})
+    analysis=await inspect({protocol:plan.binding?.protocol,url:new URL(plan.endpoint),token,timeout:plan.timeoutMs})
     write(join(dir,'catalog.json'),analysis)
     write(join(dir,'catalog.md'),render(analysis))
     write(join(dir,'catalog.Fix.md'),render(analysis,true))
@@ -297,7 +300,7 @@ function subscription(action,args) {
 }
 
 async function main([action,...args]) {
-  if(!action || ['help','-h','--help'].includes(action) || (args.length===1 && ['--help','-h'].includes(args[0]))) {
+  if(!action || ['help','-h','--help'].includes(action) || (!['questions','route','client'].includes(action) && args.length===1 && ['--help','-h'].includes(args[0]))) {
     console.log(help)
     return 0
   }
@@ -312,6 +315,8 @@ async function main([action,...args]) {
       write(opts.out,html(JSON.parse(read(args[0])),opts))
       return 0
     }
+    case 'client':return dispatch('raw_client/cli.mjs',args,cleanEnv())
+    case 'questions':return dispatch('case_writer/cli.mjs',args,cleanEnv())
     case 'route':return dispatch('selection/cli.mjs',args,cleanEnv())
     case 'review':return dispatch('catalog_review/cli.mjs',args,cleanEnv())
     case 'trend':return dispatch('regression/cli.mjs',args,cleanEnv())

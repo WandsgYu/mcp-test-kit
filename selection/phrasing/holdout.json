@@ -1,0 +1,6 @@
+{
+  "brief": ["现铜报价", "铜存量", "3天铜价"],
+  "calendar": ["给我最新一笔现货铜报价。","最新的铜库存还有几吨？","到今天为止，连续三天的铜现货价格各是多少？"],
+  "colleague": ["发个铜现价过来","帮我看看铜的结存","帮我拉一下铜最近三天每天的价格"],
+  "email": ["Please send the current copper spot quote.","What is the current stock level for copper?","Could you list spot copper prices over the past 3 days?"]
+}

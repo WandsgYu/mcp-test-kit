@@ -81,9 +81,11 @@ const collections = [
 ]
 export async function inspect(options) {
   const { command, url, token, header, timeout = 10000 } = options
+  const offered=options.protocol??versions[0]
+  check(versions.includes(offered),'VERSION')
   const secrets = [token,header?.value,...(url ? new URL(url).searchParams.values() : [])].filter(Boolean)
   const started = performance.now()
-  const report = { format:'mcp-inspect/1', startedAt:new Date().toISOString(), ok:false,
+  const report = { format:'mcp-inspect/1', offered, startedAt:new Date().toISOString(), ok:false,
     transport:command ? 'stdio' : options.transport ?? 'http', auth:{ mode: token ? 'Bearer' : header ? 'custom' : 'none' },
     tools:[], resources:[], resourceTemplates:[], prompts:[], steps:[], warnings:[] }
   const client = command ? stdio(command) : http(options)
@@ -111,7 +113,7 @@ export async function inspect(options) {
     }
   }
   try {
-    await step('initialize',{ protocolVersion:versions[0], capabilities:{}, clientInfo:{ name:'mcpservertest', version:'0.1.0' } }, init => {
+    await step('initialize',{ protocolVersion:offered, capabilities:{}, clientInfo:{ name:'mcpservertest', version:'0.1.0' } }, init => {
       check(versions.includes(init.protocolVersion),'VERSION')
       check(typeof init.serverInfo?.name === 'string' && typeof init.serverInfo.version === 'string' && object(init.capabilities),'INIT')
       report.protocol = init.protocolVersion

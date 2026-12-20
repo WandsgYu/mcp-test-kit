@@ -109,3 +109,16 @@ test('CLI emits snapshots and repair documents, rejects incomplete input and ref
   assert.equal(cli('diff',a+'.json',out+'.json').status,2)
   assert.equal(cli('inspect','--call','add',...server).status,2)
 })
+
+test('offer a specific supported protocol and record what the service negotiated',async()=>{
+ const command=[process.execPath,fileURLToPath(new URL('../../acceptance/server.mjs',import.meta.url))]
+ const report=await inspect({command,protocol:'2025-06-18'})
+ assert.equal(report.offered,'2025-06-18')
+ assert.equal(report.protocol,report.offered)
+ assert.equal(report.tools.length,8)
+ await assert.rejects(inspect({command,protocol:'wrong'}),/VERSION/)
+ const older=cli('inspect','--json','--protocol','2025-03-26','--',...command)
+ assert.equal(older.status,0)
+ assert.equal(JSON.parse(older.stdout).offered,'2025-03-26')
+ assert.equal(JSON.parse(older.stdout).protocol,'2025-11-25')
+})
