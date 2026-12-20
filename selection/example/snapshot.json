@@ -1,0 +1,486 @@
+{
+  "format": "mcp-inspect/1",
+  "startedAt": "2026-12-20T22:36:37.747Z",
+  "ok": true,
+  "transport": "http",
+  "auth": {
+    "mode": "none"
+  },
+  "tools": [
+    {
+      "name": "get_price",
+      "description": "查询合成市场最新铜现货价格，返回日期、来源、数值和单位（元/吨）。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "date",
+          "source",
+          "id",
+          "label",
+          "unit",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "definitionHash": "222629ee267f7e3ce0e72d03708f5fc6aae6e2654a1efd6e41ab1ebac00c7f62",
+      "discoveredAt": "2026-12-20T22:36:39.441Z"
+    },
+    {
+      "name": "get_inventory",
+      "description": "查询合成市场最新铜库存，返回日期、来源、数值和单位（吨）。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "date",
+          "source",
+          "id",
+          "label",
+          "unit",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "definitionHash": "05017a6046daf94d1263a2bb5c96e029b465c099693cac07c61944b2a6ad8432",
+      "discoveredAt": "2026-12-20T22:36:39.442Z"
+    },
+    {
+      "name": "get_shipment",
+      "description": "查询合成市场最新铜发运量，返回日期、来源、数值和单位（吨）。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "date",
+          "source",
+          "id",
+          "label",
+          "unit",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "definitionHash": "396637ceacb30adb884973e035efec13c8d9a0d3488c4bf3b998b651f0b7fec1",
+      "discoveredAt": "2026-12-20T22:36:39.442Z"
+    },
+    {
+      "name": "get_arrival",
+      "description": "查询合成市场最新铜到货量，返回日期、来源、数值和单位（吨）。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "date",
+          "source",
+          "id",
+          "label",
+          "unit",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "definitionHash": "a6e3573172475987a621339d1870e4ae4cc8ba3e2ca6dd8e297df8631e4a096e",
+      "discoveredAt": "2026-12-20T22:36:39.442Z"
+    },
+    {
+      "name": "search_indicator",
+      "description": "按中文名称或英文标识搜索合成铜市场指标，返回匹配条目及其最新读数。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "description": "中文关键词或英文指标 ID"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "matches": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "unit": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "id",
+                "label",
+                "unit",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "date",
+          "source",
+          "matches"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "definitionHash": "ef9391998f451fe49b7464c8c253ab466c12d94fa90997e26f4119a0e8f4cdc9",
+      "discoveredAt": "2026-12-20T22:36:39.590Z"
+    },
+    {
+      "name": "get_indicator_metadata",
+      "description": "根据标识读取合成铜市场指标名称、计量单位和数据来源。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "price",
+              "inventory",
+              "shipment",
+              "arrival"
+            ],
+            "description": "search_indicator 返回的指标 ID"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "date",
+          "source",
+          "id",
+          "label",
+          "unit"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "definitionHash": "35ef252c0cf7d363b6de9ead0bddabf8ee972357c88c20ce2ce10bc285d41fd4",
+      "discoveredAt": "2026-12-20T22:36:39.590Z"
+    },
+    {
+      "name": "compare_indicators",
+      "description": "计算合成铜市场最新净入库量，返回当日到货减发运的差值及单位。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "net": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "date",
+          "source",
+          "net",
+          "unit"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "definitionHash": "017b41344a57943d61d21bdd13be0c7957050ff64304282abed572aabb59c779",
+      "discoveredAt": "2026-12-20T22:36:39.590Z"
+    },
+    {
+      "name": "get_indicator_history",
+      "description": "查询合成铜现货近 1 至 7 日的价格，返回按日期升序排列的每日价格和单位。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7,
+            "description": "包含最新一天的日历天数"
+          }
+        },
+        "required": [
+          "days"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "prices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "date",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "unit": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "date",
+          "source",
+          "prices",
+          "unit"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "definitionHash": "39e05eda9e0043d3b552c382be7b45e22f671f0e5a77cd5efeb529c0dc33670f",
+      "discoveredAt": "2026-12-20T22:36:39.591Z"
+    }
+  ],
+  "resources": [],
+  "resourceTemplates": [],
+  "prompts": [],
+  "steps": [
+    {
+      "method": "initialize",
+      "ok": true,
+      "ms": 774
+    },
+    {
+      "method": "notifications/initialized",
+      "ok": true,
+      "ms": 769
+    },
+    {
+      "method": "tools/list",
+      "ok": true,
+      "page": 1,
+      "count": 4,
+      "ms": 152
+    },
+    {
+      "method": "tools/list",
+      "ok": true,
+      "page": 2,
+      "count": 4,
+      "ms": 149
+    }
+  ],
+  "warnings": [],
+  "protocol": "2025-11-25",
+  "server": {
+    "name": "copper-demo",
+    "version": "1.0.0"
+  },
+  "instructions": null,
+  "capabilities": {
+    "tools": {}
+  },
+  "analysis": {
+    "issues": [],
+    "descriptionChars": 249,
+    "schemaBytes": 3229
+  },
+  "durationMs": 1846
+}

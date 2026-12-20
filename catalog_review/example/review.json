@@ -1,0 +1,166 @@
+{
+  "format": "catalog-review/1",
+  "method": "offline-rules",
+  "stats": {
+    "tools": 3,
+    "comparedPairs": 3,
+    "descriptionChars": 158,
+    "schemaBytes": 685,
+    "definitionBytes": 1158,
+    "tokenScenarios": {
+      "fourBytes": 290,
+      "twoBytes": 579
+    },
+    "constraints": 2,
+    "advisories": 18
+  },
+  "inventory": [
+    {
+      "id": "T01",
+      "descriptionChars": 22,
+      "inputFields": 1,
+      "outputFields": 3,
+      "schemaBytes": 277,
+      "definitionBytes": 416
+    },
+    {
+      "id": "T02",
+      "descriptionChars": 68,
+      "inputFields": 3,
+      "outputFields": 1,
+      "schemaBytes": 297,
+      "definitionBytes": 468
+    },
+    {
+      "id": "T03",
+      "descriptionChars": 68,
+      "inputFields": 2,
+      "outputFields": 0,
+      "schemaBytes": 111,
+      "definitionBytes": 270
+    }
+  ],
+  "findings": [
+    {
+      "kind": "ADVISORY",
+      "rule": "MIXED_STYLES"
+    },
+    {
+      "kind": "ADVISORY",
+      "rule": "UNBOUNDED_LIST",
+      "tool": "T01"
+    },
+    {
+      "kind": "ADVISORY",
+      "rule": "GENERIC_NAME",
+      "tool": "T02"
+    },
+    {
+      "kind": "ADVISORY",
+      "rule": "NO_FIELD_DESCRIPTION",
+      "tool": "T02",
+      "field": "I02"
+    },
+    {
+      "kind": "ADVISORY",
+      "rule": "TIME_FORMAT",
+      "tool": "T02",
+      "field": "I02"
+    },
+    {
+      "kind": "ADVISORY",
+      "rule": "NO_FIELD_DESCRIPTION",
+      "tool": "T02",
+      "field": "I03"
+    },
+    {
+      "kind": "CONSTRAINT",
+      "rule": "DEFAULT_CONFLICT",
+      "tool": "T02",
+      "field": "I03"
+    },
+    {
+      "kind": "ADVISORY",
+      "rule": "MISSING_OUTPUT_UNIT",
+      "tool": "T02"
+    },
+    {
+      "kind": "ADVISORY",
+      "rule": "MISSING_OUTPUT_TIME",
+      "tool": "T02"
+    },
+    {
+      "kind": "ADVISORY",
+      "rule": "MISSING_OUTPUT_SOURCE",
+      "tool": "T02"
+    },
+    {
+      "kind": "ADVISORY",
+      "rule": "NAME_OVERLAP",
+      "tool": "T02",
+      "otherTool": "T03"
+    },
+    {
+      "kind": "ADVISORY",
+      "rule": "DUPLICATE_DESCRIPTION",
+      "tool": "T02",
+      "otherTool": "T03",
+      "similarity": 100
+    },
+    {
+      "kind": "ADVISORY",
+      "rule": "SIMILAR_BUT_DIFFERENT_EFFECTS",
+      "tool": "T02",
+      "otherTool": "T03"
+    },
+    {
+      "kind": "ADVISORY",
+      "rule": "GENERIC_NAME",
+      "tool": "T03"
+    },
+    {
+      "kind": "ADVISORY",
+      "rule": "NO_FIELD_DESCRIPTION",
+      "tool": "T03",
+      "field": "I01"
+    },
+    {
+      "kind": "ADVISORY",
+      "rule": "ENUM_UNCLEAR",
+      "tool": "T03",
+      "field": "I01"
+    },
+    {
+      "kind": "ADVISORY",
+      "rule": "NO_FIELD_DESCRIPTION",
+      "tool": "T03",
+      "field": "I02"
+    },
+    {
+      "kind": "CONSTRAINT",
+      "rule": "EMPTY_RANGE",
+      "tool": "T03",
+      "field": "I02"
+    },
+    {
+      "kind": "ADVISORY",
+      "rule": "UNIT_UNCLEAR",
+      "tool": "T03",
+      "field": "I02"
+    },
+    {
+      "kind": "ADVISORY",
+      "rule": "NO_OUTPUT_SCHEMA",
+      "tool": "T03"
+    }
+  ],
+  "dependencies": [
+    {
+      "from": "T01",
+      "output": "O02",
+      "to": "T02",
+      "input": "I01",
+      "basis": "NAMED_SOURCE"
+    }
+  ]
+}

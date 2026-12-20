@@ -38,6 +38,8 @@ Design and run approved cases
   run --config PLAN.json                  Business checks only, same options as test
   monitor --config PLAN.json --count N --interval SECONDS --max-calls N --out NEW_DIR
   trend --out NEW_DIR REPORT.json ...     Group runs by plan and measure recoveries
+  route prepare|run ...                  Test model selection locally, without executing tools
+  review SNAPSHOT.json [--out NEW_DIR] [--lang zh|en]   Review tool descriptions and schemas
   render REPORT.json --out FILE.html [--before BASE.json] [--en] [--anonymous]
   channels [RESULT.json]                  Compare result text and structuredContent
   history [--json]                        List managed runs
@@ -310,6 +312,8 @@ async function main([action,...args]) {
       write(opts.out,html(JSON.parse(read(args[0])),opts))
       return 0
     }
+    case 'route':return dispatch('selection/cli.mjs',args,cleanEnv())
+    case 'review':return dispatch('catalog_review/cli.mjs',args,cleanEnv())
     case 'trend':return dispatch('regression/cli.mjs',args,cleanEnv())
     case 'channels':return dispatch('channels/cli.mjs',args,cleanEnv())
     case 'monitor':{

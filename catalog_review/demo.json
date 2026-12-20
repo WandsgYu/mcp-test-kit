@@ -1,0 +1,25 @@
+{
+  "format":"mcp-inspect/1",
+  "ok":true,
+  "tools":[
+    {
+      "name":"search_product",
+      "description":"搜索合成商品名称，返回匹配的商品标识和标题。",
+      "inputSchema":{"type":"object","properties":{"query":{"type":"string","description":"合成商品名关键词"}},"required":["query"]},
+      "outputSchema":{"type":"object","properties":{"matches":{"type":"array","items":{"type":"object","properties":{"product_id":{"type":"string"},"title":{"type":"string"}}}}}}
+    },
+    {
+      "name":"get_data",
+      "description":"Return the latest synthetic purchase price for a product and market.",
+      "annotations":{"readOnlyHint":true},
+      "inputSchema":{"type":"object","properties":{"product_id":{"type":"string","description":"来自 search_product 的商品标识"},"start_date":{"type":"string"},"limit":{"type":"integer","minimum":1,"maximum":30,"default":90}},"required":["product_id"]},
+      "outputSchema":{"type":"object","properties":{"price":{"type":"number"}}}
+    },
+    {
+      "name":"fetchDataV2",
+      "description":"Return the latest synthetic purchase price for a product and market.",
+      "annotations":{"readOnlyHint":false},
+      "inputSchema":{"type":"object","properties":{"status":{"type":"string"},"amount":{"type":"number","minimum":10,"maximum":2}}}
+    }
+  ]
+}

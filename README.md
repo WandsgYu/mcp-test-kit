@@ -55,3 +55,5 @@ node mcptest.mjs retest web/retest/faulty.json web/retest/restored.json --en --o
 [Export offline HTML](docs/cli.md#share-an-offline-report) with `node mcptest.mjs render web/retest/faulty.json --en --anonymous --out report.html`. Add `--before web/retest/normal.json` to show regressions.
 
 [Reproduce paged output validation with the TypeScript SDK](independent_eval/README.md) or [check saved results against all catalog pages](schema_guard/README.md). Each optional tool has its own locked dependencies.
+
+[Review catalog design](catalog_review/README.md) without a model using `node mcptest.mjs review --demo --lang en`. For tool choice and argument evaluation, [connect a local model](selection/README.md) to a saved catalog. The evaluator records proposals and never executes them.
