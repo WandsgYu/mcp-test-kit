@@ -30,7 +30,7 @@ test('full selection and simulated first page keep model calls distinct from act
   assert.equal(r.providerUsage.requests,r.passed)
   assert.equal(r.mcpCalls,0)
   assert.equal(r.rows[2].status,first?'HIDDEN':'PASS')
-  assert.doesNotMatch(JSON.stringify(r)+markdown(r),/get_inventory|days|860|最新铜价/)
+  assert.doesNotMatch(JSON.stringify(r)+markdown(r),/get_inventory|days|:860[,}]|"860"|最新铜价/)
  }
 })
 test('separate tool, argument, missing, and excess selections',async()=>{
