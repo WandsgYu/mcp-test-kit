@@ -19,7 +19,10 @@ function chunks(res,delta) {
   }
   res.end('data: [DONE]\n\n')
 }
-export async function run(client,plan,{endpoint,token,authorized,beforePost}={}) {
+export function run(client,plan,options={}) {
+  return runWith(isolate,client,plan,options)
+}
+export async function runWith(startClient,client,plan,{endpoint,token,authorized,beforePost}) {
   check(['pi','workbuddy'].includes(client)&&authorized===true,'AUTHORIZATION')
   plan=structuredClone(plan)
   const planHash=approve(plan,endpoint,token)
@@ -52,7 +55,7 @@ export async function run(client,plan,{endpoint,token,authorized,beforePost}={})
       res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify({jsonrpc:'2.0',id:body.id,result}))
     }))
     model=await listen(modelPath+'/chat/completions',safe((input,res)=>chunks(res,state.next(input))))
-    await isolate(client,[mcp.port,model.port],remaining,async sandbox=>{
+    await startClient(client,[mcp.port,model.port],remaining,async sandbox=>{
       report.version=sandbox.version
       active=true
       gate=guard(plan,token,()=>{

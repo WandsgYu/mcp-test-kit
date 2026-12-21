@@ -54,8 +54,12 @@ function verdict(reply,task){
   return observed('native',texts[0].text,task)
 }
 
-export async function native(client,plan,{endpoint,token,authorized,beforePost}){
-  check(process.platform==='darwin'&&['codex','claude','sdk'].includes(client)&&authorized,'AUTHORIZATION')
+export async function native(client,plan,options){
+  check(process.platform==='darwin','AUTHORIZATION')
+  return runNative(drive,'/private/tmp/stock-client-',client,plan,options)
+}
+export async function runNative(driver,prefix,client,plan,{endpoint,token,authorized,beforePost}){
+  check(['codex','claude','sdk'].includes(client)&&authorized,'AUTHORIZATION')
   const start=performance.now(),planHash=approve(plan,endpoint,token)
   const report={format:'mcp-matrix-client/1',planHash,client,startedAt:new Date().toISOString(),os:process.platform,release:release(),
     arch:process.arch,node:process.version,driver:client==='claude'?'scripted':'direct',requests:0,clientPages:0,scans:[],completed:false,ok:false,
@@ -65,7 +69,7 @@ export async function native(client,plan,{endpoint,token,authorized,beforePost})
     check(ms>0,'BUDGET')
     return ms
   }
-  const home=await mkdtemp('/private/tmp/stock-client-')
+  const home=await mkdtemp(prefix)
   const path='/'+randomUUID()+'/mcp'
   let gate,relay,discovery,error,active=false,busy=false,count=0,initialized=false,notified=false
   const fail=e=>e instanceof Failure?e.message:'CLIENT'
@@ -111,13 +115,13 @@ export async function native(client,plan,{endpoint,token,authorized,beforePost})
       }catch(e){error??=fail(e);res.writeHead(400).end()}
     })
     const url=relay.url+path
-    report.version=(await drive(client,url,home,[],remaining))[0].version
+    report.version=(await driver(client,url,home,[],remaining))[0].version
     active=true
     gate=guard(plan,token,()=>{allowed();return remaining()},report,beforePost)
     const pages=await gate.open()
     discovery=controller(client,plan,report,gate,pages)
     const tasks=plan.cases.map(({tool,args},index)=>({tool,args,index}))
-    const events=await drive(client,url,home,tasks,remaining)
+    const events=await driver(client,url,home,tasks,remaining)
     allowed()
     active=false
     const refused=events.at(-1).rejection
