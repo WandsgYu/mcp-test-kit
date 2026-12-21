@@ -1,0 +1,64 @@
+[
+  {
+    "tool": "get_weight",
+    "args": {
+      "parcel": "A7"
+    },
+    "value": {
+      "grams": 1260
+    }
+  },
+  {
+    "tool": "get_amount",
+    "args": {
+      "parcel": "A7"
+    },
+    "value": {
+      "yuan": 18
+    }
+  },
+  {
+    "tool": "get_route",
+    "args": {
+      "parcel": "A7",
+      "skip": 1
+    },
+    "value": {
+      "stops": [
+        "山城",
+        "海湾"
+      ]
+    }
+  },
+  {
+    "tool": "get_route",
+    "args": {
+      "parcel": "B2",
+      "skip": 0
+    },
+    "value": {
+      "stops": [
+        "青湖",
+        "云站"
+      ]
+    }
+  },
+  {
+    "tool": "get_days",
+    "args": {
+      "region": "east"
+    },
+    "value": {
+      "days": 2
+    }
+  },
+  {
+    "tool": "get_days",
+    "args": {
+      "region": "north"
+    },
+    "value": {
+      "days": 4
+    }
+  }
+]

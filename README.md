@@ -30,6 +30,9 @@ node mcptest.mjs diff before.json after.json --out release
 
 ## 实验与证据
 
+- [五端公网直连](pulse_ci/README.md) · [临时试连地址](https://mcpservertest.com/trace/)
+- [包裹计费 · 60 组自然语言会话](parcel_lab/README.md)
+
 - [业务断言与复测](universal/README.md) · [故障样本和修复任务](acceptance/examples/Fix.md)
 - [Windows、macOS、Ubuntu 的 18 组类型处理记录](lab/results/README.md)
 - [结构化结果与文本不一致时会丢失哪些字段](compatibility/README.md)

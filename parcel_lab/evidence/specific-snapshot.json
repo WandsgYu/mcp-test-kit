@@ -1,0 +1,310 @@
+{
+  "format": "mcp-inspect/1",
+  "offered": "2025-11-25",
+  "startedAt": "2026-12-21T01:04:15.614Z",
+  "ok": true,
+  "transport": "http",
+  "auth": {
+    "mode": "none"
+  },
+  "tools": [
+    {
+      "name": "get_weight",
+      "description": "取件员用秤称出的实际净重，单位克。计费重请另用 get_billable。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "parcel": {
+            "type": "string",
+            "enum": [
+              "A7",
+              "B2"
+            ]
+          }
+        },
+        "required": [
+          "parcel"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "definitionHash": "91e08e5da20207586cab887de8791317a593f7910709296b059349b946627893",
+      "discoveredAt": "2026-12-21T01:04:15.615Z"
+    },
+    {
+      "name": "get_billable",
+      "description": "运费结算使用的计费重量，单位克。取实重和体积重中的较大值。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "parcel": {
+            "type": "string",
+            "enum": [
+              "A7",
+              "B2"
+            ]
+          }
+        },
+        "required": [
+          "parcel"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "definitionHash": "e34a9fde1615f2cec989050bbb2d89317b2278c1ada825d711ab72a586038c43",
+      "discoveredAt": "2026-12-21T01:04:15.615Z"
+    },
+    {
+      "name": "get_amount",
+      "description": "已缴的运费金额，单位元，排除未付部分。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "parcel": {
+            "type": "string",
+            "enum": [
+              "A7",
+              "B2"
+            ]
+          }
+        },
+        "required": [
+          "parcel"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "definitionHash": "bf292a47c6ce503a4acaa04b58d4ab2ff98562ab87cbefbb58c59915d01afb9f",
+      "discoveredAt": "2026-12-21T01:04:15.615Z"
+    },
+    {
+      "name": "get_balance",
+      "description": "尚需补交的运费差额，单位元。已结清则返回零。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "parcel": {
+            "type": "string",
+            "enum": [
+              "A7",
+              "B2"
+            ]
+          }
+        },
+        "required": [
+          "parcel"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "definitionHash": "84eb4da91bd6e9cd2fee4bcc03b41c18858c30ac2db9512f33b3ed2b4185f265",
+      "discoveredAt": "2026-12-21T01:04:15.615Z"
+    },
+    {
+      "name": "get_route",
+      "description": "按先后顺序列出经过的站点。skip 是要跳过的站数，列出全部时填零。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "parcel": {
+            "type": "string",
+            "enum": [
+              "A7",
+              "B2"
+            ]
+          },
+          "skip": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          }
+        },
+        "required": [
+          "parcel",
+          "skip"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "definitionHash": "16cbe6ca9daf305c19d171fdb0da4ffde4e0197b4a3908d12f32e1c34f9b0c62",
+      "discoveredAt": "2026-12-21T01:04:15.615Z"
+    },
+    {
+      "name": "get_days",
+      "description": "按目的地区查预计运输天数。东区使用 east，北区使用 north。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "region": {
+            "type": "string",
+            "enum": [
+              "east",
+              "north"
+            ]
+          }
+        },
+        "required": [
+          "region"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "definitionHash": "04fe252988ff90793e96828b33805037d9395d70c8d2da3359e4e3b92c2dbf85",
+      "discoveredAt": "2026-12-21T01:04:15.615Z"
+    }
+  ],
+  "resources": [],
+  "resourceTemplates": [],
+  "prompts": [],
+  "steps": [
+    {
+      "method": "initialize",
+      "ok": true,
+      "ms": 1
+    },
+    {
+      "method": "notifications/initialized",
+      "ok": true,
+      "ms": 0
+    },
+    {
+      "method": "tools/list",
+      "ok": true,
+      "page": 1,
+      "count": 6,
+      "ms": 1
+    }
+  ],
+  "warnings": [],
+  "protocol": "2025-11-25",
+  "server": {
+    "name": "parcel-demo",
+    "version": "1.0.0"
+  },
+  "instructions": null,
+  "capabilities": {
+    "tools": {}
+  },
+  "analysis": {
+    "issues": [
+      {
+        "tool": "get_weight",
+        "code": "PARAMETER",
+        "field": "inputSchema.properties.parcel",
+        "level": "advisory",
+        "fix": "Document accepted values and units."
+      },
+      {
+        "tool": "get_weight",
+        "code": "OUTPUT",
+        "field": "outputSchema",
+        "level": "advisory",
+        "fix": "Consider documenting the structured result shape."
+      },
+      {
+        "tool": "get_billable",
+        "code": "PARAMETER",
+        "field": "inputSchema.properties.parcel",
+        "level": "advisory",
+        "fix": "Document accepted values and units."
+      },
+      {
+        "tool": "get_billable",
+        "code": "OUTPUT",
+        "field": "outputSchema",
+        "level": "advisory",
+        "fix": "Consider documenting the structured result shape."
+      },
+      {
+        "tool": "get_amount",
+        "code": "PARAMETER",
+        "field": "inputSchema.properties.parcel",
+        "level": "advisory",
+        "fix": "Document accepted values and units."
+      },
+      {
+        "tool": "get_amount",
+        "code": "OUTPUT",
+        "field": "outputSchema",
+        "level": "advisory",
+        "fix": "Consider documenting the structured result shape."
+      },
+      {
+        "tool": "get_balance",
+        "code": "PARAMETER",
+        "field": "inputSchema.properties.parcel",
+        "level": "advisory",
+        "fix": "Document accepted values and units."
+      },
+      {
+        "tool": "get_balance",
+        "code": "OUTPUT",
+        "field": "outputSchema",
+        "level": "advisory",
+        "fix": "Consider documenting the structured result shape."
+      },
+      {
+        "tool": "get_route",
+        "code": "PARAMETER",
+        "field": "inputSchema.properties.parcel",
+        "level": "advisory",
+        "fix": "Document accepted values and units."
+      },
+      {
+        "tool": "get_route",
+        "code": "PARAMETER",
+        "field": "inputSchema.properties.skip",
+        "level": "advisory",
+        "fix": "Document accepted values and units."
+      },
+      {
+        "tool": "get_route",
+        "code": "OUTPUT",
+        "field": "outputSchema",
+        "level": "advisory",
+        "fix": "Consider documenting the structured result shape."
+      },
+      {
+        "tool": "get_days",
+        "code": "PARAMETER",
+        "field": "inputSchema.properties.region",
+        "level": "advisory",
+        "fix": "Document accepted values and units."
+      },
+      {
+        "tool": "get_days",
+        "code": "OUTPUT",
+        "field": "outputSchema",
+        "level": "advisory",
+        "fix": "Consider documenting the structured result shape."
+      }
+    ],
+    "descriptionChars": 175,
+    "schemaBytes": 878
+  },
+  "durationMs": 2
+}

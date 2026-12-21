@@ -1,0 +1,366 @@
+{
+  "format": "mcp-inspect/1",
+  "offered": "2025-11-25",
+  "startedAt": "2026-12-21T01:01:54.587Z",
+  "ok": true,
+  "transport": "http",
+  "auth": {
+    "mode": "none"
+  },
+  "tools": [
+    {
+      "name": "get_weight",
+      "description": "查询包裹重量",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "parcel": {
+            "type": "string",
+            "enum": [
+              "A7",
+              "B2"
+            ]
+          }
+        },
+        "required": [
+          "parcel"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "definitionHash": "e81ce86c3f18939f8899b8111be7bdafbe13941519e31a1f6add5323c6d9ecb4",
+      "discoveredAt": "2026-12-21T01:01:54.601Z"
+    },
+    {
+      "name": "get_billable",
+      "description": "查询包裹重量",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "parcel": {
+            "type": "string",
+            "enum": [
+              "A7",
+              "B2"
+            ]
+          }
+        },
+        "required": [
+          "parcel"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "definitionHash": "acb97808aaa2c80bda7f1e1b7164f4fb40dc6cdc16f4dbb725cddf61d3cb0d5b",
+      "discoveredAt": "2026-12-21T01:01:54.601Z"
+    },
+    {
+      "name": "get_amount",
+      "description": "查询运费金额",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "parcel": {
+            "type": "string",
+            "enum": [
+              "A7",
+              "B2"
+            ]
+          }
+        },
+        "required": [
+          "parcel"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "definitionHash": "bccef8ac98b9cd6456de41655bc7cfea09a5f557ff0060d3ed474aceaee5ce5a",
+      "discoveredAt": "2026-12-21T01:01:54.601Z"
+    },
+    {
+      "name": "get_balance",
+      "description": "查询运费金额",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "parcel": {
+            "type": "string",
+            "enum": [
+              "A7",
+              "B2"
+            ]
+          }
+        },
+        "required": [
+          "parcel"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "definitionHash": "279de0bd7f4f1dc4f4f9e9d8b53893ed338dc83b088c74952d206b885a4eb353",
+      "discoveredAt": "2026-12-21T01:01:54.601Z"
+    },
+    {
+      "name": "get_route",
+      "description": "查询包裹路线",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "parcel": {
+            "type": "string",
+            "enum": [
+              "A7",
+              "B2"
+            ]
+          },
+          "skip": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          }
+        },
+        "required": [
+          "parcel",
+          "skip"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "definitionHash": "781daf67276c317f5ca3943703545feb874e352b73ddd5131bb3fdbaaaacb640",
+      "discoveredAt": "2026-12-21T01:01:54.601Z"
+    },
+    {
+      "name": "get_days",
+      "description": "查询运输时间",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "region": {
+            "type": "string",
+            "enum": [
+              "east",
+              "north"
+            ]
+          }
+        },
+        "required": [
+          "region"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "definitionHash": "1b91fb00e648858639dc8898a2941ea41b27362d8bf3a45930c3933784f73c1c",
+      "discoveredAt": "2026-12-21T01:01:54.601Z"
+    }
+  ],
+  "resources": [],
+  "resourceTemplates": [],
+  "prompts": [],
+  "steps": [
+    {
+      "method": "initialize",
+      "ok": true,
+      "ms": 10
+    },
+    {
+      "method": "notifications/initialized",
+      "ok": true,
+      "ms": 1
+    },
+    {
+      "method": "tools/list",
+      "ok": true,
+      "page": 1,
+      "count": 6,
+      "ms": 1
+    }
+  ],
+  "warnings": [],
+  "protocol": "2025-11-25",
+  "server": {
+    "name": "parcel-demo",
+    "version": "1.0.0"
+  },
+  "instructions": null,
+  "capabilities": {
+    "tools": {}
+  },
+  "analysis": {
+    "issues": [
+      {
+        "tool": "get_weight",
+        "code": "DESCRIPTION",
+        "field": "description",
+        "level": "advisory",
+        "fix": "Specify the task, input source and result units."
+      },
+      {
+        "tool": "get_weight",
+        "code": "PARAMETER",
+        "field": "inputSchema.properties.parcel",
+        "level": "advisory",
+        "fix": "Document accepted values and units."
+      },
+      {
+        "tool": "get_weight",
+        "code": "OUTPUT",
+        "field": "outputSchema",
+        "level": "advisory",
+        "fix": "Consider documenting the structured result shape."
+      },
+      {
+        "tool": "get_billable",
+        "code": "DESCRIPTION",
+        "field": "description",
+        "level": "advisory",
+        "fix": "Specify the task, input source and result units."
+      },
+      {
+        "tool": "get_billable",
+        "code": "OVERLAP",
+        "field": "description",
+        "level": "advisory",
+        "fix": "Explain when to choose this tool over its counterpart."
+      },
+      {
+        "tool": "get_billable",
+        "code": "PARAMETER",
+        "field": "inputSchema.properties.parcel",
+        "level": "advisory",
+        "fix": "Document accepted values and units."
+      },
+      {
+        "tool": "get_billable",
+        "code": "OUTPUT",
+        "field": "outputSchema",
+        "level": "advisory",
+        "fix": "Consider documenting the structured result shape."
+      },
+      {
+        "tool": "get_amount",
+        "code": "DESCRIPTION",
+        "field": "description",
+        "level": "advisory",
+        "fix": "Specify the task, input source and result units."
+      },
+      {
+        "tool": "get_amount",
+        "code": "PARAMETER",
+        "field": "inputSchema.properties.parcel",
+        "level": "advisory",
+        "fix": "Document accepted values and units."
+      },
+      {
+        "tool": "get_amount",
+        "code": "OUTPUT",
+        "field": "outputSchema",
+        "level": "advisory",
+        "fix": "Consider documenting the structured result shape."
+      },
+      {
+        "tool": "get_balance",
+        "code": "DESCRIPTION",
+        "field": "description",
+        "level": "advisory",
+        "fix": "Specify the task, input source and result units."
+      },
+      {
+        "tool": "get_balance",
+        "code": "OVERLAP",
+        "field": "description",
+        "level": "advisory",
+        "fix": "Explain when to choose this tool over its counterpart."
+      },
+      {
+        "tool": "get_balance",
+        "code": "PARAMETER",
+        "field": "inputSchema.properties.parcel",
+        "level": "advisory",
+        "fix": "Document accepted values and units."
+      },
+      {
+        "tool": "get_balance",
+        "code": "OUTPUT",
+        "field": "outputSchema",
+        "level": "advisory",
+        "fix": "Consider documenting the structured result shape."
+      },
+      {
+        "tool": "get_route",
+        "code": "DESCRIPTION",
+        "field": "description",
+        "level": "advisory",
+        "fix": "Specify the task, input source and result units."
+      },
+      {
+        "tool": "get_route",
+        "code": "PARAMETER",
+        "field": "inputSchema.properties.parcel",
+        "level": "advisory",
+        "fix": "Document accepted values and units."
+      },
+      {
+        "tool": "get_route",
+        "code": "PARAMETER",
+        "field": "inputSchema.properties.skip",
+        "level": "advisory",
+        "fix": "Document accepted values and units."
+      },
+      {
+        "tool": "get_route",
+        "code": "OUTPUT",
+        "field": "outputSchema",
+        "level": "advisory",
+        "fix": "Consider documenting the structured result shape."
+      },
+      {
+        "tool": "get_days",
+        "code": "DESCRIPTION",
+        "field": "description",
+        "level": "advisory",
+        "fix": "Specify the task, input source and result units."
+      },
+      {
+        "tool": "get_days",
+        "code": "PARAMETER",
+        "field": "inputSchema.properties.region",
+        "level": "advisory",
+        "fix": "Document accepted values and units."
+      },
+      {
+        "tool": "get_days",
+        "code": "OUTPUT",
+        "field": "outputSchema",
+        "level": "advisory",
+        "fix": "Consider documenting the structured result shape."
+      }
+    ],
+    "descriptionChars": 36,
+    "schemaBytes": 878
+  },
+  "durationMs": 14
+}

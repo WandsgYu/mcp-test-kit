@@ -1,0 +1,161 @@
+{
+  "version": 2,
+  "endpoint": "http://127.0.0.1:60647/mcp",
+  "authorizeReadOnly": true,
+  "binding": {
+    "protocol": "2025-11-25",
+    "identityHash": "f565846871997d9a829eceb6175af9bf2aad5ee39646b26266e32386db16c2b6",
+    "namesHash": "605244dc729f5f1ede6867065bb21c60b90079742800904810ed3be3d09dde14",
+    "definitionsHash": "70f342ce520c4e9530fa22ad31a5fadc48644d2d1a37fa56a86c6b2003e1639f"
+  },
+  "allowedTools": [
+    "get_amount",
+    "get_balance",
+    "get_billable",
+    "get_days",
+    "get_route",
+    "get_weight"
+  ],
+  "budgetMs": 60000,
+  "timeoutMs": 4000,
+  "cases": [
+    {
+      "id": "P01",
+      "tool": "get_weight",
+      "args": {
+        "parcel": "A7"
+      },
+      "expect": [
+        {
+          "path": "grams",
+          "equals": 1260
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "tool": "get_billable",
+      "args": {
+        "parcel": "A7"
+      },
+      "expect": [
+        {
+          "path": "grams",
+          "equals": 1800
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "tool": "get_amount",
+      "args": {
+        "parcel": "A7"
+      },
+      "expect": [
+        {
+          "path": "yuan",
+          "equals": 18
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "tool": "get_balance",
+      "args": {
+        "parcel": "A7"
+      },
+      "expect": [
+        {
+          "path": "yuan",
+          "equals": 7
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "tool": "get_balance",
+      "args": {
+        "parcel": "B2"
+      },
+      "expect": [
+        {
+          "path": "yuan",
+          "equals": 0
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "tool": "get_amount",
+      "args": {
+        "parcel": "B2"
+      },
+      "expect": [
+        {
+          "path": "yuan",
+          "equals": 12
+        }
+      ]
+    },
+    {
+      "id": "P07",
+      "tool": "get_route",
+      "args": {
+        "parcel": "A7",
+        "skip": 1
+      },
+      "expect": [
+        {
+          "path": "stops",
+          "equals": [
+            "山城",
+            "海湾"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P08",
+      "tool": "get_route",
+      "args": {
+        "parcel": "B2",
+        "skip": 0
+      },
+      "expect": [
+        {
+          "path": "stops",
+          "equals": [
+            "青湖",
+            "云站"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P09",
+      "tool": "get_days",
+      "args": {
+        "region": "east"
+      },
+      "expect": [
+        {
+          "path": "days",
+          "equals": 2
+        }
+      ]
+    },
+    {
+      "id": "P10",
+      "tool": "get_days",
+      "args": {
+        "region": "north"
+      },
+      "expect": [
+        {
+          "path": "days",
+          "equals": 4
+        }
+      ]
+    }
+  ]
+}
