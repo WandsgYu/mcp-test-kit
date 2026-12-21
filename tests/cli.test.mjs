@@ -62,6 +62,11 @@ test('offline demo and protected history',t=>{
   cli(['demo'])
   const [row]=JSON.parse(cli(['history','--json']))
   assert(row.ok && row.kind==='demo')
+  const folder=file('history/'+row.id)
+  const fault=JSON.parse(readFileSync(join(folder,'report.json'))).runs[1]
+  for (const name of ['Fix.md','events.jsonl']) {
+    assert.deepEqual(readFileSync(join(folder,name)),readFileSync(join(folder,fault,name)))
+  }
   assert.match(cli(['report','--run-id',row.id]),/10\/10/)
   assert.match(cli(['report','--run-id',row.id,'--fix']),/TIMEOUT/)
   assert.equal(JSON.parse(readFileSync(file('history/'+row.id+'/verification.json'))).cases,24)

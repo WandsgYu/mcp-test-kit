@@ -248,7 +248,7 @@ async function demo(args) {
     generated?'本地复跑 '+generated.cases+' 条历史生成用例，共调用 '+generated.calls+' 次工具。':'历史用例复跑失败。',
     '本次使用仓库内的固定用例和合成服务，无模型请求。','')
   write(join(dir,'report.md'),lines.join('\n'))
-  write(join(dir,'Fix.md'),read(join(dir,faulty.run.id,'Fix.md')))
+  for (const name of ['Fix.md','events.jsonl']) write(join(dir,name),read(join(dir,faulty.run.id,name)))
   write(join(dir,'report.json'),{...summary,generated,found,runs:reports.map(r=>r.run.id)})
   write(join(dir,'summary.json'),summary)
   console.log(lines.join('\n'))
