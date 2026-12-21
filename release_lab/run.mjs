@@ -8,22 +8,23 @@ import assert from 'node:assert/strict'
 
 const env=process.env
 const group=env.RELEASE_GROUP
+const followup=env.GITHUB_WORKFLOW==='October installation replay'
 assert.equal(process.argv.length,2)
 assert.ok(env.GITHUB_ACTIONS==='true'&&env.GITHUB_REPOSITORY==='WandsgYu/mcp-test-kit'&&
   env.GITHUB_REF==='refs/heads/main'&&env.RUNNER_ENVIRONMENT==='github-hosted'&&env.GITHUB_EVENT_NAME==='workflow_dispatch'&&
-  env.GITHUB_WORKFLOW==='Catalog version study'&&['sep','oct','nov','dec','current'].includes(group))
+  (followup?group==='oct':env.GITHUB_WORKFLOW==='Catalog version study'&&['sep','oct','nov','dec','current'].includes(group)))
 const root=join(import.meta.dirname,group)
 const read=async path=>JSON.parse(await readFile(path,'utf8'))
 const names=Array.from({length:8},(_,i)=>'read_'+(i+1))
 const layouts={single:[names],paged:[names.slice(0,4),names.slice(4)],empty:[names.slice(0,4),[],names.slice(4)]}
 const versions=(await read(join(root,'package.json'))).dependencies
-async function measure(client,layout){
+async function measure(client,layout,filter){
  const pi=client==='pi'
  const pkg=pi?'@earendil-works/pi-coding-agent':'@tencent-ai/codebuddy-code'
  const path=join(root,'node_modules',pkg)
  const version=versions[pkg]
  const pages=layouts[layout],log={pages:[],blocked:0,rounds:[]}
- const report={group,client,version,layout,os:process.platform,arch:process.arch,release:release(),node:process.version,
+ const report={group,client,version,layout,filter,os:process.platform,arch:process.arch,release:release(),node:process.version,
    started:new Date().toISOString(),stage:'package'}
  const home=await mkdtemp(join(tmpdir(),'version-'))
  const cwd=join(home,'empty')
@@ -60,7 +61,8 @@ async function measure(client,layout){
    if(pi){
      await save('models.json',{providers:{lab:{baseUrl,api:'openai-completions',apiKey:'local-only',models:[{id:'scripted'}]}}})
      await save('mcp.json',{mcpServers:{lab:{url,exposure:'direct'}}})
-     const text=await cli('--provider','lab','--model','scripted','--mode','json','--no-session','--tools','mcp__lab__*','Read catalog.')
+     const flags=filter==='auto'?[]:filter==='exact'?['--tools',names.map(n=>'mcp__lab__'+n).join(',')]:['--tools','mcp__lab__*']
+     const text=await cli('--provider','lab','--model','scripted','--mode','json','--no-session',...flags,'Read catalog.')
      report.stage='completion'
      assert.equal(JSON.parse(text.split('\n').at(-1)).type,'agent_settled')
    }else{
@@ -76,7 +78,7 @@ async function measure(client,layout){
    assert.equal(log.blocked,0)
    report.stage=log.pages.length?'complete':'no-list'
  }catch(err){
-   report.error=err.killed?'TIMEOUT':err.code==='ERR_ASSERTION'?'CHECK':'EXIT'
+   report.error=/Cannot find module 'esbuild'/.test(err.stderr||'')?'ESBUILD':err.killed?'TIMEOUT':err.code==='ERR_ASSERTION'?'CHECK':'EXIT'
  }finally{
    endpoint.close();model.close()
    await rm(home,{recursive:true,force:true,maxRetries:5})
@@ -88,4 +90,7 @@ async function measure(client,layout){
  assert.equal(log.blocked,0)
  console.log(JSON.stringify(report))
 }
-for(const client of ['pi','workbuddy'])for(const layout of Object.keys(layouts))await measure(client,layout)
+for(const client of ['pi','workbuddy']){
+ const choices=client==='pi'&&followup?['pattern','exact','auto']:['pattern']
+ for(const filter of choices)for(const layout of Object.keys(layouts))await measure(client,layout,filter)
+}
