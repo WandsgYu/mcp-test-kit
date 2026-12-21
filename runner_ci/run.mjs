@@ -26,18 +26,20 @@ export async function fixedPlan(){
   check(approve(plan,endpoint)===hash,'PLAN_HASH')
   return plan
 }
-export function hosted(env){
+export const inventoryHost=env=>onRunner(env)&&env.GITHUB_WORKFLOW==='Inventory channel audit'
+export const hosted=env=>onRunner(env)&&env.GITHUB_WORKFLOW==='Public copper client regression'
+function onRunner(env){
   return env.GITHUB_ACTIONS==='true'&&env.RUNNER_ENVIRONMENT==='github-hosted'&&env.GITHUB_EVENT_NAME==='workflow_dispatch'&&
-    env.GITHUB_REF==='refs/heads/main'&&env.GITHUB_REPOSITORY===fixedRepo&&env.GITHUB_WORKFLOW==='Public copper client regression'
+    env.GITHUB_REF==='refs/heads/main'&&env.GITHUB_REPOSITORY===fixedRepo
 }
 
 // Hosted macOS Pi 1.10.0 exits with SIGSEGV even on --version under sandbox-exec.
 // Only the fixed public workflow uses fresh temp homes on ephemeral workers.
 // Local rehearsals and the customer CLI always keep the macOS sandbox.
 // Configuration and workspace are fresh and CLI processes receive an explicit environment.
-async function session(sandboxed,client,ports,remaining,fn){
+export async function session(sandboxed,client,ports,remaining,fn){
   if(sandboxed)return isolate(client,ports,remaining,fn)
-  check(hosted(process.env)&&['win32','linux','darwin'].includes(process.platform),'HOSTED_ONLY')
+  check((hosted(process.env)||inventoryHost(process.env))&&['win32','linux','darwin'].includes(process.platform),'HOSTED_ONLY')
   const home=await mkdtemp(join(tmpdir(),'copper-cli-'))
   const cwd=join(home,'empty'),pi=client==='pi',config=join(home,pi?'.pi/agent':'.codebuddy')
   const entry=join(root,'client_lab/node_modules',pi?'@earendil-works/pi-coding-agent/dist/bundle/cli.js':'@tencent-ai/codebuddy-code/bin/codebuddy')
@@ -64,7 +66,7 @@ async function session(sandboxed,client,ports,remaining,fn){
   }finally{await rm(home,{recursive:true,force:true,maxRetries:5,retryDelay:200})}
 }
 
-function chunks(res,delta){
+export function chunks(res,delta){
   res.writeHead(200,{'Content-Type':'text/event-stream'})
   for(const [i,d] of [{role:'assistant'},delta,{}].entries()){
     const finish_reason=i===2?(delta.tool_calls?'tool_calls':'stop'):null
