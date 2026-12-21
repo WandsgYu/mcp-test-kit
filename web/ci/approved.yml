@@ -63,6 +63,7 @@ jobs:
           CROSS_OS: ${{ matrix.os }}
           CROSS_SCOPE: approved-synthetic-only
           CROSS_PAGES: '@PAGES@'
+          CROSS_CASES: '@SIZE@'
           CROSS_PLAN: ${{ secrets.MCP_APPROVED_PLAN }}
           CROSS_ENDPOINT: ${{ secrets.MCP_APPROVED_ENDPOINT }}
           CROSS_DIGEST: ${{ vars.MCP_APPROVED_PLAN_HASH }}
@@ -73,5 +74,48 @@ jobs:
         with:
           name: cross-${{ matrix.client }}-${{ matrix.os }}
           path: cross-result.json
+          retention-days: 1
+          if-no-files-found: error
+  report:
+    needs: clients
+    if: >-
+      !cancelled() && needs.clients.result != 'skipped' &&
+      github.event_name == 'workflow_dispatch' && github.run_attempt == 1 &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Fetch the approved reporter
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q .
+          git -c credential.helper= fetch -q --no-tags --depth=1 https://github.com/WandsgYu/mcp-test-kit.git "@REF@"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "@REF@"
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: cross-*
+          path: client-records
+          digest-mismatch: error
+      - name: Summarize the whole run
+        env:
+          COLLECT_CLIENTS: '@CLIENTS@'
+          COLLECT_SYSTEMS: '@SYSTEMS@'
+          CROSS_CASES: '@SIZE@'
+          CROSS_PAGES: '@PAGES@'
+        run: node cross_ci/collect.mjs
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: acceptance-report
+          path: |
+            acceptance.md
+            acceptance.zh.md
+            acceptance.json
           retention-days: 1
           if-no-files-found: error

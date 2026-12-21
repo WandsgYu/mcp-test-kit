@@ -12,3 +12,14 @@ for(const os of Object.keys(targets))for(const [client,version] of Object.entrie
   pagesRead:first?1:2,pages:2,verdicts:['PASS','PASS',first?'HIDDEN':'PASS'],stage:null})
 }
 console.log('15 sessions, 42 passes, 3 hidden, 42 calls, 186 POSTs')
+import {aggregate,markdown} from './summary.mjs'
+const source=type=>readFileSync(new URL('./archive/acceptance.'+type,import.meta.url),'utf8').replaceAll('\r\n','\n')
+const doc=JSON.parse(source('json'))
+assert.equal(doc.run,'50709915878')
+const result=aggregate(doc.jobs,doc)
+assert.deepEqual(result,doc)
+assert.equal(result.counts.HIDDEN,3)
+assert.equal(result.counts.PASS,42)
+assert.equal(markdown(result,true),source('md'))
+assert.equal(markdown(result),source('zh.md'))
+console.log('15 sessions, both summaries reproduced')

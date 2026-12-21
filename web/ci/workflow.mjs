@@ -1,5 +1,5 @@
 // Only the enumerated choices and a fixed public commit enter the YAML.
-export const ref='51f7825be440bdd52554d2567bfd8d1ca499292c'
+export const ref='15cfa1194744abc01984dbaa5eb1efcd32d6a7fc'
 export const systems=['windows-latest','macos-latest','ubuntu-latest']
 export const clients=['codex','claude','pi','workbuddy','sdk']
 function selection(values,known){
@@ -14,7 +14,7 @@ export function scope({os,selected,pages,size}){
 }
 export function generate(template,options){
  const {groups,tools}=scope(options)
- const text=template.replaceAll('@SYSTEMS@',groups).replaceAll('@CLIENTS@',tools).replaceAll('@PAGES@',String(options.pages)).replaceAll('@REF@',ref)
+ const text=template.replaceAll('@SYSTEMS@',groups).replaceAll('@CLIENTS@',tools).replaceAll('@PAGES@',String(options.pages)).replaceAll('@SIZE@',String(options.size)).replaceAll('@REF@',ref)
  if(/@[A-Z]+@/.test(text)||!text.startsWith('name: MCP client acceptance\n'))throw Error('TEMPLATE')
  return text
 }
