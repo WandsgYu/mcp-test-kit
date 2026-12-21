@@ -33,8 +33,10 @@ node mcptest.mjs diff before.json after.json --out release
 - [为自己的私有仓库配置五端复测](cross_ci/README.md) · [网页生成工作流](https://mcpservertest.com/ci/)
 - [按数值、单位和业务用语核对终端回答](answer_review/README.md)
 
+- [Ten client builds · 126 launch attempts](release_lab/README.md) · [十个版本对照](https://mcpservertest.com/reports/client-versions/)
+- [Qwen Code search and approval](qwen_lab/README.md) · [从连接到库存回传](https://mcpservertest.com/reports/qwen-code/)
 - [五端公网直连](pulse_ci/README.md) · [临时试连地址](https://mcpservertest.com/trace/)
-- [包裹计费 · 60 组自然语言会话](parcel_lab/README.md)
+- [包裹计费 · 80 组自然语言会话](parcel_lab/README.md)
 
 - [业务断言与复测](universal/README.md) · [故障样本和修复任务](acceptance/examples/Fix.md)
 - [Windows、macOS、Ubuntu 的 18 组类型处理记录](lab/results/README.md)

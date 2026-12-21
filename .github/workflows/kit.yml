@@ -31,6 +31,8 @@ jobs:
         run: node matrix/verify.mjs
       - name: Replay cross-platform inventory observations
         run: node inventory_lab/verify.mjs
+      - run: node release_lab/verify.mjs
+      - run: node qwen_lab/verify.mjs
       - name: Verify direct client and parcel evidence
         run: node cross_ci/verify.mjs && node pulse_ci/verify.mjs && node parcel_lab/verify.mjs && node parcel_lab/score.mjs
       - name: Component tests
