@@ -1,0 +1,8 @@
+{
+  "name": "release-dec",
+  "private": true,
+  "dependencies": {
+    "@earendil-works/pi-coding-agent": "1.8.0",
+    "@tencent-ai/codebuddy-code": "2.188.1"
+  }
+}

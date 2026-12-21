@@ -1,0 +1,8 @@
+{
+  "name": "release-nov",
+  "private": true,
+  "dependencies": {
+    "@earendil-works/pi-coding-agent": "1.5.0",
+    "@tencent-ai/codebuddy-code": "2.179.2"
+  }
+}
