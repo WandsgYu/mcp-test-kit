@@ -43,7 +43,8 @@ jobs:
         run: npm ci --omit=optional --ignore-scripts --no-audit --no-fund
       - name: Install SDK
         if: matrix.client == 'sdk'
-        run: python -m pip install --only-binary=:all: --disable-pip-version-check mcp==1.30.0
+        run: >-
+          python -m pip install --only-binary=:all: --disable-pip-version-check mcp==1.30.0
       - name: Install pinned native client
         if: matrix.client == 'codex' || matrix.client == 'claude'
         working-directory: lab/ci
