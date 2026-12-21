@@ -1,0 +1,51 @@
+name: Qwen Code study
+on:
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: qwen-code-study
+  cancel-in-progress: false
+jobs:
+  clients:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.repository == 'WandsgYu/mcp-test-kit' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/main' &&
+      github.event.repository.default_branch == 'main'
+    strategy:
+      max-parallel: 4
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - name: Fetch the exact public commit without checkout credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q .
+          git -c credential.helper= -c core.autocrlf=false fetch -q --no-tags --depth=1 https://github.com/WandsgYu/mcp-test-kit.git "$GITHUB_SHA"
+          git -c core.autocrlf=false checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install pinned Qwen Code
+        working-directory: qwen_lab
+        run: npm ci --omit=optional --ignore-scripts --no-audit --no-fund
+      - name: Exercise connection, confirmation and inventory return channels
+        shell: bash
+        run: |
+          set -euo pipefail
+          node qwen_lab/run.mjs | tee qwen_lab/record.jsonl
+          test "$(wc -l < qwen_lab/record.jsonl)" -eq 7
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: qwen-${{ matrix.os }}
+          path: qwen_lab/record.jsonl
+          retention-days: 7
+          if-no-files-found: error
