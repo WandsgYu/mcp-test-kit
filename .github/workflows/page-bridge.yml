@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
 permissions: {}
 concurrency:
-  group: qwen-code-study
+  group: local-page-bridge
   cancel-in-progress: false
 jobs:
   clients:

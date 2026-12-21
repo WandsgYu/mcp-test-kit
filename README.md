@@ -28,6 +28,12 @@ node mcptest.mjs diff before.json after.json --out release
 
 凭证通过环境变量和 `--token-env` 传递。不要把端点、令牌、客户数据和私有快照放进公开 Issue。运行本地 stdio 程序前请审查启动命令。
 
+## 工具只出现在第一页？
+
+[本机分页适配器](page_bridge/README.md) · [Compare two client runs](https://mcpservertest.com/bridge/?en)
+
+Run a reviewed plan in paged and single-page modes. Connect your installed client to the temporary local address and compare the two reports.
+
 ## 实验与证据
 
 - [为自己的私有仓库配置五端复测](cross_ci/README.md) · [网页生成工作流](https://mcpservertest.com/ci/)

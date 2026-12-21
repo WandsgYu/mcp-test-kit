@@ -1,11 +1,13 @@
 #!/usr/bin/env node
+import {createInterface} from 'node:readline/promises'
 import {parseArgs} from 'node:util'
 import {openSync,writeFileSync,closeSync} from 'node:fs'
 import {parse,read} from '../consent_review/review.mjs'
 import {openBridge,review} from './bridge.mjs'
 import {check,Failure} from '../engine/transport.mjs'
 
-const usage=`node page_bridge/cli.mjs review PLAN --endpoint URL --pages MAX --layout flat|paged --delivery checks|values
+const usage=`node page_bridge/cli.mjs start PLAN --pages MAX --layout flat|paged --delivery checks|values --report NEW_FILE
+node page_bridge/cli.mjs review PLAN --endpoint URL --pages MAX --layout flat|paged --delivery checks|values
 node page_bridge/cli.mjs serve PLAN --endpoint URL --pages MAX --layout flat|paged --delivery checks|values --approve HASH --report NEW_FILE
 Only use a trusted, read-only test endpoint and a trusted client. Keep the temporary address private.
 The client receives tool descriptions and schemas. With values it also receives upstream results.`
@@ -14,11 +16,13 @@ async function main(){
   const names=['endpoint','pages','layout','delivery','approve','report']
   const {values:v,positionals:p,tokens}=parseArgs({allowPositionals:true,tokens:true,
     options:Object.fromEntries(names.map(name=>[name,{type:'string'}]))})
-  check(p.length===2&&['review','serve'].includes(p[0])&&tokens.filter(t=>t.kind==='option').length===Object.keys(v).length,'USAGE')
+  check(p.length===2&&['review','serve','start'].includes(p[0])&&tokens.filter(t=>t.kind==='option').length===Object.keys(v).length,'USAGE')
   const raw=read(p[1])
   check(Buffer.byteLength(raw)<=256*1024,'PLAN_SIZE')
   const plan=parse(raw)
-  const options={endpoint:v.endpoint,pages:Number(v.pages),layout:v.layout,delivery:v.delivery}
+  const interactive=p[0]==='start'
+  if(interactive)check(process.stdin.isTTY&&process.stderr.isTTY&&!('endpoint' in v)&&!('approve' in v)&&v.report,'INTERACTIVE_REQUIRED')
+  const options={endpoint:interactive?plan.endpoint:v.endpoint,pages:Number(v.pages),layout:v.layout,delivery:v.delivery}
   const scope=review(plan,options)
   if(p[0]==='review'){
     check(!('approve' in v)&&!('report' in v),'USAGE')
@@ -27,6 +31,21 @@ async function main(){
     return
   }
   check(!process.env.NODE_TLS_REJECT_UNAUTHORIZED,'TLS')
+  if(interactive){
+    console.error(JSON.stringify({endpoint:plan.endpoint,cases:plan.cases.map(c=>({tool:c.tool,args:c.args})),
+      bearer:Boolean(process.env.MCP_BRIDGE_TOKEN),delivery:scope.delivery,maxPosts:scope.maxPosts,layout:scope.layout,
+      seconds:scope.budgetMs/1000,report:v.report},null,2).replace(/[\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g,'?'))
+    console.error('检查地址、参数和请求额度。客户端将获得工具说明和输入定义。')
+    if(scope.delivery==='values')console.error('原始结果将发送给客户端及其模型服务。Raw results go to the client and its model provider.')
+    if(process.env.MCP_BRIDGE_TOKEN)console.error('将向以上地址发送 MCP_BRIDGE_TOKEN。The endpoint receives your bearer token.')
+    const rl=createInterface({input:process.stdin,output:process.stderr})
+    const challenge=scope.approval.slice(0,8)
+    try{
+      const answer=await rl.question('确认只读测试 / Approve read-only run · '+challenge+' > ')
+      check(answer===challenge,'CANCELLED')
+      v.approve=scope.approval
+    }finally{rl.close();process.stdin.pause()}
+  }
   check(v.approve===scope.approval&&v.report,'APPROVAL')
   const fd=openSync(v.report,'wx',0o600)
   try{

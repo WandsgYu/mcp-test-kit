@@ -1,0 +1,94 @@
+{
+  "format": "mcp-page-bridge/1",
+  "planHash": "126b8635246accd0395dfd39ae25f04a266c2d31e0a23ca491c1e38753f58d69",
+  "pages": 2,
+  "layout": "flat",
+  "delivery": "checks",
+  "maxCalls": 3,
+  "maxPosts": 13,
+  "budgetMs": 60000,
+  "approval": "4a002fae5027dd39c30ce3a146ecf39ac0e8140b6b719ff3cbfb18dc3ce7d8a1",
+  "startedAt": "2026-12-21T02:12:18.193Z",
+  "requests": 13,
+  "scans": [
+    {
+      "pages": 2,
+      "tools": 8,
+      "code": "OK"
+    },
+    {
+      "pages": 2,
+      "tools": 8,
+      "code": "OK"
+    },
+    {
+      "pages": 2,
+      "tools": 8,
+      "code": "OK"
+    },
+    {
+      "pages": 2,
+      "tools": 8,
+      "code": "OK"
+    }
+  ],
+  "clientPages": [
+    1
+  ],
+  "refusals": 0,
+  "results": [
+    {
+      "case": 1,
+      "attempted": true,
+      "code": "PASS",
+      "serverText": {
+        "code": "OK",
+        "failed": []
+      },
+      "server": {
+        "code": "OK",
+        "failed": []
+      },
+      "source": "structuredContent",
+      "callMs": 147
+    },
+    {
+      "case": 2,
+      "attempted": true,
+      "code": "PASS",
+      "serverText": {
+        "code": "OK",
+        "failed": []
+      },
+      "server": {
+        "code": "OK",
+        "failed": []
+      },
+      "source": "structuredContent",
+      "callMs": 149
+    },
+    {
+      "case": 3,
+      "attempted": true,
+      "code": "PASS",
+      "serverText": {
+        "code": "OK",
+        "failed": []
+      },
+      "server": {
+        "code": "OK",
+        "failed": []
+      },
+      "source": "structuredContent",
+      "callMs": 147
+    }
+  ],
+  "protocol": "2025-11-25",
+  "offered": [
+    3
+  ],
+  "reason": "CLOSED",
+  "durationMs": 9027,
+  "passed": 3,
+  "completed": true
+}

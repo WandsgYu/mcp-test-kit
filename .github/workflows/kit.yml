@@ -33,7 +33,8 @@ jobs:
         run: node inventory_lab/verify.mjs
       - run: node release_lab/verify.mjs
       - run: node qwen_lab/verify.mjs
+      - run: node page_bridge/verify.mjs
       - name: Verify direct client and parcel evidence
         run: node cross_ci/verify.mjs && node pulse_ci/verify.mjs && node parcel_lab/verify.mjs && node parcel_lab/score.mjs
       - name: Component tests
-        run: node --test --test-concurrency=1 tests/cli.test.mjs tests/report.test.mjs catalog_review/test.mjs selection/test.mjs case_writer/test.mjs selection/phrasing/test.mjs raw_client/compare.test.mjs client_pack/test.mjs repair/test.mjs parity/test.mjs matrix/test.mjs case_quality/test.mjs consistency/test.mjs agent_trial/test.mjs answer_review/test.mjs cross_ci/test.mjs tests/retest.test.mjs monitor/test.mjs regression/test.mjs channels/test.mjs design/test.mjs engine/test/probe.test.mjs engine/test/catalog.test.mjs onboarding/test.mjs universal/runner.test.mjs acceptance/acceptance.test.mjs
+        run: node --test --test-concurrency=1 tests/cli.test.mjs tests/report.test.mjs catalog_review/test.mjs selection/test.mjs case_writer/test.mjs selection/phrasing/test.mjs raw_client/compare.test.mjs client_pack/test.mjs repair/test.mjs parity/test.mjs matrix/test.mjs case_quality/test.mjs consistency/test.mjs agent_trial/test.mjs answer_review/test.mjs cross_ci/test.mjs page_bridge/test.mjs tests/retest.test.mjs monitor/test.mjs regression/test.mjs channels/test.mjs design/test.mjs engine/test/probe.test.mjs engine/test/catalog.test.mjs onboarding/test.mjs universal/runner.test.mjs acceptance/acceptance.test.mjs
