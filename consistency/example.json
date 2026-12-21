@@ -1,0 +1,15 @@
+{
+  "jsonrpc": "2.0",
+  "id": "synthetic-order",
+  "result": {
+    "content": [
+      {"type": "text", "text": "{\"items\":[{\"ref\":\"C\"},{\"ref\":\"B\"}],\"quote\":{\"value\":12.34000000000000001,\"unit\":\"CNY\"},\"quantity\":8}"}
+    ],
+    "structuredContent": {
+      "items": [{"ref":"B"},{"ref":"C"}],
+      "quote": {"value":12.34,"unit":"USD"},
+      "quantity": 9,
+      "origin": "synthetic"
+    }
+  }
+}

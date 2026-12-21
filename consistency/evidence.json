@@ -1,0 +1,138 @@
+[
+  {
+    "origin": "matrix/fixture.mjs",
+    "variant": "normal",
+    "report": {
+      "format": "mcp-consistency/1",
+      "status": "MATCH",
+      "gate": "PASS",
+      "reason": "EQUAL",
+      "numberSource": "RAW",
+      "localPaths": false,
+      "isError": false,
+      "textMode": "JSON_OBJECT",
+      "structured": true,
+      "summary": {
+        "differences": 0,
+        "precision": 0,
+        "omitted": 0
+      },
+      "issues": []
+    }
+  },
+  {
+    "origin": "matrix/fixture.mjs",
+    "variant": "text-drift",
+    "report": {
+      "format": "mcp-consistency/1",
+      "status": "DIFFERENT",
+      "gate": "FAIL",
+      "reason": "MISMATCH",
+      "numberSource": "RAW",
+      "localPaths": false,
+      "isError": false,
+      "textMode": "JSON_OBJECT",
+      "structured": true,
+      "summary": {
+        "differences": 1,
+        "precision": 0,
+        "omitted": 0
+      },
+      "issues": [
+        {
+          "code": "TYPE",
+          "path": "$.k6",
+          "text": "string",
+          "structured": "number",
+          "source": "both"
+        }
+      ]
+    }
+  },
+  {
+    "origin": "matrix/fixture.mjs",
+    "variant": "structured-drift",
+    "report": {
+      "format": "mcp-consistency/1",
+      "status": "DIFFERENT",
+      "gate": "FAIL",
+      "reason": "MISMATCH",
+      "numberSource": "RAW",
+      "localPaths": false,
+      "isError": false,
+      "textMode": "JSON_OBJECT",
+      "structured": true,
+      "summary": {
+        "differences": 1,
+        "precision": 0,
+        "omitted": 0
+      },
+      "issues": [
+        {
+          "code": "TYPE",
+          "path": "$.k6",
+          "text": "number",
+          "structured": "string",
+          "source": "both"
+        }
+      ]
+    }
+  },
+  {
+    "origin": "matrix/fixture.mjs",
+    "variant": "faulty-both",
+    "report": {
+      "format": "mcp-consistency/1",
+      "status": "MATCH",
+      "gate": "PASS",
+      "reason": "EQUAL",
+      "numberSource": "RAW",
+      "localPaths": false,
+      "isError": false,
+      "textMode": "JSON_OBJECT",
+      "structured": true,
+      "summary": {
+        "differences": 0,
+        "precision": 0,
+        "omitted": 0
+      },
+      "issues": []
+    }
+  },
+  {
+    "origin": "edited-local-copy",
+    "variant": "different-value-and-unit",
+    "report": {
+      "format": "mcp-consistency/1",
+      "status": "DIFFERENT",
+      "gate": "FAIL",
+      "reason": "MISMATCH",
+      "numberSource": "RAW",
+      "localPaths": false,
+      "isError": false,
+      "textMode": "JSON_OBJECT",
+      "structured": true,
+      "summary": {
+        "differences": 2,
+        "precision": 0,
+        "omitted": 0
+      },
+      "issues": [
+        {
+          "code": "UNIT",
+          "path": "$.k5",
+          "text": "string",
+          "structured": "string",
+          "source": "both"
+        },
+        {
+          "code": "NUMBER",
+          "path": "$.k6",
+          "text": "number",
+          "structured": "number",
+          "source": "both"
+        }
+      ]
+    }
+  }
+]

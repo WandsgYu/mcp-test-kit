@@ -48,6 +48,7 @@ Design and run approved cases
   route prepare|run ...                  Test model selection locally, without executing tools
   review SNAPSHOT.json [--out NEW_DIR] [--lang zh|en]   Review tool descriptions and schemas
   render REPORT.json --out FILE.html [--before BASE.json] [--en] [--anonymous]
+  consistency FILE.json|- [--lang zh|en] [--json]  Compare exact fields and number precision
   channels [RESULT.json]                  Compare result text and structuredContent
   history [--json]                        List managed runs
   report --run-id ID [--fix]              Print a saved report
@@ -330,6 +331,7 @@ async function main([action,...args]) {
     case 'route':return dispatch('selection/cli.mjs',args,cleanEnv())
     case 'review':return dispatch('catalog_review/cli.mjs',args,cleanEnv())
     case 'trend':return dispatch('regression/cli.mjs',args,cleanEnv())
+    case 'consistency':return dispatch('consistency/cli.mjs',args,cleanEnv())
     case 'channels':return dispatch('channels/cli.mjs',args,cleanEnv())
     case 'monitor':{
       const opts=parsed(args,['config','count','interval','max-calls','out','token-env','allow-endpoint'])
