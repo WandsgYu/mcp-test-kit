@@ -1,0 +1,77 @@
+name: MCP client acceptance
+on:
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: mcp-client-acceptance
+  cancel-in-progress: false
+jobs:
+  clients:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.event.repository.private == true &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      github.run_attempt == 1
+    environment: mcp-readonly
+    strategy:
+      max-parallel: 2
+      fail-fast: false
+      matrix:
+        os: [@SYSTEMS@]
+        client: [@CLIENTS@]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - name: Fetch the exact public commit without checkout credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q .
+          git -c credential.helper= -c core.autocrlf=false fetch -q --no-tags --depth=1 https://github.com/WandsgYu/mcp-test-kit.git "@REF@"
+          git -c core.autocrlf=false checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "@REF@"
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        if: matrix.client == 'sdk' || matrix.client == 'codex' || matrix.client == 'claude'
+        with:
+          python-version: '3.13'
+      - name: Install locked Node clients
+        if: matrix.client == 'pi' || matrix.client == 'workbuddy'
+        working-directory: client_lab
+        run: npm ci --omit=optional --ignore-scripts --no-audit --no-fund
+      - name: Install SDK
+        if: matrix.client == 'sdk'
+        run: >-
+          python -m pip install --only-binary=:all: --disable-pip-version-check mcp==1.30.0
+      - name: Install pinned native client
+        if: matrix.client == 'codex' || matrix.client == 'claude'
+        working-directory: lab/ci
+        env:
+          STOCK_CLIENT: ${{ matrix.client }}
+        run: >-
+          python -c "import os, pathlib, check;
+          d = pathlib.Path(os.environ['RUNNER_TEMP']) / 'pinned-cli';
+          d.mkdir();
+          check.install(os.environ['STOCK_CLIENT'], d)"
+      - name: Run the approved plan against one client
+        env:
+          CROSS_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          CROSS_PRIVATE: ${{ github.event.repository.private }}
+          CROSS_OS: ${{ matrix.os }}
+          CROSS_SCOPE: approved-synthetic-only
+          CROSS_PAGES: '@PAGES@'
+          CROSS_PLAN: ${{ secrets.MCP_APPROVED_PLAN }}
+          CROSS_ENDPOINT: ${{ secrets.MCP_APPROVED_ENDPOINT }}
+          CROSS_DIGEST: ${{ vars.MCP_APPROVED_PLAN_HASH }}
+          STOCK_CLIENT: ${{ matrix.client }}
+        run: node cross_ci/run.mjs
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: cross-${{ matrix.client }}-${{ matrix.os }}
+          path: cross-result.json
+          retention-days: 1
+          if-no-files-found: error

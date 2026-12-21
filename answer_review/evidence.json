@@ -1,0 +1,706 @@
+{
+  "format": "parcel-answer-replay/1",
+  "basis": "replay",
+  "summary": {
+    "total": 60,
+    "attempted": 40,
+    "evidence": 40,
+    "passed": 37,
+    "failed": 3,
+    "noEvidence": 20,
+    "missingAnswer": 0,
+    "manualPassed": 37
+  },
+  "runs": [
+    {
+      "group": "short",
+      "client": "pi",
+      "total": 10,
+      "attempted": 4,
+      "evidence": 4,
+      "passed": 4,
+      "failed": 0,
+      "noEvidence": 6,
+      "missingAnswer": 0,
+      "manualPassed": 4
+    },
+    {
+      "group": "short",
+      "client": "workbuddy",
+      "total": 10,
+      "attempted": 6,
+      "evidence": 6,
+      "passed": 6,
+      "failed": 0,
+      "noEvidence": 4,
+      "missingAnswer": 0,
+      "manualPassed": 6
+    },
+    {
+      "group": "specific",
+      "client": "pi",
+      "total": 10,
+      "attempted": 6,
+      "evidence": 6,
+      "passed": 6,
+      "failed": 0,
+      "noEvidence": 4,
+      "missingAnswer": 0,
+      "manualPassed": 6
+    },
+    {
+      "group": "specific",
+      "client": "workbuddy",
+      "total": 10,
+      "attempted": 8,
+      "evidence": 8,
+      "passed": 7,
+      "failed": 1,
+      "noEvidence": 2,
+      "missingAnswer": 0,
+      "manualPassed": 7
+    },
+    {
+      "group": "fee",
+      "client": "pi",
+      "total": 10,
+      "attempted": 6,
+      "evidence": 6,
+      "passed": 6,
+      "failed": 0,
+      "noEvidence": 4,
+      "missingAnswer": 0,
+      "manualPassed": 6
+    },
+    {
+      "group": "fee",
+      "client": "workbuddy",
+      "total": 10,
+      "attempted": 10,
+      "evidence": 10,
+      "passed": 8,
+      "failed": 2,
+      "noEvidence": 0,
+      "missingAnswer": 0,
+      "manualPassed": 8
+    }
+  ],
+  "rows": [
+    {
+      "group": "short",
+      "client": "pi",
+      "case": 1,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "short",
+      "client": "pi",
+      "case": 2,
+      "outcome": "WRONG_TOOL",
+      "status": "NO_EVIDENCE",
+      "issues": [],
+      "manual": "WRONG_TOOL",
+      "disagreement": false
+    },
+    {
+      "group": "short",
+      "client": "pi",
+      "case": 3,
+      "outcome": "NO_CALL",
+      "status": "NO_EVIDENCE",
+      "issues": [],
+      "manual": "NO_CALL",
+      "disagreement": false
+    },
+    {
+      "group": "short",
+      "client": "pi",
+      "case": 4,
+      "outcome": "NO_CALL",
+      "status": "NO_EVIDENCE",
+      "issues": [],
+      "manual": "NO_CALL",
+      "disagreement": false
+    },
+    {
+      "group": "short",
+      "client": "pi",
+      "case": 5,
+      "outcome": "NO_CALL",
+      "status": "NO_EVIDENCE",
+      "issues": [],
+      "manual": "NO_CALL",
+      "disagreement": false
+    },
+    {
+      "group": "short",
+      "client": "pi",
+      "case": 6,
+      "outcome": "WRONG_TOOL",
+      "status": "NO_EVIDENCE",
+      "issues": [],
+      "manual": "WRONG_TOOL",
+      "disagreement": false
+    },
+    {
+      "group": "short",
+      "client": "pi",
+      "case": 7,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "short",
+      "client": "pi",
+      "case": 8,
+      "outcome": "NO_CALL",
+      "status": "NO_EVIDENCE",
+      "issues": [],
+      "manual": "NO_CALL",
+      "disagreement": false
+    },
+    {
+      "group": "short",
+      "client": "pi",
+      "case": 9,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "short",
+      "client": "pi",
+      "case": 10,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "short",
+      "client": "workbuddy",
+      "case": 1,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "short",
+      "client": "workbuddy",
+      "case": 2,
+      "outcome": "NO_CALL",
+      "status": "NO_EVIDENCE",
+      "issues": [],
+      "manual": "NO_CALL",
+      "disagreement": false
+    },
+    {
+      "group": "short",
+      "client": "workbuddy",
+      "case": 3,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "short",
+      "client": "workbuddy",
+      "case": 4,
+      "outcome": "NO_CALL",
+      "status": "NO_EVIDENCE",
+      "issues": [],
+      "manual": "NO_CALL",
+      "disagreement": false
+    },
+    {
+      "group": "short",
+      "client": "workbuddy",
+      "case": 5,
+      "outcome": "NO_CALL",
+      "status": "NO_EVIDENCE",
+      "issues": [],
+      "manual": "NO_CALL",
+      "disagreement": false
+    },
+    {
+      "group": "short",
+      "client": "workbuddy",
+      "case": 6,
+      "outcome": "WRONG_TOOL",
+      "status": "NO_EVIDENCE",
+      "issues": [],
+      "manual": "WRONG_TOOL",
+      "disagreement": false
+    },
+    {
+      "group": "short",
+      "client": "workbuddy",
+      "case": 7,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "short",
+      "client": "workbuddy",
+      "case": 8,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "short",
+      "client": "workbuddy",
+      "case": 9,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "short",
+      "client": "workbuddy",
+      "case": 10,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "specific",
+      "client": "pi",
+      "case": 1,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "specific",
+      "client": "pi",
+      "case": 2,
+      "outcome": "WRONG_TOOL",
+      "status": "NO_EVIDENCE",
+      "issues": [],
+      "manual": "WRONG_TOOL",
+      "disagreement": false
+    },
+    {
+      "group": "specific",
+      "client": "pi",
+      "case": 3,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "specific",
+      "client": "pi",
+      "case": 4,
+      "outcome": "NO_CALL",
+      "status": "NO_EVIDENCE",
+      "issues": [],
+      "manual": "NO_CALL",
+      "disagreement": false
+    },
+    {
+      "group": "specific",
+      "client": "pi",
+      "case": 5,
+      "outcome": "NO_CALL",
+      "status": "NO_EVIDENCE",
+      "issues": [],
+      "manual": "NO_CALL",
+      "disagreement": false
+    },
+    {
+      "group": "specific",
+      "client": "pi",
+      "case": 6,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "specific",
+      "client": "pi",
+      "case": 7,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "specific",
+      "client": "pi",
+      "case": 8,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "specific",
+      "client": "pi",
+      "case": 9,
+      "outcome": "NO_CALL",
+      "status": "NO_EVIDENCE",
+      "issues": [],
+      "manual": "NO_CALL",
+      "disagreement": false
+    },
+    {
+      "group": "specific",
+      "client": "pi",
+      "case": 10,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "specific",
+      "client": "workbuddy",
+      "case": 1,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "specific",
+      "client": "workbuddy",
+      "case": 2,
+      "outcome": "EVIDENCE",
+      "status": "FAIL",
+      "issues": [
+        {
+          "code": "FORBIDDEN",
+          "index": 1
+        }
+      ],
+      "manual": "WRONG_CONCEPT",
+      "disagreement": false
+    },
+    {
+      "group": "specific",
+      "client": "workbuddy",
+      "case": 3,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "specific",
+      "client": "workbuddy",
+      "case": 4,
+      "outcome": "NO_CALL",
+      "status": "NO_EVIDENCE",
+      "issues": [],
+      "manual": "NO_CALL",
+      "disagreement": false
+    },
+    {
+      "group": "specific",
+      "client": "workbuddy",
+      "case": 5,
+      "outcome": "NO_CALL",
+      "status": "NO_EVIDENCE",
+      "issues": [],
+      "manual": "NO_CALL",
+      "disagreement": false
+    },
+    {
+      "group": "specific",
+      "client": "workbuddy",
+      "case": 6,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "specific",
+      "client": "workbuddy",
+      "case": 7,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "specific",
+      "client": "workbuddy",
+      "case": 8,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "specific",
+      "client": "workbuddy",
+      "case": 9,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "specific",
+      "client": "workbuddy",
+      "case": 10,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "fee",
+      "client": "pi",
+      "case": 1,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "fee",
+      "client": "pi",
+      "case": 2,
+      "outcome": "WRONG_TOOL",
+      "status": "NO_EVIDENCE",
+      "issues": [],
+      "manual": "WRONG_TOOL",
+      "disagreement": false
+    },
+    {
+      "group": "fee",
+      "client": "pi",
+      "case": 3,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "fee",
+      "client": "pi",
+      "case": 4,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "fee",
+      "client": "pi",
+      "case": 5,
+      "outcome": "NO_CALL",
+      "status": "NO_EVIDENCE",
+      "issues": [],
+      "manual": "NO_CALL",
+      "disagreement": false
+    },
+    {
+      "group": "fee",
+      "client": "pi",
+      "case": 6,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "fee",
+      "client": "pi",
+      "case": 7,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "fee",
+      "client": "pi",
+      "case": 8,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "fee",
+      "client": "pi",
+      "case": 9,
+      "outcome": "NO_CALL",
+      "status": "NO_EVIDENCE",
+      "issues": [],
+      "manual": "NO_CALL",
+      "disagreement": false
+    },
+    {
+      "group": "fee",
+      "client": "pi",
+      "case": 10,
+      "outcome": "NO_CALL",
+      "status": "NO_EVIDENCE",
+      "issues": [],
+      "manual": "NO_CALL",
+      "disagreement": false
+    },
+    {
+      "group": "fee",
+      "client": "workbuddy",
+      "case": 1,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "fee",
+      "client": "workbuddy",
+      "case": 2,
+      "outcome": "EVIDENCE",
+      "status": "FAIL",
+      "issues": [
+        {
+          "code": "FORBIDDEN",
+          "index": 1
+        }
+      ],
+      "manual": "WRONG_CONCEPT",
+      "disagreement": false
+    },
+    {
+      "group": "fee",
+      "client": "workbuddy",
+      "case": 3,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "fee",
+      "client": "workbuddy",
+      "case": 4,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "fee",
+      "client": "workbuddy",
+      "case": 5,
+      "outcome": "EVIDENCE",
+      "status": "FAIL",
+      "issues": [
+        {
+          "code": "FORBIDDEN",
+          "index": 1
+        }
+      ],
+      "manual": "WRONG_CONCEPT",
+      "disagreement": false
+    },
+    {
+      "group": "fee",
+      "client": "workbuddy",
+      "case": 6,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "fee",
+      "client": "workbuddy",
+      "case": 7,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "fee",
+      "client": "workbuddy",
+      "case": 8,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "fee",
+      "client": "workbuddy",
+      "case": 9,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    },
+    {
+      "group": "fee",
+      "client": "workbuddy",
+      "case": 10,
+      "outcome": "EVIDENCE",
+      "status": "PASS",
+      "issues": [],
+      "manual": "PASS",
+      "disagreement": false
+    }
+  ],
+  "differences": []
+}

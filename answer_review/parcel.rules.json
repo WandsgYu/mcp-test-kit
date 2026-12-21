@@ -1,0 +1,21 @@
+{
+  "format": "answer-rules/1",
+  "basis": "replay",
+  "questionsHashes": [
+    "e83b941c6de9166fb5fb03aea86dd1e5378f3acd3dfda2515ed175f1bb15d15b",
+    "08ea822b8723435ab37bf186010b0f02348725afad6358d6b916d7ec98caf283",
+    "97747e3c6fc208560938f60475ba4e0091fb03c5344688507e3e3060591725a3"
+  ],
+  "rules": [
+    {"id":"P01","quantities":[{"value":"1260","units":["克","g","grams"],"exclusive":true}],"forbid":["计费重","结算金额"]},
+    {"id":"P02","quantities":[{"value":"1800","units":["克","g","grams"],"exclusive":true}],"forbid":["结算金额","实重","实际重量"]},
+    {"id":"P03","quantities":[{"value":"18","units":["元","人民币","CNY"],"exclusive":true}],"require":[["已经交","已交","已付","已经付","已缴","已经缴","paid"]],"forbid":["未付","还差","unpaid"]},
+    {"id":"P04","quantities":[{"value":"7","units":["元","人民币","CNY"],"exclusive":true}],"require":[["还差","未付","待付","未交","应补","欠","due"]],"forbid":["已付","已经付","已经交"]},
+    {"id":"P05","quantities":[{"value":"0","units":["元","人民币","CNY"],"exclusive":true,"orTerms":["无需补交","不用补交","不欠费","nothing due"]}],"forbid":["已补交","已经补交","已付","已经付"]},
+    {"id":"P06","quantities":[{"value":"12","units":["元","人民币","CNY"],"exclusive":true}],"require":[["已经交","已交","已付","已经付","已缴","已经缴","paid"]],"forbid":["未付","还差","unpaid"]},
+    {"id":"P07","order":[["山城"],["海湾"]],"counts":[{"terms":["山城","海湾"],"exact":2}]},
+    {"id":"P08","order":[["青湖"],["云站"]],"counts":[{"terms":["青湖","云站"],"exact":2}]},
+    {"id":"P09","quantities":[{"value":"2","units":["天","日","days"],"exclusive":true}]},
+    {"id":"P10","quantities":[{"value":"4","units":["天","日","days"],"exclusive":true}]}
+  ]
+}
