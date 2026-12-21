@@ -13,7 +13,7 @@ const selected=['codex','claude','pi','workbuddy','sdk']
 const save=(key,value)=>writeFileSync(join(output,key),value,{flag:'wx',mode:0o600})
 let port=0
 for(const mode of ['normal','text-drift','structured-drift','restored']){
-  const child=spawn(process.execPath,[join(import.meta.dirname,'../acceptance/server.mjs'),'--port',String(port),...(mode.endsWith('drift')?['--'+mode]:[])],{env:{},stdio:['ignore','pipe','ignore']})
+  const child=spawn(process.execPath,[join(import.meta.dirname,'fixture.mjs'),'--port',String(port),...(mode.endsWith('drift')?['--'+mode]:[])],{env:{},stdio:['ignore','pipe','ignore']})
   try{
     const [ready]=await Promise.race([once(child.stdout,'data'),once(child,'exit').then(()=>{throw Error('Startup')})])
     const endpoint=String(ready).trim()

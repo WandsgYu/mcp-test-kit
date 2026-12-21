@@ -1,9 +1,12 @@
+import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {validate} from '../universal/plan.mjs'
 import {summarize,markdown} from './summary.mjs'
 const read=file=>readFileSync(new URL(file,import.meta.url),'utf8')
 const load=name=>JSON.parse(read(name+'.json'))
+// Preserve the exact experimental fixture separately from the original generation archive.
+assert.equal(createHash('sha256').update(read('fixture.mjs')).digest('hex'),'b066ec2b328a3ae0d1a5da6042f7c42a7e96a3f8f35c39045d7dd4dbbf053a5c')
 const plan=load('evidence/plan')
 const publicPlan=load('../monitor/example/plan')
 assert.deepEqual({...plan,endpoint:publicPlan.endpoint},publicPlan)

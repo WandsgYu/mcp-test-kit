@@ -94,12 +94,7 @@ async function reply(msg) {
   if (!item || !valid(params.arguments ?? {}, item.definition.inputSchema)) return error(-32602, 'Invalid tool or arguments')
   try {
     const structuredContent = { date, source, ...await item.execute(params.arguments) }
-    // Test-only mismatch for clients that rely on the text representation.
-    const textValue = process.argv.includes('--text-drift') && params.name === 'get_inventory'
-      ? { ...structuredContent, value: String(structuredContent.value) } : structuredContent
-    const objectValue = process.argv.includes('--structured-drift') && params.name === 'get_inventory'
-      ? { ...structuredContent, value: String(structuredContent.value) } : structuredContent
-    return result({ structuredContent:objectValue, content: [{ type: 'text', text: JSON.stringify(textValue) }] })
+    return result({ structuredContent, content: [{ type: 'text', text: JSON.stringify(structuredContent) }] })
   } catch (e) {
     return result({ isError: true, content: [{ type: 'text', text: e.message }] })
   }
