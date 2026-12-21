@@ -19,7 +19,7 @@ function chunks(res,delta) {
   }
   res.end('data: [DONE]\n\n')
 }
-export async function run(client,plan,{endpoint,token,authorized}={}) {
+export async function run(client,plan,{endpoint,token,authorized,beforePost}={}) {
   check(['pi','workbuddy'].includes(client)&&authorized===true,'AUTHORIZATION')
   plan=structuredClone(plan)
   const planHash=approve(plan,endpoint,token)
@@ -58,7 +58,7 @@ export async function run(client,plan,{endpoint,token,authorized}={}) {
       gate=guard(plan,token,()=>{
         check(active&&!failure&&!model.failure&&!mcp.failure,'SESSION')
         return remaining()
-      },report)
+      },report,beforePost)
       const pages=await gate.open()
       state=controller(client,plan,report,gate,pages)
       try {

@@ -204,3 +204,19 @@ node repair_lab/verify.mjs
 ```
 
 第一条在本机生成针对失败用例的[修复任务](../repair/README.md)。需要在一份文件中交接参数和期望值时，使用 --examples 并确认每个值可以共享。第二条独立复跑[合成仓库两版真实补丁](../repair_lab/README.md)，不调用模型。
+
+## 执行前审查与五端对照
+
+```sh
+node mcptest.mjs quality monitor/example/plan.json
+node mcptest.mjs quality case_quality/sample.json --json
+node matrix/verify.mjs
+```
+
+[检查计划](../case_quality/README.md)完全离线。第二条使用含矛盾条件的合成计划，预期退出码 1。第三条核对四轮五端归档及公网实测记录。
+
+按[客户端安装说明](../matrix/README.md)在 macOS 准备所需客户端后，可对自带的合成服务执行下列命令。输出路径必须是新目录。把 trial/matrix.json 放进[客户端对照页](https://mcpservertest.com/matrix/)即可查看每次调用的结构化结果、文本与回传判据。
+
+```sh
+node mcptest.mjs matrix --demo --clients codex,claude,pi,workbuddy,sdk --out trial
+```

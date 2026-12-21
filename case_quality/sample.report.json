@@ -1,0 +1,88 @@
+{
+  "format": "mcp-case-quality/1",
+  "summary": {
+    "tools": 3,
+    "cases": 6,
+    "assertions": 9,
+    "proven": 4,
+    "advisories": 9
+  },
+  "findings": [
+    {
+      "kind": "PROVEN",
+      "code": "DUPLICATE_RULE",
+      "case": 1,
+      "rule": 2,
+      "otherRule": 1
+    },
+    {
+      "kind": "ADVISORY",
+      "code": "TYPE_ONLY",
+      "case": 1
+    },
+    {
+      "kind": "PROVEN",
+      "code": "DUPLICATE_RULE",
+      "case": 2,
+      "rule": 2,
+      "otherRule": 1
+    },
+    {
+      "kind": "ADVISORY",
+      "code": "TYPE_ONLY",
+      "case": 2
+    },
+    {
+      "kind": "PROVEN",
+      "code": "DUPLICATE_CASE",
+      "case": 2,
+      "otherCase": 1
+    },
+    {
+      "kind": "ADVISORY",
+      "code": "ONE_SIDED",
+      "case": 4
+    },
+    {
+      "kind": "ADVISORY",
+      "code": "SAMPLE_CONFLICT",
+      "case": 4,
+      "rule": 1,
+      "otherCase": 3,
+      "otherRule": 1
+    },
+    {
+      "kind": "PROVEN",
+      "code": "CONFLICT",
+      "case": 5,
+      "rule": 2,
+      "otherRule": 1
+    },
+    {
+      "kind": "ADVISORY",
+      "code": "CONTEXT_ONLY",
+      "case": 6
+    },
+    {
+      "kind": "ADVISORY",
+      "code": "SUBSTRING_ONLY",
+      "case": 6
+    },
+    {
+      "kind": "ADVISORY",
+      "code": "REPEATED_CALL",
+      "case": 6,
+      "otherCase": 1
+    },
+    {
+      "kind": "ADVISORY",
+      "code": "NO_NEGATIVE",
+      "case": 5
+    },
+    {
+      "kind": "ADVISORY",
+      "code": "CHECK_BOUNDARY",
+      "case": 5
+    }
+  ]
+}

@@ -1,0 +1,496 @@
+{
+  "format": "mcp-local-matrix/1",
+  "startedAt": "2026-12-20T23:54:45.487Z",
+  "planHash": "126b8635246accd0395dfd39ae25f04a266c2d31e0a23ca491c1e38753f58d69",
+  "selected": [
+    "codex",
+    "claude",
+    "pi",
+    "workbuddy",
+    "sdk"
+  ],
+  "maxCalls": 15,
+  "maxPosts": 65,
+  "summary": {
+    "planned": 15,
+    "skipped": [],
+    "allClients": 2,
+    "cells": [
+      [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      [
+        "PASS",
+        "PASS",
+        "PASS",
+        "HIDDEN",
+        "PASS"
+      ]
+    ],
+    "totals": {
+      "passed": 14,
+      "hidden": 1,
+      "server": 0,
+      "client": 0,
+      "interrupted": 0,
+      "blocked": 0
+    },
+    "posts": 62,
+    "calls": 14,
+    "ok": false
+  },
+  "reports": [
+    {
+      "format": "mcp-matrix-client/1",
+      "planHash": "126b8635246accd0395dfd39ae25f04a266c2d31e0a23ca491c1e38753f58d69",
+      "client": "codex",
+      "startedAt": "2026-12-20T23:54:45.487Z",
+      "os": "darwin",
+      "release": "27.3.0",
+      "arch": "arm64",
+      "node": "v24.24.0",
+      "driver": "direct",
+      "requests": 13,
+      "clientPages": 2,
+      "scans": [
+        {
+          "pages": 2,
+          "tools": 8,
+          "code": "OK"
+        },
+        {
+          "pages": 2,
+          "tools": 8,
+          "code": "OK"
+        },
+        {
+          "pages": 2,
+          "tools": 8,
+          "code": "OK"
+        },
+        {
+          "pages": 2,
+          "tools": 8,
+          "code": "OK"
+        }
+      ],
+      "completed": true,
+      "ok": true,
+      "results": [
+        {
+          "case": 1,
+          "attempted": true,
+          "visible": true,
+          "code": "OK",
+          "server": {
+            "code": "OK",
+            "failed": []
+          },
+          "source": "structuredContent",
+          "callMs": 147,
+          "client": {
+            "code": "OK",
+            "failed": []
+          }
+        },
+        {
+          "case": 2,
+          "attempted": true,
+          "visible": true,
+          "code": "OK",
+          "server": {
+            "code": "OK",
+            "failed": []
+          },
+          "source": "structuredContent",
+          "callMs": 147,
+          "client": {
+            "code": "OK",
+            "failed": []
+          }
+        },
+        {
+          "case": 3,
+          "attempted": true,
+          "visible": true,
+          "code": "OK",
+          "server": {
+            "code": "OK",
+            "failed": []
+          },
+          "source": "structuredContent",
+          "callMs": 146,
+          "client": {
+            "code": "OK",
+            "failed": []
+          }
+        }
+      ],
+      "version": "0.179.0-alpha.5.1",
+      "protocol": "2025-11-25",
+      "clientProtocol": "2025-06-18",
+      "visibleTools": 8,
+      "durationMs": 3165
+    },
+    {
+      "format": "mcp-matrix-client/1",
+      "planHash": "126b8635246accd0395dfd39ae25f04a266c2d31e0a23ca491c1e38753f58d69",
+      "client": "claude",
+      "startedAt": "2026-12-20T23:54:48.653Z",
+      "os": "darwin",
+      "release": "27.3.0",
+      "arch": "arm64",
+      "node": "v24.24.0",
+      "driver": "scripted",
+      "requests": 13,
+      "clientPages": 2,
+      "scans": [
+        {
+          "pages": 2,
+          "tools": 8,
+          "code": "OK"
+        },
+        {
+          "pages": 2,
+          "tools": 8,
+          "code": "OK"
+        },
+        {
+          "pages": 2,
+          "tools": 8,
+          "code": "OK"
+        },
+        {
+          "pages": 2,
+          "tools": 8,
+          "code": "OK"
+        }
+      ],
+      "completed": true,
+      "ok": true,
+      "results": [
+        {
+          "case": 1,
+          "attempted": true,
+          "visible": true,
+          "code": "OK",
+          "server": {
+            "code": "OK",
+            "failed": []
+          },
+          "source": "structuredContent",
+          "callMs": 157,
+          "client": {
+            "code": "OK",
+            "failed": []
+          }
+        },
+        {
+          "case": 2,
+          "attempted": true,
+          "visible": true,
+          "code": "OK",
+          "server": {
+            "code": "OK",
+            "failed": []
+          },
+          "source": "structuredContent",
+          "callMs": 147,
+          "client": {
+            "code": "OK",
+            "failed": []
+          }
+        },
+        {
+          "case": 3,
+          "attempted": true,
+          "visible": true,
+          "code": "OK",
+          "server": {
+            "code": "OK",
+            "failed": []
+          },
+          "source": "structuredContent",
+          "callMs": 145,
+          "client": {
+            "code": "OK",
+            "failed": []
+          }
+        }
+      ],
+      "version": "2.1.353",
+      "protocol": "2025-11-25",
+      "clientProtocol": "2025-11-25",
+      "visibleTools": 8,
+      "durationMs": 2745
+    },
+    {
+      "completed": true,
+      "format": "mcp-local-client/1",
+      "planHash": "126b8635246accd0395dfd39ae25f04a266c2d31e0a23ca491c1e38753f58d69",
+      "protocol": "2025-11-25",
+      "startedAt": "2026-12-20T23:54:51.399Z",
+      "client": "pi",
+      "driver": "scripted",
+      "node": "v24.24.0",
+      "os": "darwin",
+      "release": "27.3.0",
+      "arch": "arm64",
+      "requests": 13,
+      "clientPages": 2,
+      "scans": [
+        {
+          "pages": 2,
+          "tools": 8,
+          "code": "OK"
+        },
+        {
+          "pages": 2,
+          "tools": 8,
+          "code": "OK"
+        },
+        {
+          "pages": 2,
+          "tools": 8,
+          "code": "OK"
+        },
+        {
+          "pages": 2,
+          "tools": 8,
+          "code": "OK"
+        }
+      ],
+      "results": [
+        {
+          "case": 1,
+          "visible": true,
+          "attempted": true,
+          "code": "OK",
+          "server": {
+            "code": "OK",
+            "failed": []
+          },
+          "source": "structuredContent",
+          "callMs": 144,
+          "client": {
+            "code": "OK",
+            "failed": []
+          }
+        },
+        {
+          "case": 2,
+          "visible": true,
+          "attempted": true,
+          "code": "OK",
+          "server": {
+            "code": "OK",
+            "failed": []
+          },
+          "source": "structuredContent",
+          "callMs": 145,
+          "client": {
+            "code": "OK",
+            "failed": []
+          }
+        },
+        {
+          "case": 3,
+          "visible": true,
+          "attempted": true,
+          "code": "OK",
+          "server": {
+            "code": "OK",
+            "failed": []
+          },
+          "source": "structuredContent",
+          "callMs": 145,
+          "client": {
+            "code": "OK",
+            "failed": []
+          }
+        }
+      ],
+      "ok": true,
+      "version": "1.10.0",
+      "durationMs": 6795
+    },
+    {
+      "completed": true,
+      "format": "mcp-local-client/1",
+      "planHash": "126b8635246accd0395dfd39ae25f04a266c2d31e0a23ca491c1e38753f58d69",
+      "protocol": "2025-11-25",
+      "startedAt": "2026-12-20T23:54:58.195Z",
+      "client": "workbuddy",
+      "driver": "scripted",
+      "node": "v24.24.0",
+      "os": "darwin",
+      "release": "27.3.0",
+      "arch": "arm64",
+      "requests": 10,
+      "clientPages": 1,
+      "scans": [
+        {
+          "pages": 2,
+          "tools": 8,
+          "code": "OK"
+        },
+        {
+          "pages": 2,
+          "tools": 8,
+          "code": "OK"
+        },
+        {
+          "pages": 2,
+          "tools": 8,
+          "code": "OK"
+        }
+      ],
+      "results": [
+        {
+          "case": 1,
+          "visible": true,
+          "attempted": true,
+          "code": "OK",
+          "server": {
+            "code": "OK",
+            "failed": []
+          },
+          "source": "structuredContent",
+          "callMs": 146,
+          "client": {
+            "code": "OK",
+            "failed": []
+          }
+        },
+        {
+          "case": 2,
+          "visible": true,
+          "attempted": true,
+          "code": "OK",
+          "server": {
+            "code": "OK",
+            "failed": []
+          },
+          "source": "structuredContent",
+          "callMs": 145,
+          "client": {
+            "code": "OK",
+            "failed": []
+          }
+        },
+        {
+          "case": 3,
+          "visible": false,
+          "attempted": false,
+          "code": "NOT_VISIBLE"
+        }
+      ],
+      "ok": false,
+      "version": "2.191.3",
+      "durationMs": 8204
+    },
+    {
+      "format": "mcp-matrix-client/1",
+      "planHash": "126b8635246accd0395dfd39ae25f04a266c2d31e0a23ca491c1e38753f58d69",
+      "client": "sdk",
+      "startedAt": "2026-12-20T23:55:06.399Z",
+      "os": "darwin",
+      "release": "27.3.0",
+      "arch": "arm64",
+      "node": "v24.24.0",
+      "driver": "direct",
+      "requests": 13,
+      "clientPages": 2,
+      "scans": [
+        {
+          "pages": 2,
+          "tools": 8,
+          "code": "OK"
+        },
+        {
+          "pages": 2,
+          "tools": 8,
+          "code": "OK"
+        },
+        {
+          "pages": 2,
+          "tools": 8,
+          "code": "OK"
+        },
+        {
+          "pages": 2,
+          "tools": 8,
+          "code": "OK"
+        }
+      ],
+      "completed": true,
+      "ok": true,
+      "results": [
+        {
+          "case": 1,
+          "attempted": true,
+          "visible": true,
+          "code": "OK",
+          "server": {
+            "code": "OK",
+            "failed": []
+          },
+          "source": "structuredContent",
+          "callMs": 147,
+          "client": {
+            "code": "OK",
+            "failed": []
+          }
+        },
+        {
+          "case": 2,
+          "attempted": true,
+          "visible": true,
+          "code": "OK",
+          "server": {
+            "code": "OK",
+            "failed": []
+          },
+          "source": "structuredContent",
+          "callMs": 145,
+          "client": {
+            "code": "OK",
+            "failed": []
+          }
+        },
+        {
+          "case": 3,
+          "attempted": true,
+          "visible": true,
+          "code": "OK",
+          "server": {
+            "code": "OK",
+            "failed": []
+          },
+          "source": "structuredContent",
+          "callMs": 146,
+          "client": {
+            "code": "OK",
+            "failed": []
+          }
+        }
+      ],
+      "version": "1.30.0",
+      "protocol": "2025-11-25",
+      "clientProtocol": "2025-11-25",
+      "visibleTools": 8,
+      "durationMs": 2629
+    }
+  ]
+}

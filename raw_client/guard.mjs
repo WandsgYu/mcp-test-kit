@@ -19,15 +19,17 @@ export function approve(plan,endpoint,token) {
   return planHash
 }
 
-export function guard(plan,token,remaining,report) {
+export function guard(plan,token,remaining,report,beforePost) {
   const channel=http({url:plan.endpoint,token})
   const secrets=token?[token]:[]
   let seq=0,init
-  async function send(method,params) {
+  async function send(method,params,row) {
     const ms=Math.min(plan.timeoutMs,remaining())
     const id=method==='notifications/initialized'?undefined:++seq
     let timer
     try {
+      beforePost?.(method)
+      if(row)row.attempted=true
       report.requests++
       return await Promise.race([channel.send({jsonrpc:'2.0',method,id,params}),
         new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Failure('TIMEOUT')),ms)})])
@@ -77,9 +79,8 @@ export function guard(plan,token,remaining,report) {
       await scan()
       remaining()
       const since=performance.now()
-      row.attempted=true
       try {
-        const result=await send('tools/call',{name:c.tool,arguments:c.args})
+        const result=await send('tools/call',{name:c.tool,arguments:c.args},row)
         check(!token||!JSON.stringify(result).includes(token),'CREDENTIAL_ECHO')
         check(Array.isArray(result.content)&&result.content.every(x=>typeof x?.type==='string'&&(x.type!=='text'||typeof x.text==='string'))
           &&(result.isError===undefined||typeof result.isError==='boolean'),'CONTENT')
@@ -87,6 +88,7 @@ export function guard(plan,token,remaining,report) {
         const blocks=result.content.filter(x=>x.type==='text')
         if(result.structuredContent!==undefined) {
           check(object(result.structuredContent),'CONTENT')
+          if(blocks.length===1)row.serverText=judge(decode(blocks[0].text),c)
           row.server=judge(result.structuredContent,c)
           row.source='structuredContent'
         } else if(blocks.length===1) {

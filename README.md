@@ -70,6 +70,21 @@ The example exits with status 1. The third task was missing from the WorkBuddy m
 
 [Reproduce the three-system paginated and single-page client regression](runner_ci/README.md)
 
+## Five clients, one plan
+
+[Inspect four runs](https://mcpservertest.com/matrix/?en) against synthetic inventory. With a number in structured output and a string in the JSON text, Pi and WorkBuddy Code CLI failed the return check. Python SDK rejected the opposite mismatch at output validation. The archive includes 20 macOS sessions and 55 tool calls.
+
+```sh
+node matrix/verify.mjs
+node mcptest.mjs quality monitor/example/plan.json --lang en
+```
+
+Both commands work offline. The [plan review](case_quality/README.md) looks for incompatible expectations, repeated requests and missing cases before you spend calls. For a live run on a Mac with Node 24, follow the [client setup](matrix/README.md), then run the following command. No model credentials are needed. Exit 1 means the clients encountered a difference or an incomplete session. Open trial/matrix.json in the comparison page for details.
+
+```sh
+node mcptest.mjs matrix --demo --clients codex,claude,pi,workbuddy,sdk --out trial --en
+```
+
 ## Check data across products
 
 [Compare web, API and MCP data](https://mcpservertest.com/parity/?en) on your machine. The sample includes figures read from the rendered website, a JSON snapshot and five tool calls to the hosted synthetic copper market. The web quote is per kilogram, while the API and MCP quote per tonne.

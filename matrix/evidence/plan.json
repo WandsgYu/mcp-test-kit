@@ -1,0 +1,55 @@
+{
+  "version": 2,
+  "endpoint": "http://127.0.0.1:51957/mcp",
+  "authorizeReadOnly": true,
+  "binding": {
+    "protocol": "2025-11-25",
+    "identityHash": "9468c506471a9e131d7b79a75856b1783717783d5ab3c93e493d4c0952298492",
+    "namesHash": "accfba0c6ff94f0ce2e664bc9665e31e426877e4b4cd52ce17e13d61cf59ab1f",
+    "definitionsHash": "bacf395cb38069ec1af329a53d2e42eee48e8473452ff3333e2c5ec178399cee"
+  },
+  "allowedTools": [
+    "get_indicator_history",
+    "get_inventory",
+    "get_price"
+  ],
+  "timeoutMs": 10000,
+  "budgetMs": 60000,
+  "cases": [
+    {
+      "id": "C01",
+      "tool": "get_price",
+      "args": {},
+      "expect": [
+        {
+          "path": "unit",
+          "equals": "元/吨"
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "tool": "get_inventory",
+      "args": {},
+      "expect": [
+        {
+          "path": "value",
+          "equals": 860
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "tool": "get_indicator_history",
+      "args": {
+        "days": 3
+      },
+      "expect": [
+        {
+          "path": "prices",
+          "length": 3
+        }
+      ]
+    }
+  ]
+}

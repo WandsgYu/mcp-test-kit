@@ -7,7 +7,7 @@ import {check} from '../engine/transport.mjs'
 import {createServer} from 'node:net'
 import {once} from 'node:events'
 const exec=promisify(execFile)
-export function profile(home,ports) {
+export function profile(home,ports,binary=process.execPath) {
   const q=JSON.stringify
   return `(version 1)
     (allow default)
@@ -16,10 +16,10 @@ export function profile(home,ports) {
     (allow file-read* (subpath "/private/var/db/timezone") (subpath "/System") (subpath "/usr/lib") (subpath "/usr/share") (subpath "/dev")
       (subpath "/private/etc") (subpath "/Library/Apple")
       (literal "/") (literal "/private") (literal "/private/tmp") (literal "/Applications")
-      (literal ${q(process.execPath)}) (subpath ${q(home)}))
+      (literal ${q(binary)}) (subpath ${q(home)}))
     (allow file-write* (subpath ${q(home)}) (literal "/dev/null"))
     (deny process-exec)
-    (allow process-exec (literal ${q(process.execPath)}))
+    (allow process-exec (literal ${q(binary)}))
     (deny network*)
     ${ports.length===3?`(allow network-bind network-inbound (local ip "localhost:${ports[2]}"))`:''}
     ${ports.map(p=>`(allow network-outbound (remote ip "localhost:${p}"))`).join('\n')}

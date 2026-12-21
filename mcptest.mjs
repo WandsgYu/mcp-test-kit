@@ -20,6 +20,7 @@ Usage: node mcptest.mjs COMMAND [options]
 Start offline
   doctor [--json]                         Check dependencies without signing in
   demo [--out NEW_DIR]                    Inspect, exercise, diagnose and retest synthetic copper data
+  quality PLAN.json [--lang zh|en] [--json]  Find conflicting assertions and gaps offline
   validate --config PLAN.json             Validate a read-only plan locally
   harness list                            List installed clients and adapters
 
@@ -41,6 +42,7 @@ Design and run approved cases
   repair --config PLAN.json --report REPORT.json --out NEW.md [--examples] [--en]
   parity --map FILE|--auto --api FILE --mcp FILE [--web FILE]   Compare two or three JSON samples
   share pack|retest|review ...            Remove paths and times from a Pi / WorkBuddy comparison
+  matrix --demo --clients codex,claude,pi,workbuddy,sdk --out NEW_DIR  Compare clients on macOS
   client pi|workbuddy|compare ...        Local client checks on macOS, offline report comparison
   questions SNAPSHOT PLAN ...            Draft natural questions with a local model
   route prepare|run ...                  Test model selection locally, without executing tools
@@ -319,6 +321,8 @@ async function main([action,...args]) {
       return 0
     }
     case 'repair':return dispatch('repair/cli.mjs',args,cleanEnv())
+    case 'quality':return dispatch('case_quality/cli.mjs',args,cleanEnv())
+    case 'matrix':return dispatch('matrix/cli.mjs',args,cleanEnv())
     case 'parity':return dispatch('parity/cli.mjs',args,cleanEnv())
     case 'share':return dispatch('client_pack/cli.mjs',args,cleanEnv())
     case 'client':return dispatch('raw_client/cli.mjs',args,cleanEnv())
