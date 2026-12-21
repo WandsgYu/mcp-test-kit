@@ -1,0 +1,230 @@
+{
+  "format": "answer-rules/1",
+  "basis": "independent",
+  "questionsHashes": [
+    "8bb75f4af7082a16eb5560fc8367a081b4d76c3bd82b01d6b988391823447457"
+  ],
+  "rules": [
+    {
+      "id": "P01",
+      "quantities": [
+        {
+          "value": "2340",
+          "units": [
+            "克",
+            "g",
+            "grams"
+          ],
+          "exclusive": true
+        }
+      ],
+      "forbid": [
+        "计费重",
+        "结算金额"
+      ]
+    },
+    {
+      "id": "P02",
+      "quantities": [
+        {
+          "value": "3100",
+          "units": [
+            "克",
+            "g",
+            "grams"
+          ],
+          "exclusive": true
+        }
+      ],
+      "forbid": [
+        "结算金额",
+        "实重",
+        "实际重量"
+      ]
+    },
+    {
+      "id": "P03",
+      "quantities": [
+        {
+          "value": "29",
+          "units": [
+            "元",
+            "人民币",
+            "CNY"
+          ],
+          "exclusive": true
+        }
+      ],
+      "require": [
+        [
+          "已经交",
+          "已交",
+          "已付",
+          "已经付",
+          "已缴",
+          "已经缴",
+          "paid"
+        ]
+      ],
+      "forbid": [
+        "未付",
+        "还差",
+        "unpaid"
+      ]
+    },
+    {
+      "id": "P04",
+      "quantities": [
+        {
+          "value": "15",
+          "units": [
+            "元",
+            "人民币",
+            "CNY"
+          ],
+          "exclusive": true
+        }
+      ],
+      "require": [
+        [
+          "还差",
+          "未付",
+          "待付",
+          "未交",
+          "应补",
+          "欠",
+          "due"
+        ]
+      ],
+      "forbid": [
+        "已付",
+        "已经付",
+        "已经交"
+      ]
+    },
+    {
+      "id": "P05",
+      "quantities": [
+        {
+          "value": "0",
+          "units": [
+            "元",
+            "人民币",
+            "CNY"
+          ],
+          "exclusive": true,
+          "orTerms": [
+            "无需补交",
+            "不用补交",
+            "不欠费",
+            "nothing due"
+          ]
+        }
+      ],
+      "forbid": [
+        "已补交",
+        "已经补交",
+        "已付",
+        "已经付"
+      ]
+    },
+    {
+      "id": "P06",
+      "quantities": [
+        {
+          "value": "23",
+          "units": [
+            "元",
+            "人民币",
+            "CNY"
+          ],
+          "exclusive": true
+        }
+      ],
+      "require": [
+        [
+          "已经交",
+          "已交",
+          "已付",
+          "已经付",
+          "已缴",
+          "已经缴",
+          "paid"
+        ]
+      ],
+      "forbid": [
+        "未付",
+        "还差",
+        "unpaid"
+      ]
+    },
+    {
+      "id": "P07",
+      "order": [
+        [
+          "南岭"
+        ],
+        [
+          "河口"
+        ]
+      ],
+      "counts": [
+        {
+          "terms": [
+            "南岭",
+            "河口"
+          ],
+          "exact": 2
+        }
+      ]
+    },
+    {
+      "id": "P08",
+      "order": [
+        [
+          "花城"
+        ],
+        [
+          "西滩"
+        ]
+      ],
+      "counts": [
+        {
+          "terms": [
+            "花城",
+            "西滩"
+          ],
+          "exact": 2
+        }
+      ]
+    },
+    {
+      "id": "P09",
+      "quantities": [
+        {
+          "value": "2",
+          "units": [
+            "天",
+            "日",
+            "days"
+          ],
+          "exclusive": true
+        }
+      ]
+    },
+    {
+      "id": "P10",
+      "quantities": [
+        {
+          "value": "4",
+          "units": [
+            "天",
+            "日",
+            "days"
+          ],
+          "exclusive": true
+        }
+      ]
+    }
+  ]
+}

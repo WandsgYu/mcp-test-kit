@@ -27,7 +27,7 @@ export function policy(plan,endpoint,pages){
  return {digest,maxCalls,maxPosts:2+pages+maxCalls*(1+pages)}
 }
 export function authorization(env,fixture){
- check(onWorker(env)&&Object.hasOwn(versions,env.STOCK_CLIENT)&&env.CROSS_OS===targets[process.platform],'CONTEXT')
+ check(onWorker(env)&&/^[1-9][0-9]{0,18}$/.test(env.GITHUB_RUN_ID)&&Object.hasOwn(versions,env.STOCK_CLIENT)&&env.CROSS_OS===targets[process.platform],'CONTEXT')
  check(!env.NODE_TLS_REJECT_UNAUTHORIZED&&!env.MCP_TEST_BEARER&&!env.MCP_TOKEN,'CREDENTIALS')
  const smoke=env.GITHUB_REPOSITORY===smokeRepo
  const raw=env.CROSS_PLAN
@@ -37,8 +37,8 @@ export function authorization(env,fixture){
  const pages=Number(env.CROSS_PAGES)
  const limits=policy(plan,endpoint,pages)
  const expected=smoke?'126b8635246accd0395dfd39ae25f04a266c2d31e0a23ca491c1e38753f58d69':env.CROSS_DIGEST
- check(limits.digest===expected&&String(pages)===env.CROSS_PAGES&&(!smoke||pages===2),'APPROVAL')
- return {plan,endpoint,smoke,client:env.STOCK_CLIENT,...limits}
+ check(limits.digest===expected&&String(limits.maxCalls)===env.CROSS_CASES&&String(pages)===env.CROSS_PAGES&&(!smoke||pages===2),'APPROVAL')
+ return {plan,endpoint,smoke,run:env.GITHUB_RUN_ID,client:env.STOCK_CLIENT,...limits}
 }
 export function project(report,job){
  const {client,plan,digest,maxCalls,maxPosts}=job
@@ -47,7 +47,7 @@ export function project(report,job){
  const ok=summary.ok&&!report.warning&&report.version===versions[client]&&report.completed
  check(summary.calls<=maxCalls&&summary.posts<=maxPosts,'USAGE')
  const verdicts=summary.cells.map(([code],i)=>summary.channelIssues.some(x=>x.case===i+1)?'CHANNEL':code)
- return {format:'mcp-hosted/1',os:process.platform,arch:process.arch,client,
+ return {format:'mcp-hosted/2',run:job.run,digest,os:process.platform,arch:process.arch,client,
    version:report.version===versions[client]?report.version:null,complete:report.completed,ok,
    cleanup:!report.warning,ms:report.durationMs,posts:summary.posts,calls:summary.calls,
    pagesRead:report.clientPages,pages:report.scans[0]?.pages??null,verdicts,

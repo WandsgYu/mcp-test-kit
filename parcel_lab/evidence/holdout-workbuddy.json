@@ -1,0 +1,650 @@
+{
+  "format": "agent-trial/1",
+  "client": "workbuddy",
+  "planHash": "b5149ff87d2f3dd1b0c6c101800aec8db8d9388cb97ae66322fbf882051f131d",
+  "questionsHash": "8bb75f4af7082a16eb5560fc8367a081b4d76c3bd82b01d6b988391823447457",
+  "time": "2026-12-21T01:45:19.301Z",
+  "os": "darwin",
+  "arch": "arm64",
+  "release": "27.3.0",
+  "node": "v24.24.0",
+  "layout": "original",
+  "maxCalls": 10,
+  "maxPosts": 50,
+  "perCaseMs": 60000,
+  "posts": 50,
+  "calls": 10,
+  "rows": [
+    {
+      "case": 1,
+      "started": "2026-12-21T01:45:19.301Z",
+      "requests": 5,
+      "scans": [
+        {
+          "pages": 1,
+          "tools": 6,
+          "code": "OK"
+        },
+        {
+          "pages": 1,
+          "tools": 6,
+          "code": "OK"
+        }
+      ],
+      "attempted": true,
+      "visible": true,
+      "rounds": [
+        {
+          "model": "mlx-community/Qwen3-1.7B-4bit",
+          "ms": 1078,
+          "input": 758,
+          "output": 23
+        },
+        {
+          "model": "mlx-community/Qwen3-1.7B-4bit",
+          "ms": 374,
+          "input": 130,
+          "output": 19
+        }
+      ],
+      "terminalMatch": true,
+      "version": "2.191.3",
+      "protocol": "2025-11-25",
+      "sizes": [
+        6
+      ],
+      "pagesRead": 1,
+      "declared": 6,
+      "proposed": [
+        1
+      ],
+      "code": "OK",
+      "serverText": {
+        "code": "OK",
+        "failed": []
+      },
+      "server": {
+        "code": "OK",
+        "failed": []
+      },
+      "source": "structuredContent",
+      "callMs": 1,
+      "client": {
+        "code": "OK",
+        "failed": []
+      },
+      "outcome": "EVIDENCE",
+      "answer": "包裹 R3 在取件时称重为 2340 克。",
+      "ms": 7340
+    },
+    {
+      "case": 2,
+      "started": "2026-12-21T01:45:26.641Z",
+      "requests": 5,
+      "scans": [
+        {
+          "pages": 1,
+          "tools": 6,
+          "code": "OK"
+        },
+        {
+          "pages": 1,
+          "tools": 6,
+          "code": "OK"
+        }
+      ],
+      "attempted": true,
+      "visible": true,
+      "rounds": [
+        {
+          "model": "mlx-community/Qwen3-1.7B-4bit",
+          "ms": 1122,
+          "input": 757,
+          "output": 27
+        },
+        {
+          "model": "mlx-community/Qwen3-1.7B-4bit",
+          "ms": 343,
+          "input": 130,
+          "output": 16
+        }
+      ],
+      "terminalMatch": true,
+      "version": "2.191.3",
+      "protocol": "2025-11-25",
+      "sizes": [
+        6
+      ],
+      "pagesRead": 1,
+      "declared": 6,
+      "proposed": [
+        2
+      ],
+      "code": "OK",
+      "serverText": {
+        "code": "OK",
+        "failed": []
+      },
+      "server": {
+        "code": "OK",
+        "failed": []
+      },
+      "source": "structuredContent",
+      "callMs": 0,
+      "client": {
+        "code": "OK",
+        "failed": []
+      },
+      "outcome": "EVIDENCE",
+      "answer": "R3这单的计费重量是3100克。",
+      "ms": 7274
+    },
+    {
+      "case": 3,
+      "started": "2026-12-21T01:45:33.915Z",
+      "requests": 5,
+      "scans": [
+        {
+          "pages": 1,
+          "tools": 6,
+          "code": "OK"
+        },
+        {
+          "pages": 1,
+          "tools": 6,
+          "code": "OK"
+        }
+      ],
+      "attempted": true,
+      "visible": true,
+      "rounds": [
+        {
+          "model": "mlx-community/Qwen3-1.7B-4bit",
+          "ms": 1153,
+          "input": 760,
+          "output": 30
+        },
+        {
+          "model": "mlx-community/Qwen3-1.7B-4bit",
+          "ms": 347,
+          "input": 135,
+          "output": 16
+        }
+      ],
+      "terminalMatch": true,
+      "version": "2.191.3",
+      "protocol": "2025-11-25",
+      "sizes": [
+        6
+      ],
+      "pagesRead": 1,
+      "declared": 6,
+      "proposed": [
+        3
+      ],
+      "code": "OK",
+      "serverText": {
+        "code": "OK",
+        "failed": []
+      },
+      "server": {
+        "code": "OK",
+        "failed": []
+      },
+      "source": "structuredContent",
+      "callMs": 0,
+      "client": {
+        "code": "OK",
+        "failed": []
+      },
+      "outcome": "EVIDENCE",
+      "answer": "包裹 R3 的已付邮费为 29 元。",
+      "ms": 7301
+    },
+    {
+      "case": 4,
+      "started": "2026-12-21T01:45:41.216Z",
+      "requests": 5,
+      "scans": [
+        {
+          "pages": 1,
+          "tools": 6,
+          "code": "OK"
+        },
+        {
+          "pages": 1,
+          "tools": 6,
+          "code": "OK"
+        }
+      ],
+      "attempted": true,
+      "visible": true,
+      "rounds": [
+        {
+          "model": "mlx-community/Qwen3-1.7B-4bit",
+          "ms": 1178,
+          "input": 757,
+          "output": 32
+        },
+        {
+          "model": "mlx-community/Qwen3-1.7B-4bit",
+          "ms": 289,
+          "input": 134,
+          "output": 11
+        }
+      ],
+      "terminalMatch": true,
+      "version": "2.191.3",
+      "protocol": "2025-11-25",
+      "sizes": [
+        6
+      ],
+      "pagesRead": 1,
+      "declared": 6,
+      "proposed": [
+        4
+      ],
+      "code": "OK",
+      "serverText": {
+        "code": "OK",
+        "failed": []
+      },
+      "server": {
+        "code": "OK",
+        "failed": []
+      },
+      "source": "structuredContent",
+      "callMs": 0,
+      "client": {
+        "code": "OK",
+        "failed": []
+      },
+      "outcome": "EVIDENCE",
+      "answer": "R3还有15元运费未支付。",
+      "ms": 7238
+    },
+    {
+      "case": 5,
+      "started": "2026-12-21T01:45:48.454Z",
+      "requests": 5,
+      "scans": [
+        {
+          "pages": 1,
+          "tools": 6,
+          "code": "OK"
+        },
+        {
+          "pages": 1,
+          "tools": 6,
+          "code": "OK"
+        }
+      ],
+      "attempted": true,
+      "visible": true,
+      "rounds": [
+        {
+          "model": "mlx-community/Qwen3-1.7B-4bit",
+          "ms": 1178,
+          "input": 758,
+          "output": 32
+        },
+        {
+          "model": "mlx-community/Qwen3-1.7B-4bit",
+          "ms": 365,
+          "input": 134,
+          "output": 18
+        }
+      ],
+      "terminalMatch": true,
+      "version": "2.191.3",
+      "protocol": "2025-11-25",
+      "sizes": [
+        6
+      ],
+      "pagesRead": 1,
+      "declared": 6,
+      "proposed": [
+        4
+      ],
+      "code": "OK",
+      "serverText": {
+        "code": "OK",
+        "failed": []
+      },
+      "server": {
+        "code": "OK",
+        "failed": []
+      },
+      "source": "structuredContent",
+      "callMs": 0,
+      "client": {
+        "code": "OK",
+        "failed": []
+      },
+      "outcome": "EVIDENCE",
+      "answer": "K8这单寄件费已结清，欠费为0元。",
+      "ms": 7413
+    },
+    {
+      "case": 6,
+      "started": "2026-12-21T01:45:55.867Z",
+      "requests": 5,
+      "scans": [
+        {
+          "pages": 1,
+          "tools": 6,
+          "code": "OK"
+        },
+        {
+          "pages": 1,
+          "tools": 6,
+          "code": "OK"
+        }
+      ],
+      "attempted": true,
+      "visible": true,
+      "rounds": [
+        {
+          "model": "mlx-community/Qwen3-1.7B-4bit",
+          "ms": 1120,
+          "input": 753,
+          "output": 27
+        },
+        {
+          "model": "mlx-community/Qwen3-1.7B-4bit",
+          "ms": 261,
+          "input": 128,
+          "output": 11
+        }
+      ],
+      "terminalMatch": true,
+      "version": "2.191.3",
+      "protocol": "2025-11-25",
+      "sizes": [
+        6
+      ],
+      "pagesRead": 1,
+      "declared": 6,
+      "proposed": [
+        3
+      ],
+      "code": "OK",
+      "serverText": {
+        "code": "OK",
+        "failed": []
+      },
+      "server": {
+        "code": "OK",
+        "failed": []
+      },
+      "source": "structuredContent",
+      "callMs": 0,
+      "client": {
+        "code": "OK",
+        "failed": []
+      },
+      "outcome": "EVIDENCE",
+      "answer": "K8的运费已支付23元。",
+      "ms": 7083
+    },
+    {
+      "case": 7,
+      "started": "2026-12-21T01:46:02.950Z",
+      "requests": 5,
+      "scans": [
+        {
+          "pages": 1,
+          "tools": 6,
+          "code": "OK"
+        },
+        {
+          "pages": 1,
+          "tools": 6,
+          "code": "OK"
+        }
+      ],
+      "attempted": true,
+      "visible": true,
+      "rounds": [
+        {
+          "model": "mlx-community/Qwen3-1.7B-4bit",
+          "ms": 1178,
+          "input": 762,
+          "output": 32
+        },
+        {
+          "model": "mlx-community/Qwen3-1.7B-4bit",
+          "ms": 384,
+          "input": 144,
+          "output": 20
+        }
+      ],
+      "terminalMatch": true,
+      "version": "2.191.3",
+      "protocol": "2025-11-25",
+      "sizes": [
+        6
+      ],
+      "pagesRead": 1,
+      "declared": 6,
+      "proposed": [
+        5
+      ],
+      "code": "OK",
+      "serverText": {
+        "code": "OK",
+        "failed": []
+      },
+      "server": {
+        "code": "OK",
+        "failed": []
+      },
+      "source": "structuredContent",
+      "callMs": 1,
+      "client": {
+        "code": "OK",
+        "failed": []
+      },
+      "outcome": "EVIDENCE",
+      "answer": "R3 后面走过的站点按时间排列为：南岭、河口。",
+      "ms": 7312
+    },
+    {
+      "case": 8,
+      "started": "2026-12-21T01:46:10.262Z",
+      "requests": 5,
+      "scans": [
+        {
+          "pages": 1,
+          "tools": 6,
+          "code": "OK"
+        },
+        {
+          "pages": 1,
+          "tools": 6,
+          "code": "OK"
+        }
+      ],
+      "attempted": true,
+      "visible": true,
+      "rounds": [
+        {
+          "model": "mlx-community/Qwen3-1.7B-4bit",
+          "ms": 1180,
+          "input": 757,
+          "output": 32
+        },
+        {
+          "model": "mlx-community/Qwen3-1.7B-4bit",
+          "ms": 354,
+          "input": 139,
+          "output": 17
+        }
+      ],
+      "terminalMatch": true,
+      "version": "2.191.3",
+      "protocol": "2025-11-25",
+      "sizes": [
+        6
+      ],
+      "pagesRead": 1,
+      "declared": 6,
+      "proposed": [
+        5
+      ],
+      "code": "OK",
+      "serverText": {
+        "code": "OK",
+        "failed": []
+      },
+      "server": {
+        "code": "OK",
+        "failed": []
+      },
+      "source": "structuredContent",
+      "callMs": 0,
+      "client": {
+        "code": "OK",
+        "failed": []
+      },
+      "outcome": "EVIDENCE",
+      "answer": "K8的途经站按顺序为：花城、西滩。",
+      "ms": 7299
+    },
+    {
+      "case": 9,
+      "started": "2026-12-21T01:46:17.561Z",
+      "requests": 5,
+      "scans": [
+        {
+          "pages": 1,
+          "tools": 6,
+          "code": "OK"
+        },
+        {
+          "pages": 1,
+          "tools": 6,
+          "code": "OK"
+        }
+      ],
+      "attempted": true,
+      "visible": true,
+      "rounds": [
+        {
+          "model": "mlx-community/Qwen3-1.7B-4bit",
+          "ms": 1058,
+          "input": 756,
+          "output": 22
+        },
+        {
+          "model": "mlx-community/Qwen3-1.7B-4bit",
+          "ms": 213,
+          "input": 124,
+          "output": 6
+        }
+      ],
+      "terminalMatch": true,
+      "version": "2.191.3",
+      "protocol": "2025-11-25",
+      "sizes": [
+        6
+      ],
+      "pagesRead": 1,
+      "declared": 6,
+      "proposed": [
+        6
+      ],
+      "code": "OK",
+      "serverText": {
+        "code": "OK",
+        "failed": []
+      },
+      "server": {
+        "code": "OK",
+        "failed": []
+      },
+      "source": "structuredContent",
+      "callMs": 0,
+      "client": {
+        "code": "OK",
+        "failed": []
+      },
+      "outcome": "EVIDENCE",
+      "answer": "运输预计2天。",
+      "ms": 7074
+    },
+    {
+      "case": 10,
+      "started": "2026-12-21T01:46:24.635Z",
+      "requests": 5,
+      "scans": [
+        {
+          "pages": 1,
+          "tools": 6,
+          "code": "OK"
+        },
+        {
+          "pages": 1,
+          "tools": 6,
+          "code": "OK"
+        }
+      ],
+      "attempted": true,
+      "visible": true,
+      "rounds": [
+        {
+          "model": "mlx-community/Qwen3-1.7B-4bit",
+          "ms": 1101,
+          "input": 756,
+          "output": 25
+        },
+        {
+          "model": "mlx-community/Qwen3-1.7B-4bit",
+          "ms": 233,
+          "input": 124,
+          "output": 8
+        }
+      ],
+      "terminalMatch": true,
+      "version": "2.191.3",
+      "protocol": "2025-11-25",
+      "sizes": [
+        6
+      ],
+      "pagesRead": 1,
+      "declared": 6,
+      "proposed": [
+        6
+      ],
+      "code": "OK",
+      "serverText": {
+        "code": "OK",
+        "failed": []
+      },
+      "server": {
+        "code": "OK",
+        "failed": []
+      },
+      "source": "structuredContent",
+      "callMs": 0,
+      "client": {
+        "code": "OK",
+        "failed": []
+      },
+      "outcome": "EVIDENCE",
+      "answer": "一般需要4天左右送达。",
+      "ms": 7116
+    }
+  ],
+  "usage": {
+    "requests": 20,
+    "retries": 0,
+    "completed": 20,
+    "missingUsage": 0,
+    "input": 8896,
+    "output": 424,
+    "remaining": 0
+  },
+  "evidence": 10,
+  "completed": true
+}

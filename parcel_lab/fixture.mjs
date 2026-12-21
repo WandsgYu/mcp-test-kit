@@ -18,14 +18,14 @@ const table=[
 export const explicit=name=>({
  get_amount:'get_shipping_fee_paid_yuan',get_balance:'get_shipping_fee_still_due_yuan'
 })[name]??name
-export function tools(revised,named=false){
+export function tools(revised,named=false,source=shipments){
  return table.map(([name,short,description,properties])=>({
    name:named?explicit(name):name,description:revised?description:short,
-   inputSchema:{type:'object',properties,required:Object.keys(properties),additionalProperties:false},
+   inputSchema:{type:'object',properties:properties.parcel?{...properties,parcel:{type:'string',enum:Object.keys(source)}}:properties,required:Object.keys(properties),additionalProperties:false},
    annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false}
  }))
 }
-export async function serve(named=false){
+export async function serve(named=false,source=shipments){
  let revised=false
  const calls=[]
  const api=createServer(async(req,res)=>{
@@ -38,13 +38,13 @@ export async function serve(named=false){
      if(id===undefined)return res.writeHead(202).end()
      const send=body=>res.writeHead(200,{'content-type':'application/json'}).end(JSON.stringify({jsonrpc,id,...body}))
      if(method==='initialize')return send({result:{protocolVersion:'2025-11-25',serverInfo:{name:'parcel-demo',version:'1.0.0'},capabilities:{tools:{}}}})
-     if(method==='tools/list')return send({result:{tools:tools(revised,named)}})
+     if(method==='tools/list')return send({result:{tools:tools(revised,named,source)}})
      if(method!=='tools/call')return send({error:{code:-32601,message:'Unknown method'}})
      const entry=table.find(x=>(named?explicit(x[0]):x[0])===params.name),args=params.arguments
      if(!entry||!args||Object.keys(args).length!==Object.keys(entry[3]).length||
-       Object.entries(entry[3]).some(([k,s])=>s.enum?!s.enum.includes(args[k]):!Number.isInteger(args[k])||args[k]<s.minimum||args[k]>s.maximum))
+       Object.entries(entry[3]).some(([k,s])=>s.enum?!(k==='parcel'?Object.keys(source):s.enum).includes(args[k]):!Number.isInteger(args[k])||args[k]<s.minimum||args[k]>s.maximum))
        return send({error:{code:-32602,message:'Invalid arguments'}})
-     const value=entry[4](shipments[args.parcel],args)
+     const value=entry[4](source[args.parcel],args)
      calls.push({tool:params.name,args,value})
      send({result:{content:[{type:'text',text:JSON.stringify(value)}],structuredContent:value}})
    }catch{res.writeHead(400).end()}

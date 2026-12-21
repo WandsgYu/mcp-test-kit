@@ -11,7 +11,7 @@ const env={
  GITHUB_ACTIONS:'true',RUNNER_ENVIRONMENT:'github-hosted',GITHUB_EVENT_NAME:'workflow_dispatch',
  GITHUB_WORKFLOW:'MCP client acceptance',CROSS_DEFAULT_BRANCH:'main',GITHUB_REF:'refs/heads/main',
  CROSS_SCOPE:'approved-synthetic-only',GITHUB_RUN_ATTEMPT:'1',GITHUB_REPOSITORY:'demo/private-acceptance',
- CROSS_PRIVATE:'true',STOCK_CLIENT:'sdk',CROSS_OS:targets[process.platform],CROSS_PAGES:'2',
+ CROSS_PRIVATE:'true',STOCK_CLIENT:'sdk',CROSS_OS:targets[process.platform],CROSS_PAGES:'2',CROSS_CASES:'3',GITHUB_RUN_ID:'17',
  CROSS_PLAN:JSON.stringify(plan),CROSS_ENDPOINT:plan.endpoint,CROSS_DIGEST:policy(plan,plan.endpoint,2).digest
 }
 test('private dispatch binds branch, environment, worker, endpoint and full plan',()=>{
@@ -80,4 +80,29 @@ test('private workflow contains only fixed installations, review references and 
  assert.doesNotMatch(text,/pull_request|push:|inputs:|workflow_call|MCP_TEST_BEARER|token:|get_inventory|mcpservertest\.com/)
  for(const selected of [[],['pi','pi'],['sdk\nname: test'],['unknown']])assert.throws(()=>generate(template,{...options,selected}))
  for(const pages of [0,21,'2',NaN])assert.throws(()=>generate(template,{...options,pages}))
+})
+import {aggregate,markdown} from './summary.mjs'
+const convert=()=>readFileSync(new URL('50707930338.jsonl',import.meta.url),'utf8').trim().split('\n').map(t=>({...JSON.parse(t),format:'mcp-hosted/2',run:'50707930338',digest:env.CROSS_DIGEST}))
+const spec={size:3,pages:2,selected:clients,os:['darwin','linux','win32'],run:'50707930338'}
+test('all recorded verdicts survive aggregation, missing jobs stay visible',()=>{
+ const report=aggregate(convert(),spec)
+ assert.deepEqual(report.counts,{PASS:42,HIDDEN:3})
+ assert.equal(report.ok,false)
+ assert.equal(report.received,15)
+ assert.equal(report.posts,186)
+ assert.ok(!markdown(report).includes(env.CROSS_DIGEST))
+ const partial=aggregate(convert().slice(1),spec)
+ assert.equal(partial.counts.MISSING,3)
+ assert.match(markdown(partial,true),/MISSING means/)
+ assert.equal(aggregate(convert().filter(r=>r.client==='codex'),{...spec,selected:['codex']}).ok,true)
+})
+test('different runs, duplicate uploads, exposed fields, counter drift and changed plans rejected',()=>{
+ for(const patch of [{digest:'0'.repeat(64)},{raw:'private'},{run:'33'},{calls:0},{posts:14},{version:'abc'},{ok:false}]){
+   const rows=convert()
+   Object.assign(rows[0],patch)
+   assert.throws(()=>aggregate(rows,spec))
+ }
+ const rows=convert()
+ rows[0]=rows[1]
+ assert.throws(()=>aggregate(rows,spec))
 })

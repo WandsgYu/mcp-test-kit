@@ -1,5 +1,8 @@
 import {serve,explicit} from './fixture.mjs'
-import {cases} from './cases.mjs'
+import {cases as original} from './cases.mjs'
+import * as holdout from './holdout.mjs'
+import {fingerprint} from '../engine/probe.mjs'
+import {readFileSync} from 'node:fs'
 import {inspect} from '../engine/inspect.mjs'
 import {bindCatalog} from '../universal/binding.mjs'
 import {program} from '../selection/model.mjs'
@@ -12,10 +15,12 @@ const [folder,flag]=process.argv.slice(2)
 assert.ok(folder&&['--prepare','--synthetic-local-model'].includes(flag)&&process.argv.length===4)
 mkdirSync(folder,{mode:0o700})
 const save=(key,value)=>writeFileSync(join(folder,key+'.json'),JSON.stringify(value,null,2)+'\n',{mode:0o600,flag:'wx'})
-const named=process.env.PARCEL_STUDY==='fee'
-const server=await serve(named)
+const fresh=process.env.PARCEL_STUDY==='holdout'
+const cases=fresh?holdout.cases:original
+const named=fresh||process.env.PARCEL_STUDY==='fee'
+const server=await serve(named,fresh?holdout.batch:undefined)
 try{
- for(const variant of named?['fee']:['short','specific']){
+ for(const variant of fresh?['holdout']:named?['fee']:['short','specific']){
    if(variant!=='short')server.revise()
    const snapshot=await inspect({url:server.url})
    assert.ok(snapshot.ok)
@@ -29,6 +34,10 @@ try{
    save(variant+'-snapshot',snapshot)
    save(variant+'-plan',plan)
    save(variant+'-questions',document)
+   if(fresh){
+     const base=JSON.parse(readFileSync(new URL('../answer_review/parcel.rules.json',import.meta.url)))
+     save('holdout-rules',holdout.rubric(base,fingerprint(document)))
+   }
    for(const client of ['pi','workbuddy']){
      const opts={client,endpoint:server.url,model:'qwen-local',port:9166,maxPosts:50,maxCalls:10,
        authorized:true,local:true,publicFixtures:true,answers:true}

@@ -1,0 +1,100 @@
+[
+  {
+    "tool": "get_weight",
+    "args": {
+      "parcel": "R3"
+    },
+    "value": {
+      "grams": 2340
+    }
+  },
+  {
+    "tool": "get_billable",
+    "args": {
+      "parcel": "R3"
+    },
+    "value": {
+      "grams": 3100
+    }
+  },
+  {
+    "tool": "get_shipping_fee_paid_yuan",
+    "args": {
+      "parcel": "R3"
+    },
+    "value": {
+      "yuan": 29
+    }
+  },
+  {
+    "tool": "get_shipping_fee_still_due_yuan",
+    "args": {
+      "parcel": "R3"
+    },
+    "value": {
+      "yuan": 15
+    }
+  },
+  {
+    "tool": "get_shipping_fee_still_due_yuan",
+    "args": {
+      "parcel": "K8"
+    },
+    "value": {
+      "yuan": 0
+    }
+  },
+  {
+    "tool": "get_shipping_fee_paid_yuan",
+    "args": {
+      "parcel": "K8"
+    },
+    "value": {
+      "yuan": 23
+    }
+  },
+  {
+    "tool": "get_route",
+    "args": {
+      "parcel": "R3",
+      "skip": 1
+    },
+    "value": {
+      "stops": [
+        "南岭",
+        "河口"
+      ]
+    }
+  },
+  {
+    "tool": "get_route",
+    "args": {
+      "parcel": "K8",
+      "skip": 0
+    },
+    "value": {
+      "stops": [
+        "花城",
+        "西滩"
+      ]
+    }
+  },
+  {
+    "tool": "get_days",
+    "args": {
+      "region": "east"
+    },
+    "value": {
+      "days": 2
+    }
+  },
+  {
+    "tool": "get_days",
+    "args": {
+      "region": "north"
+    },
+    "value": {
+      "days": 4
+    }
+  }
+]
