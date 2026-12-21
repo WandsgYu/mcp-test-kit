@@ -1,0 +1,191 @@
+{
+  "format": "agent-trial/1",
+  "client": "workbuddy",
+  "planHash": "126b8635246accd0395dfd39ae25f04a266c2d31e0a23ca491c1e38753f58d69",
+  "questionsHash": "80cca99ad74a2dcf767b7b8d6b4dc160fb288e6c736f5b17164ebc6ce0579bf3",
+  "time": "2026-12-21T00:55:16.392Z",
+  "os": "darwin",
+  "arch": "arm64",
+  "release": "27.3.0",
+  "node": "v24.24.0",
+  "layout": "original",
+  "maxCalls": 3,
+  "maxPosts": 24,
+  "perCaseMs": 60000,
+  "posts": 18,
+  "calls": 2,
+  "rows": [
+    {
+      "case": 1,
+      "started": "2026-12-21T00:55:16.392Z",
+      "requests": 7,
+      "scans": [
+        {
+          "pages": 2,
+          "tools": 8,
+          "code": "OK"
+        },
+        {
+          "pages": 2,
+          "tools": 8,
+          "code": "OK"
+        }
+      ],
+      "attempted": true,
+      "visible": true,
+      "rounds": [
+        {
+          "model": "mlx-community/Qwen3-1.7B-4bit",
+          "ms": 703,
+          "input": 443,
+          "output": 18
+        },
+        {
+          "model": "mlx-community/Qwen3-1.7B-4bit",
+          "ms": 337,
+          "input": 157,
+          "output": 13
+        }
+      ],
+      "terminalMatch": true,
+      "version": "2.191.3",
+      "protocol": "2025-11-25",
+      "sizes": [
+        4,
+        4
+      ],
+      "pagesRead": 1,
+      "declared": 4,
+      "proposed": [
+        1
+      ],
+      "code": "OK",
+      "serverText": {
+        "code": "OK",
+        "failed": []
+      },
+      "server": {
+        "code": "OK",
+        "failed": []
+      },
+      "source": "structuredContent",
+      "callMs": 154,
+      "client": {
+        "code": "OK",
+        "failed": []
+      },
+      "outcome": "EVIDENCE",
+      "answer": "最新铜价每吨72150元。",
+      "ms": 9383
+    },
+    {
+      "case": 2,
+      "started": "2026-12-21T00:55:25.776Z",
+      "requests": 7,
+      "scans": [
+        {
+          "pages": 2,
+          "tools": 8,
+          "code": "OK"
+        },
+        {
+          "pages": 2,
+          "tools": 8,
+          "code": "OK"
+        }
+      ],
+      "attempted": true,
+      "visible": true,
+      "rounds": [
+        {
+          "model": "mlx-community/Qwen3-1.7B-4bit",
+          "ms": 701,
+          "input": 441,
+          "output": 18
+        },
+        {
+          "model": "mlx-community/Qwen3-1.7B-4bit",
+          "ms": 293,
+          "input": 150,
+          "output": 10
+        }
+      ],
+      "terminalMatch": true,
+      "version": "2.191.3",
+      "protocol": "2025-11-25",
+      "sizes": [
+        4,
+        4
+      ],
+      "pagesRead": 1,
+      "declared": 4,
+      "proposed": [
+        2
+      ],
+      "code": "OK",
+      "serverText": {
+        "code": "OK",
+        "failed": []
+      },
+      "server": {
+        "code": "OK",
+        "failed": []
+      },
+      "source": "structuredContent",
+      "callMs": 143,
+      "client": {
+        "code": "OK",
+        "failed": []
+      },
+      "outcome": "EVIDENCE",
+      "answer": "今日铜库存为860吨。",
+      "ms": 9503
+    },
+    {
+      "case": 3,
+      "started": "2026-12-21T00:55:35.279Z",
+      "requests": 4,
+      "scans": [
+        {
+          "pages": 2,
+          "tools": 8,
+          "code": "OK"
+        }
+      ],
+      "attempted": false,
+      "visible": false,
+      "rounds": [
+        {
+          "model": "mlx-community/Qwen3-1.7B-4bit",
+          "ms": 747,
+          "input": 444,
+          "output": 19
+        }
+      ],
+      "terminalMatch": true,
+      "version": "2.191.3",
+      "protocol": "2025-11-25",
+      "sizes": [
+        4,
+        4
+      ],
+      "pagesRead": 1,
+      "declared": 4,
+      "proposed": [],
+      "outcome": "NOT_VISIBLE",
+      "answer": "无法查证最近三天的铜价，因为提供的工具无法按日期查询数据。",
+      "ms": 8761
+    }
+  ],
+  "usage": {
+    "requests": 5,
+    "retries": 0,
+    "completed": 5,
+    "missingUsage": 0,
+    "input": 1635,
+    "output": 78,
+    "remaining": 1
+  },
+  "evidence": 2,
+  "completed": true
+}

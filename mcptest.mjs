@@ -45,6 +45,7 @@ Design and run approved cases
   matrix --demo --clients codex,claude,pi,workbuddy,sdk --out NEW_DIR  Compare clients on macOS
   client pi|workbuddy|compare ...        Local client checks on macOS, offline report comparison
   questions SNAPSHOT PLAN ...            Draft natural questions with a local model
+  trial pi|workbuddy SNAPSHOT PLAN QUESTIONS ...  Run a Mac client with local model selection
   route prepare|run ...                  Test model selection locally, without executing tools
   review SNAPSHOT.json [--out NEW_DIR] [--lang zh|en]   Review tool descriptions and schemas
   render REPORT.json --out FILE.html [--before BASE.json] [--en] [--anonymous]
@@ -306,7 +307,7 @@ function subscription(action,args) {
 }
 
 async function main([action,...args]) {
-  if(!action || ['help','-h','--help'].includes(action) || (!['questions','route','client'].includes(action) && args.length===1 && ['--help','-h'].includes(args[0]))) {
+  if(!action || ['help','-h','--help'].includes(action) || (!['questions','route','client','trial','consistency'].includes(action) && args.length===1 && ['--help','-h'].includes(args[0]))) {
     console.log(help)
     return 0
   }
@@ -326,6 +327,7 @@ async function main([action,...args]) {
     case 'matrix':return dispatch('matrix/cli.mjs',args,cleanEnv())
     case 'parity':return dispatch('parity/cli.mjs',args,cleanEnv())
     case 'share':return dispatch('client_pack/cli.mjs',args,cleanEnv())
+    case 'trial':return dispatch('agent_trial/cli.mjs',args,cleanEnv())
     case 'client':return dispatch('raw_client/cli.mjs',args,cleanEnv())
     case 'questions':return dispatch('case_writer/cli.mjs',args,cleanEnv())
     case 'route':return dispatch('selection/cli.mjs',args,cleanEnv())
