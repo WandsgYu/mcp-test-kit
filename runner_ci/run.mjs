@@ -26,6 +26,7 @@ export async function fixedPlan(){
   check(approve(plan,endpoint)===hash,'PLAN_HASH')
   return plan
 }
+export const pulseHost=env=>onRunner(env)&&env.GITHUB_WORKFLOW==='Direct client probe'
 export const inventoryHost=env=>onRunner(env)&&env.GITHUB_WORKFLOW==='Inventory channel audit'
 export const hosted=env=>onRunner(env)&&env.GITHUB_WORKFLOW==='Public copper client regression'
 function onRunner(env){
@@ -39,7 +40,7 @@ function onRunner(env){
 // Configuration and workspace are fresh and CLI processes receive an explicit environment.
 export async function session(sandboxed,client,ports,remaining,fn){
   if(sandboxed)return isolate(client,ports,remaining,fn)
-  check((hosted(process.env)||inventoryHost(process.env))&&['win32','linux','darwin'].includes(process.platform),'HOSTED_ONLY')
+  check((hosted(process.env)||inventoryHost(process.env)||pulseHost(process.env))&&['win32','linux','darwin'].includes(process.platform),'HOSTED_ONLY')
   const home=await mkdtemp(join(tmpdir(),'copper-cli-'))
   const cwd=join(home,'empty'),pi=client==='pi',config=join(home,pi?'.pi/agent':'.codebuddy')
   const entry=join(root,'client_lab/node_modules',pi?'@earendil-works/pi-coding-agent/dist/bundle/cli.js':'@tencent-ai/codebuddy-code/bin/codebuddy')
