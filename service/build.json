@@ -1,0 +1,10 @@
+[
+  {"tool":"get_duration","args":{},"equals":{"value":72150,"unit":"毫秒"}},
+  {"tool":"get_queued","args":{},"equals":{"value":860}},
+  {"tool":"get_completed","args":{},"equals":{"value":95}},
+  {"tool":"get_submitted","args":{},"equals":{"value":120}},
+  {"tool":"search_indicator","args":{"query":"构建"},"equals":{"matches.length":4}},
+  {"tool":"get_indicator_metadata","args":{"id":"duration"},"equals":{"unit":"毫秒"}},
+  {"tool":"compare_indicators","args":{},"equals":{"net":25}},
+  {"tool":"get_indicator_history","args":{"days":3},"equals":{"durations.length":3,"durations.2.value":72150}}
+]

@@ -4,32 +4,32 @@
   "authorizeReadOnly": true,
   "binding": {
     "protocol": "2025-11-25",
-    "identityHash": "9468c506471a9e131d7b79a75856b1783717783d5ab3c93e493d4c0952298492",
-    "namesHash": "accfba0c6ff94f0ce2e664bc9665e31e426877e4b4cd52ce17e13d61cf59ab1f",
-    "definitionsHash": "bacf395cb38069ec1af329a53d2e42eee48e8473452ff3333e2c5ec178399cee"
+    "identityHash": "e773cfd8e519df18d562181a8c0a75053e513587a98855fcefd9865f01950bc7",
+    "namesHash": "eeba0d8328752a995637ee1aa6eb9dd0ecbd26c5e0d20dd9029774e09f89b011",
+    "definitionsHash": "7cc8a50ee3bb9701b8035086d7a94a5b65e620667fbedcc3f7d5f60e15479586"
   },
   "allowedTools": [
+    "get_duration",
     "get_indicator_history",
-    "get_inventory",
-    "get_price"
+    "get_queued"
   ],
   "timeoutMs": 10000,
   "budgetMs": 60000,
   "cases": [
     {
       "id": "C01",
-      "tool": "get_price",
+      "tool": "get_duration",
       "args": {},
       "expect": [
         {
           "path": "unit",
-          "equals": "元/吨"
+          "equals": "毫秒"
         }
       ]
     },
     {
       "id": "C02",
-      "tool": "get_inventory",
+      "tool": "get_queued",
       "args": {},
       "expect": [
         {
@@ -46,7 +46,7 @@
       },
       "expect": [
         {
-          "path": "prices",
+          "path": "durations",
           "length": 3
         }
       ]

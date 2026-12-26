@@ -15,7 +15,7 @@ async function run(faulty) {
 }
 if (command === 'compare') {
   const a = await run(false), b = await run(true), c = await run(false)
-  const expected = ['get_price:UNIT','get_inventory:SCHEMA','get_shipment:TOOL_EXECUTION','get_arrival:TIMEOUT',
+  const expected = ['get_duration:UNIT','get_queued:SCHEMA','get_completed:TOOL_EXECUTION','get_submitted:TIMEOUT',
     'get_indicator_history:MISSING_DATA','get_indicator_metadata:DESCRIPTION']
   const keys = r => r.findings.map(x => x.tool + ':' + x.code)
   const actual = keys(b)

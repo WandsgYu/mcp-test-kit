@@ -2,6 +2,8 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {fingerprint} from '../../engine/probe.mjs'
 import {experiment,load} from './experiment.mjs'
+// Historical model decisions stay bound to the original inputs.
+const archive=load('historical-digests.json')
 const seen=new Set()
 for(const [name,count,fail] of [['base',24,'short'],['single',24,'unit'],['history',24],['extra-base',12,'brief'],['extra-history',12]]){
  test('Qwen routing evidence '+name,()=>{
@@ -9,9 +11,11 @@ for(const [name,count,fail] of [['base',24,'short'],['single',24,'unit'],['histo
   assert.equal(sheets.length*3,count)
   for(const [label,doc] of sheets){
    const r=load(name+'/'+label+'.json')
-   assert.equal(r.questionHash,fingerprint(doc))
-   assert.equal(r.catalogHash,setup.template.catalogHash)
-   assert.equal(r.planHash,setup.template.planHash)
+   assert.deepEqual([r.questionHash,r.catalogHash,r.planHash],archive[name+'/'+label+'.json'])
+   assert.equal(doc.planHash,setup.template.planHash)
+   assert.equal(doc.catalogHash,fingerprint([setup.definitions,[4,4]]))
+   assert.equal(doc.questions.length,3)
+   assert.ok(doc.questions.every(q=>q.text.trim()))
    assert(!seen.has(r.runId));seen.add(r.runId)
    assert.equal(r.mcpCalls,0)
    assert.equal(r.providerUsage.requests,3)

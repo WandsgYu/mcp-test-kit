@@ -1,6 +1,6 @@
 # Eight tools, ten client builds
 
-[First run](https://github.com/WandsgYu/mcp-test-kit/actions/runs/50710252198) · [Filter and installation controls](https://github.com/WandsgYu/mcp-test-kit/actions/runs/50711092927) · [Field notes](https://mcpservertest.com/en/reports/client-versions/)
+[First run](https://github.com/WandsgYu/mcp-test-kit/actions/runs/50710252198) · [Filter and installation controls](https://github.com/WandsgYu/mcp-test-kit/actions/runs/50711092927)
 
 Run `node release_lab/verify.mjs` from the kit root to check all 126 attempts. Each experiment starts an independent CLI session against a local HTTP catalog. A deterministic model endpoint records the first request and returns an acknowledgement. The server logs requested page indices. An empty page has a valid next cursor. No business calls are expected or allowed.
 

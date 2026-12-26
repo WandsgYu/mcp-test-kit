@@ -108,6 +108,6 @@ test('actual inspect snapshots of the demo, then inspect the synthetic stdio rep
     assert.equal(output.tools.length,8)
     assert.equal(output.ok,true)
     assert.match(output.server.name,/offline-schema-replay-/)
-    assert.doesNotMatch(JSON.stringify(output),/get_price|search_indicator|铜现货/)
+    assert.doesNotMatch(JSON.stringify(output),/get_duration|search_indicator|构建现货/)
   }
 })

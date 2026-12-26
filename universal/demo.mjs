@@ -8,7 +8,7 @@ import assert from 'node:assert/strict'
 const cwd = fileURLToPath(new URL('./',import.meta.url))
 const directory = join(cwd,'runs',crypto.randomUUID())
 await mkdir(directory,{recursive:true,mode:0o700})
-const plan = JSON.parse(await readFile(join(cwd,'copper.json')))
+const plan = JSON.parse(await readFile(join(cwd,'build.json')))
 const config = join(directory,'plan.json')
 let port = 0, previous
 for (const phase of ['normal','faulty','restored']) {

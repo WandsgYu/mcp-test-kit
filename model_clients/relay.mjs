@@ -4,7 +4,7 @@ import { randomUUID } from 'node:crypto'
 
 const host = '127.0.0.1'
 export const instruction=process.env.MCP_TRIAL==='followup'?'回答前必须先调用工具查证。工具说明只用于选择工具，任何结论都必须有本次查询结果支持。必要时可组合多个工具。无法查证时说明缺失的信息。用中文简洁回答。':'请使用提供的工具查询数据，根据返回结果用中文简洁回答。没有可用数据时说明原因。'
-export const names = ['get_price','get_inventory','get_shipment','get_arrival',
+export const names = ['get_duration','get_queued','get_completed','get_submitted',
   'search_indicator','get_indicator_metadata','compare_indicators','get_indicator_history']
 const functions = new Set(names.map(name=>'mcp__lab__'+name))
 

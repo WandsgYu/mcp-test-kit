@@ -4,7 +4,7 @@
 
 ## 客户端打包
 
-已有两次成功的 `engine/cli.mjs inspect` JSON 输出时，直接执行最后一条命令。在仓库根目录用合成铜市场复现整个流程，可执行以下三条命令。示例命令均使用新文件名。
+已有两次成功的 `engine/cli.mjs inspect` JSON 输出时，直接执行最后一条命令。在仓库根目录用演示构建复现整个流程，可执行以下三条命令。示例命令均使用新文件名。
 
 ```sh
 node engine/cli.mjs inspect --out previous -- node acceptance/server.mjs
@@ -37,7 +37,7 @@ node engine/cli.mjs inspect --out simulated-before -- node onboarding/cli.mjs re
 node engine/cli.mjs inspect --out simulated-after -- node onboarding/cli.mjs replay handoff-01/share/catalog.json after
 ```
 
-回放服务支持 initialize、ping 和 tools/list 分页。serverInfo 标明 offline-schema-replay。工具说明统一替换成回放提示。tools/call 固定返回 isError，禁止执行。报告仅讨论保留的契约结构。用回放服务得到的发现时延、协商版本和分页方式属于模拟环境。合成铜市场的故障版更改了描述与运行结果，保留的 Schema 相同，因此这个例子报告零项结构变化。
+回放服务支持 initialize、ping 和 tools/list 分页。serverInfo 标明 offline-schema-replay。工具说明统一替换成回放提示。tools/call 固定返回 isError，禁止执行。报告仅讨论保留的契约结构。用回放服务得到的发现时延、协商版本和分页方式属于模拟环境。演示构建的故障版更改了描述与运行结果，保留的 Schema 相同，因此这个例子报告零项结构变化。
 
 服务人员可以在 review.md 末尾补充人工分析。保留前三行和完整别名，例如 `tools.t_000001.inputSchema.properties.f_000003`。只交付纯文本，说明哪些检查使用匿名回放。
 

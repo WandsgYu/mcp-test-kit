@@ -1,6 +1,6 @@
 # 公网试连记录
 
-[自己试一次](https://mcpservertest.com/trace/) · [GitHub Actions 50706231412](https://github.com/WandsgYu/mcp-test-kit/actions/runs/50706231412) · [30 条记录](archive/50706231412.jsonl)
+[GitHub Actions 50706231412](https://github.com/WandsgYu/mcp-test-kit/actions/runs/50706231412) · [30 条记录](archive/50706231412.jsonl)
 
 2026-12-21，五个客户端分别从 Windows、macOS 和 Ubuntu 直接连接新加坡的临时 HTTPS MCP。每组合先用双页，再用单页。每次新建一个地址，读取该会话的六位数字，按完整 JSON 值核对后删除会话，并检查读取和调用地址均已失效。测试程序在客户端外独立获得预期值。
 

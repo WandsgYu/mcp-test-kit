@@ -36,8 +36,8 @@ test('help, offline diagnostics and subscription gates',t=>{
   }
   assert(!existsSync(file('private')))
   cli(['unknown'],2)
-  cli(['connect','--call','get_price'],2)
-  cli(['check','--call=get_price'],2)
+  cli(['connect','--call','get_duration'],2)
+  cli(['check','--call=get_duration'],2)
   cli(['validate','--config','missing.json'],2)
 })
 
@@ -51,9 +51,9 @@ test('stdio delegation, checks, snapshots and offline handoff',t=>{
   cli(['diff','one.json','two.json','--out','comparison'])
   cli(['handoff','pack','one.json','two.json','kit'])
   assert(existsSync(file('kit/share/catalog.json')))
-  cli(['call','--tool','get_price','--contains','72150',...target])
-  cli(['call','--tool','get_price','--contains','NO_SUCH_VALUE',...target],1)
-  cli(['call','--tool','get_price','--config',join(here,'universal/copper.json'),'--args','{"oops":1}'],2)
+  cli(['call','--tool','get_duration','--contains','72150',...target])
+  cli(['call','--tool','get_duration','--contains','NO_SUCH_VALUE',...target],1)
+  cli(['call','--tool','get_duration','--config',join(here,'universal/build.json'),'--args','{"oops":1}'],2)
 })
 
 test('offline demo and protected history',t=>{
@@ -79,7 +79,7 @@ test('real local Streamable HTTP plan, retest, baseline and failure exit',async 
   const proc=spawn(node,[server,'--port','0'],{env:{}})
   t.after(()=>proc.kill())
   const [data]=await once(proc.stdout,'data')
-  const plan=JSON.parse(readFileSync(join(here,'universal/copper.json')))
+  const plan=JSON.parse(readFileSync(join(here,'universal/build.json')))
   plan.endpoint=data.toString().trim()
   writeFileSync(file('plan.json'),JSON.stringify(plan))
   const args=['--config','plan.json']

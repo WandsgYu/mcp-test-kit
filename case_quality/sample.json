@@ -10,15 +10,15 @@
   },
   "allowedTools": [
     "get_indicator_history",
-    "get_inventory",
-    "get_price"
+    "get_queued",
+    "get_duration"
   ],
   "timeoutMs": 10000,
   "budgetMs": 60000,
   "cases": [
     {
       "id": "a",
-      "tool": "get_price",
+      "tool": "get_duration",
       "args": {},
       "expect": [
         {
@@ -33,7 +33,7 @@
     },
     {
       "id": "b",
-      "tool": "get_price",
+      "tool": "get_duration",
       "args": {},
       "expect": [
         {
@@ -48,7 +48,7 @@
     },
     {
       "id": "c",
-      "tool": "get_inventory",
+      "tool": "get_queued",
       "args": {},
       "expect": [
         {
@@ -59,7 +59,7 @@
     },
     {
       "id": "d",
-      "tool": "get_inventory",
+      "tool": "get_queued",
       "args": {},
       "expect": [
         {
@@ -76,18 +76,18 @@
       },
       "expect": [
         {
-          "path": "prices",
+          "path": "durations",
           "length": 0
         },
         {
-          "path": "prices.*.value",
+          "path": "durations.*.value",
           "type": "number"
         }
       ]
     },
     {
       "id": "f",
-      "tool": "get_price",
+      "tool": "get_duration",
       "args": {},
       "expect": [
         {

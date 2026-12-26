@@ -19,7 +19,7 @@ Usage: node mcptest.mjs COMMAND [options]
 
 Start offline
   doctor [--json]                         Check dependencies without signing in
-  demo [--out NEW_DIR]                    Inspect, exercise, diagnose and retest synthetic copper data
+  demo [--out NEW_DIR]                    Inspect, exercise, diagnose and retest synthetic build data
   quality PLAN.json [--lang zh|en] [--json]  Find conflicting assertions and gaps offline
   validate --config PLAN.json             Validate a read-only plan locally
   harness list                            List installed clients and adapters
@@ -59,7 +59,7 @@ Specialized workflows
   handoff pack|restore|report|replay ...  Offline schema exchange
   service URL --out NEW_DIR ...           Python client checks, discovery by default
   service-demo --out NEW_DIR ...          Local synthetic client checks
-  verify [DIR]                            Replay existing generated copper cases locally
+  verify [DIR]                            Replay existing generated build cases locally
   generate --out NEW_DIR --count 24 --use-subscription
   harness codex --out NEW_DIR --use-subscription
 Generate and harness codex can consume subscription usage. Questions and route use a local model.
@@ -230,7 +230,7 @@ async function demo(args) {
     reports.push(r)
     console.log(phase,r.metrics.passed+'/'+r.metrics.executed,r.findings.length,'findings')
   }
-  const verify=spawnSync(process.execPath,[path('generation/verify.mjs'),path('generation/copper')],{env:cleanEnv(),encoding:'utf8',timeout:30000})
+  const verify=spawnSync(process.execPath,[path('generation/verify.mjs'),path('generation/build')],{env:cleanEnv(),encoding:'utf8',timeout:30000})
   const generated=verify.status===0?JSON.parse(verify.stdout):null
   write(join(dir,'verification.json'),generated??{error:'Could not replay the saved generated cases.'})
   const expected=['UNIT','SCHEMA','TOOL_EXECUTION','TIMEOUT','MISSING_DATA','DESCRIPTION']
@@ -241,11 +241,11 @@ async function demo(args) {
     && found.length===expected.length && expected.every(x=>found.includes(x)))
   const summary={id,kind:'demo',started,ok}
   const lines=['# MCP Server Test · 离线演示','',id,'',
-    '合成铜市场 · '+catalog.tools.length+' 个工具 · '+(ok?'通过':'失败'),'',
+    '演示构建 · '+catalog.tools.length+' 个工具 · '+(ok?'通过':'失败'),'',
     '| 阶段 | 通过 | 发现问题 | 报告 |','| --- | ---: | ---: | --- |']
   reports.forEach((r,i)=>lines.push('| '+['正常','注入故障','恢复'][i]+' | '+r.metrics.passed+'/'+r.metrics.executed+' | '+r.findings.length+' | [证据]('+r.run.id+'/report.md) |'))
   lines.push('','[工具目录](catalog.md) · [故障修复建议]('+faulty.run.id+'/Fix.md)','',
-    generated?'本地复跑 '+generated.cases+' 条历史生成用例，共调用 '+generated.calls+' 次工具。':'历史用例复跑失败。',
+    generated?'本地复跑 '+generated.cases+' 条构建示例用例，共调用 '+generated.calls+' 次工具。':'示例用例复跑失败。',
     '本次使用仓库内的固定用例和合成服务，无模型请求。','')
   write(join(dir,'report.md'),lines.join('\n'))
   for (const name of ['Fix.md','events.jsonl']) write(join(dir,name),read(join(dir,faulty.run.id,name)))
@@ -359,7 +359,7 @@ async function main([action,...args]) {
     case 'handoff':return dispatch('onboarding/cli.mjs',args,cleanEnv())
     case 'verify':{
       check(args.length<=1)
-      return dispatch('generation/verify.mjs',[args[0]??path('generation/copper')],cleanEnv())
+      return dispatch('generation/verify.mjs',[args[0]??path('generation/build')],cleanEnv())
     }
     case 'service':case 'service-demo':{
       const env=cleanEnv()

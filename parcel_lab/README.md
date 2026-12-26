@@ -1,6 +1,6 @@
 # 包裹计费与路由
 
-[实验方案](protocol.md) · [完整数据](evidence/) · [中文分析](https://mcpservertest.com/reports/parcel-weight/) · [English](https://mcpservertest.com/en/reports/parcel-weight/)
+[实验方案](protocol.md) · [完整数据](evidence/)
 
 macOS arm64 · Pi 1.10.0 · WorkBuddy Code CLI 2.191.3 · mlx-community/Qwen3-1.7B-4bit 3b1b1768f8f8cf8351c712464f906e86c2b8269e
 

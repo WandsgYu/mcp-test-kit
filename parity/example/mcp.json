@@ -1,7 +1,7 @@
 {
   "result": { "structuredContent": {
-    "price": 72150.01, "unit": "元/吨",
-    "inventory": 805, "shipment": 95,
+    "duration": 72150.01, "unit": "毫秒",
+    "queued": 805, "completed": 95,
     "net": 25, "netTime": "2026-12-20T07:30:00Z",
     "time": "2026-12-20T08:00:02Z"
   }}

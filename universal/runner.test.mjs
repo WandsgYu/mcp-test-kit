@@ -9,7 +9,7 @@ import { join } from 'node:path'
 import { run } from './runner.mjs'
 import { validate, evaluate, PlanError } from './plan.mjs'
 const root = fileURLToPath(new URL('./',import.meta.url))
-const copper = JSON.parse(await readFile(join(root,'copper.json')))
+const build = JSON.parse(await readFile(join(root,'build.json')))
 const secret = 'secret-12345'
 async function launch(port,faulty) {
   const child = spawn(process.execPath,['../acceptance/server.mjs','--port',String(port),...(faulty ? ['--faulty'] : [])],{cwd:root,env:{}})
@@ -33,7 +33,7 @@ test('actual Streamable HTTP normal, injected faults, restored baseline, private
     const server = await launch(port,faulty)
     try {
       port = new URL(server.endpoint).port
-      await writeFile(path,JSON.stringify({...copper,endpoint:server.endpoint}))
+      await writeFile(path,JSON.stringify({...build,endpoint:server.endpoint}))
       const out = join(dir,'run'+i)
       const args = [path,'--out',out,...(previous ? ['--baseline',previous] : [])]
       const result = await cli(...args)
@@ -47,24 +47,24 @@ test('actual Streamable HTTP normal, injected faults, restored baseline, private
       assert.equal(r.results.at(-1).code,'RPC_-32602')
       if (faulty) {
         assert.equal(r.results.filter(x => x.change === 'REGRESSION').length,5)
-        assert.match(await readFile(join(out,'Fix.md'),'utf8'),/prices\.2\.value/)
-        assert.equal(r.results.find(x => x.id === 'arrival').code,'TIMEOUT')
+        assert.match(await readFile(join(out,'Fix.md'),'utf8'),/durations\.2\.value/)
+        assert.equal(r.results.find(x => x.id === 'submitted').code,'TIMEOUT')
         assert.ok(r.results.find(x => x.id === 'metadata').definitionChanged)
       }
       assert.equal((await cli(...args)).status,2)
     } finally { await server.close() }
   }
   assert.equal(reports[2].results.filter(x => x.change === 'RECOVERED').length,5)
-  await writeFile(path,JSON.stringify({...copper,timeoutMs:900}))
+  await writeFile(path,JSON.stringify({...build,timeoutMs:900}))
   assert.equal((await cli(path,'--out',join(dir,'mismatch'),'--baseline',previous)).status,2)
 })
 test('fails closed on bad authorization, endpoint, tool names, mixed outcomes and invalid rules',() => {
   for (const edits of [
     {authorizeReadOnly:false},{endpoint:'http://example.invalid/mcp'},{endpoint:'https://u:p@example.org'},
-    {endpoint:'https://example.org/?key=bad'},{allowedTools:[]},{allowedTools:[...copper.allowedTools,'deleteAccount']},
-    {cases:[{...copper.cases[0],toolError:true}]},{cases:[{...copper.cases[0],expect:[{path:'x',minimum:1}]}]},
-    {cases:[copper.cases[0],copper.cases[0]]},{timeoutMs:Infinity}
-  ]) assert.throws(() => validate({...copper,...edits}),PlanError)
+    {endpoint:'https://example.org/?key=bad'},{allowedTools:[]},{allowedTools:[...build.allowedTools,'deleteAccount']},
+    {cases:[{...build.cases[0],toolError:true}]},{cases:[{...build.cases[0],expect:[{path:'x',minimum:1}]}]},
+    {cases:[build.cases[0],build.cases[0]]},{timeoutMs:Infinity}
+  ]) assert.throws(() => validate({...build,...edits}),PlanError)
 })
 test('JSON paths use strict types, own properties and non-vacuous wildcards',() => {
   assert.ok(evaluate({a:[{b:1},{b:3}]},{path:'a.*.b',min:1,max:3},0).ok)
@@ -90,9 +90,9 @@ async function fixture(t,handler) {
 test('conflicting annotations and missing tools block all calls',async t => {
   const endpoint = await fixture(t,msg => {
     assert.equal(msg.method,'tools/list')
-    return {tools:[{name:'get_price',inputSchema:{type:'object'},annotations:{destructiveHint:true}}]}
+    return {tools:[{name:'get_duration',inputSchema:{type:'object'},annotations:{destructiveHint:true}}]}
   })
-  const r = await run({...copper,endpoint})
+  const r = await run({...build,endpoint})
   assert.equal(r.counts.BLOCKED,10)
   assert.equal(r.results[0].code,'READ_ONLY_CONFLICT')
   assert.equal(r.calls,0)
@@ -101,12 +101,12 @@ test('conflicting annotations and missing tools block all calls',async t => {
 test('bearer, input, output, errors, descriptions and expectations stay out of evidence',async t => {
   const endpoint = await fixture(t,(msg,req) => {
     assert.equal(req.headers.authorization,'Bearer '+secret)
-    if (msg.method === 'tools/list') return {tools:[{name:'get_price',inputSchema:{type:'object'},description:secret}]}
+    if (msg.method === 'tools/list') return {tools:[{name:'get_duration',inputSchema:{type:'object'},description:secret}]}
     return {isError:msg.params.arguments.fail,content:[{type:'text',text:secret}]}
   })
-  const plan = {...copper,endpoint,cases:[
-    {id:'a',tool:'get_price',args:{q:secret},expect:[{path:'$',equals:secret}]},
-    {id:'b',tool:'get_price',args:{fail:true},toolError:true}
+  const plan = {...build,endpoint,cases:[
+    {id:'a',tool:'get_duration',args:{q:secret},expect:[{path:'$',equals:secret}]},
+    {id:'b',tool:'get_duration',args:{fail:true},toolError:true}
   ]}
   const r = await run(plan,{token:secret})
   assert.ok(r.ok)
@@ -116,7 +116,7 @@ test('total budget stops additional calls and records remaining cases as blocked
   const server = createServer((req,res) => { req.resume() })
   await new Promise(resolve => server.listen(0,'127.0.0.1',resolve))
   t.after(() => {server.close();server.closeAllConnections()})
-  const report = await run({...copper,endpoint:'http://127.0.0.1:'+server.address().port+'/mcp',timeoutMs:150,budgetMs:150})
+  const report = await run({...build,endpoint:'http://127.0.0.1:'+server.address().port+'/mcp',timeoutMs:150,budgetMs:150})
   assert.equal(report.error,'BUDGET')
   assert.equal(report.calls,0)
   assert.equal(report.counts.BLOCKED,10)
@@ -126,7 +126,7 @@ test('auth errors do not expose challenge data and stop calls',async t => {
   const server = createServer((req,res) => {req.resume();res.writeHead(401,{'WWW-Authenticate':'Bearer realm='+secret}).end(secret)})
   await new Promise(resolve => server.listen(0,'127.0.0.1',resolve))
   t.after(() => {server.close();server.closeAllConnections()})
-  const report = await run({...copper,endpoint:'http://127.0.0.1:'+server.address().port+'/mcp'},{token:secret})
+  const report = await run({...build,endpoint:'http://127.0.0.1:'+server.address().port+'/mcp'},{token:secret})
   assert.equal(report.error,'HTTP_401')
   assert.equal(report.calls,0)
   assert.ok(!JSON.stringify(report).includes(secret))

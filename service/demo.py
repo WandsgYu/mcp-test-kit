@@ -1,4 +1,4 @@
-"""Run against the local synthetic copper service."""
+"""Run against the local synthetic build service."""
 
 import os
 import shutil

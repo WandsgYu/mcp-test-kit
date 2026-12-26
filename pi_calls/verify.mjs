@@ -17,7 +17,7 @@ for (const faulty of [false,true]) {
     if (faulty) {
       assert.equal(row.status, 'FAIL')
       assert.equal(row.error, 'VALUE_MISMATCH')
-      assert.deepEqual(row.mismatch, {field:'get_price.unit', expected:'元/吨', actual:'元/千克'})
+      assert.deepEqual(row.mismatch, {field:'get_duration.unit', expected:'毫秒', actual:'秒'})
     } else {
       assert.equal(row.status, 'PASS')
       assert.equal(row.calls.length, 8)

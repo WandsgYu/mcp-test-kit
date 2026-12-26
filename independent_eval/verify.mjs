@@ -40,7 +40,7 @@ export function verify(report) {
       }
       for(const phase of ['after_page_1','C02','after_page_1_again']) {
         const c=call(phase)
-        assert.equal(c.name,'get_inventory')
+        assert.equal(c.name,'get_queued')
         assert.deepEqual(c.args,{})
         assert.deepEqual(c.structuredContent,call('C02').structuredContent)
         assert.equal(c.outputSchemaValid,!faulty)

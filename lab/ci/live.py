@@ -16,7 +16,7 @@ with tempfile.TemporaryDirectory() as tmp:
     env = {k:os.environ[k] for k in ("SYSTEMROOT","WINDIR","COMSPEC","PATHEXT") if k in os.environ}
     env.update(PATH=tmp+os.pathsep+os.environ["PATH"],HOME=tmp,USERPROFILE=tmp,PYTHONUTF8="1")
     command = [sys.executable,str(root/"service/check.py"),"https://mcpservertest.com/mcp",
-               "--clients",client,"--out",str(root/"result"),"--suite",str(root/"service/copper.json"),
+               "--clients",client,"--out",str(root/"result"),"--suite",str(root/"service/build.json"),
                "--authorize-read-only"]
     proc = subprocess.run(command, cwd=tmp, env=env, timeout=240)
     raise SystemExit(proc.returncode)

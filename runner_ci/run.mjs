@@ -16,7 +16,7 @@ import {isolate,launch} from '../raw_client/isolate.mjs'
 
 const root=join(import.meta.dirname,'..')
 const endpoint='https://mcpservertest.com/mcp'
-const hash='126b8635246accd0395dfd39ae25f04a266c2d31e0a23ca491c1e38753f58d69'
+const hash='6d9e8ccc5fbb69374cdae9690f8bf1c25b4adb79ed6eaa70cd4b8b9f78c33047'
 const exec=promisify(execFile)
 const mac=process.platform==='darwin'
 const fixedRepo='WandsgYu/mcp-test-kit'
@@ -30,7 +30,7 @@ export async function fixedPlan(){
 export const bridgeHost=env=>onRunner(env)&&env.GITHUB_WORKFLOW==='Local page bridge'
 export const pulseHost=env=>onRunner(env)&&env.GITHUB_WORKFLOW==='Direct client probe'
 export const inventoryHost=env=>onRunner(env)&&env.GITHUB_WORKFLOW==='Inventory channel audit'
-export const hosted=env=>onRunner(env)&&env.GITHUB_WORKFLOW==='Public copper client regression'
+export const hosted=env=>onRunner(env)&&env.GITHUB_WORKFLOW==='Public build client regression'
 function onRunner(env){
   return env.GITHUB_ACTIONS==='true'&&env.RUNNER_ENVIRONMENT==='github-hosted'&&env.GITHUB_EVENT_NAME==='workflow_dispatch'&&
     env.GITHUB_REF==='refs/heads/main'&&env.GITHUB_REPOSITORY===fixedRepo
@@ -43,7 +43,7 @@ function onRunner(env){
 export async function session(sandboxed,client,ports,remaining,fn){
   if(sandboxed)return isolate(client,ports,remaining,fn)
   check((hosted(process.env)||inventoryHost(process.env)||pulseHost(process.env)||bridgeHost(process.env)||onWorker(process.env))&&['win32','linux','darwin'].includes(process.platform),'HOSTED_ONLY')
-  const home=await mkdtemp(join(tmpdir(),'copper-cli-'))
+  const home=await mkdtemp(join(tmpdir(),'build-cli-'))
   const cwd=join(home,'empty'),pi=client==='pi',config=join(home,pi?'.pi/agent':'.codebuddy')
   const entry=join(root,'client_lab/node_modules',pi?'@earendil-works/pi-coding-agent/dist/bundle/cli.js':'@tencent-ai/codebuddy-code/bin/codebuddy')
   const env={HOME:home,USERPROFILE:home,TMPDIR:home,TMP:home,TEMP:home,PI_CODING_AGENT_DIR:config,PI_OFFLINE:'1',
@@ -81,9 +81,9 @@ export function chunks(res,delta){
 
 // Publish only the three fixed synthetic measurements. Never emit raw model messages.
 export function measure(id,value){
-  if(id==='C01'&&['元/吨','元/千克'].includes(value?.unit))return value.unit
+  if(id==='C01'&&['毫秒','秒'].includes(value?.unit))return value.unit
   if(id==='C02'&&[860,'860'].includes(value?.value))return value.value
-  if(id==='C03'&&Array.isArray(value?.prices))return value.prices.length
+  if(id==='C03'&&Array.isArray(value?.durations))return value.durations.length
   return null
 }
 function returned(client,content){
@@ -100,7 +100,7 @@ export function compare(report){
   const passed=rows.filter(r=>r.attempted&&r.visible&&r.code==='OK'&&r.server?.code==='OK'&&
     r.client?.code==='OK'&&r.upstreamValue!=null&&r.upstreamValue===r.clientValue).length
   const attempts=rows.filter(r=>r.attempted).length
-  const complete=report.completed&&!report.error&&report.version===clients[report.client]&&report.planHash===hash&&
+  const complete=report.completed&&!report.error&&report.version===clients[report.client]&&report.format==='public-build-clients/1'&&report.planHash===hash&&
     report.driver==='scripted-local-sse'&&report.inference===false&&report.protocol==='2025-11-25'&&
     ['paged','merged'].includes(report.layout)&&same(report.upstreamPages,[4,4])&&
     same(report.presentedPages,report.layout==='paged'?[4,4]:[8])&&
@@ -117,7 +117,7 @@ async function exercise(client,layout,approved,localUrl){
   const sandboxed=mac&&(!!localUrl||client!=='pi')
   const plan=structuredClone(approved)
   if(localUrl)plan.endpoint=localUrl
-  const report={format:'public-copper-clients/1',origin:localUrl?'local-fixture':'public-https',planHash:hash,
+  const report={format:'public-build-clients/1',origin:localUrl?'local-fixture':'public-https',planHash:hash,
     client,layout,proxy:'loopback-streamable-http',driver:'scripted-local-sse',inference:false,
     isolation:sandboxed?'sandbox-exec':'hosted-temp-home',startedAt:new Date().toISOString(),os:process.platform,release:release(),
     arch:process.arch,node:process.version,completed:false,clientPages:0,firstTurnTools:null,requests:0,scans:[],

@@ -54,7 +54,7 @@ test('discard unexpected raw fields and never forward service data',()=>{
   a[0].results[0].server.content='private-value'
   a[0].scans[0].address='private-host'
   const share=pack([a],[p])
-  assert.doesNotMatch(markdown(share),/private|customer_case|get_price|days|inventory|元\/吨|https:|fixture/)
+  assert.doesNotMatch(markdown(share),/private|customer_case|get_duration|days|queued|元\/个|https:|fixture/)
   for(const text of [validate(p),p.binding.identityHash,p.binding.namesHash,p.binding.definitionsHash])assert.ok(!markdown(share).includes(text))
 })
 

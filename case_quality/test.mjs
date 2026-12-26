@@ -9,10 +9,10 @@ import {evaluate,validate} from '../universal/plan.mjs'
 
 const read=path=>readFileSync(new URL(path,import.meta.url),'utf8')
 const file=path=>JSON.parse(read(path))
-const copper=file('../monitor/example/plan.json')
-const service='lookup_inventory'
+const build=file('../monitor/example/plan.json')
+const service='lookup_queued'
 function plan(...cases) {
-  return {...structuredClone(copper),allowedTools:[service],cases:cases.map((c,i)=>({tool:service,id:'case-'+i,args:{},
+  return {...structuredClone(build),allowedTools:[service],cases:cases.map((c,i)=>({tool:service,id:'case-'+i,args:{},
     ...(Array.isArray(c)?{expect:c}:c)}))}
 }
 const codes=p=>review(p).findings.map(x=>x.code)
@@ -31,8 +31,8 @@ test('three real repository fixtures use the v2 plan semantics',()=>{
     assert.equal(result.summary.assertions,n)
     assert.equal(result.summary.proven,0)
   }
-  assert.ok(codes(copper).includes('LENGTH_ONLY'))
-  assert.ok(codes(copper).includes('CONTEXT_ONLY'))
+  assert.ok(codes(build).includes('LENGTH_ONLY'))
+  assert.ok(codes(build).includes('CONTEXT_ONLY'))
 })
 
 test('incompatible rules within one call versus compatible refinements',()=>{
@@ -113,7 +113,7 @@ test('weak checks and conditional coverage, including true empty cases and RPC e
     assert.ok(codes(one(root(r))).includes(code))
   for(const r of [{length:0},{type:'null'},{min:0,max:1},{equals:false}])
     assert.ok(!codes(one(root(r))).some(x=>x.endsWith('_ONLY')||x==='ONE_SIDED'))
-  const normal={args:{query:'copper',filter:{limit:1}},expect:[rule('items.*.code',{type:'string'})]}
+  const normal={args:{query:'build',filter:{limit:1}},expect:[rule('items.*.code',{type:'string'})]}
   const expected=['CHECK_EMPTY_LIST','CHECK_BOUNDARY','CHECK_EMPTY_INPUT','NO_NEGATIVE']
   const single=codes(plan(normal))
   assert.ok(expected.every(x=>single.includes(x)))
@@ -156,8 +156,8 @@ test('browser-native import with all I/O disabled and report position checks',as
   const fetch=globalThis.fetch
   globalThis.fetch=()=>{throw Error('network')}
   try {
-    const output=browser.review(copper)
-    assert.deepEqual(output,review(copper))
+    const output=browser.review(build)
+    assert.deepEqual(output,review(build))
     assert.match(browser.markdown(output,'en'),/C3/)
     assert.match(browser.markdown(output),/验收计划/)
   }finally{globalThis.fetch=fetch}
@@ -167,7 +167,7 @@ test('CLI returns 0 for suggestions, 1 for contradictions, 2 for malformed input
   const run=(...args)=>spawnSync(process.execPath,['cli.mjs',...args],{cwd:import.meta.dirname,encoding:'utf8'})
   const normal=run('../monitor/example/plan.json','--json')
   assert.equal(normal.status,0)
-  assert.deepEqual(JSON.parse(normal.stdout),review(copper))
+  assert.deepEqual(JSON.parse(normal.stdout),review(build))
   const bad=run('PRIVATE_FILENAME.json')
   assert.equal(bad.status,2)
   assert.doesNotMatch(bad.stderr,/PRIVATE_FILENAME/)
@@ -182,7 +182,7 @@ test('design compile passes a real snapshot through the quality checker without 
   const chosen=document.cases.find(x=>x.tool==='get_indicator_history'&&x.focus==='array_cardinality')
   const selection=select(document,[chosen.id])
   Object.assign(selection,{authorizeReadOnly:true,allowedTools:[chosen.tool],endpoint:'https://fixture.invalid/mcp'})
-  Object.assign(selection.selected[0],{args:{days:3},expectedSource:'Synthetic regression fixture',expect:[{path:'prices',length:3}]})
+  Object.assign(selection.selected[0],{args:{days:3},expectedSource:'Synthetic regression fixture',expect:[{path:'durations',length:3}]})
   const {plan,manifest}=compile(snapshot,document,selection)
   assert.ok(codes(plan).includes('LENGTH_ONLY'))
   assert.equal(validate(plan),manifest.planHash)
@@ -200,9 +200,9 @@ test('stored synthetic reports match both renderers and preserve actual conflict
 })
 
 test('draft review needs only cases and cannot create an authorization',()=>{
-  const draft=structuredClone(copper.cases)
+  const draft=structuredClone(build.cases)
   const result=reviewCases(draft)
-  assert.deepEqual(result,review(copper))
-  assert.deepEqual(draft,copper.cases)
+  assert.deepEqual(result,review(build))
+  assert.deepEqual(draft,build.cases)
   for(const invalid of [[],null,[{}],[{...draft[0],tool:'delete_it'}]])assert.throws(()=>reviewCases(invalid))
 })

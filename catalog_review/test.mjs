@@ -33,10 +33,10 @@ test('bilingual synthetic example is reproducible',()=>{
 
 test('English and Chinese overlap without identical wording',()=>{
   const r=review(snapshot(
-    tool('get_data','Returns synthetic product prices for selected markets by date'),
-    tool('fetch_data_new','Retrieves synthetic product prices for selected markets by date'),
-    tool('query_data_v2','查询指定商品的历史价格，返回价格和日期。'),
-    tool('search_data','查询指定商品的历史价格，返回价格和日期及来源。')
+    tool('get_data','Returns synthetic product durations for selected markets by date'),
+    tool('fetch_data_new','Retrieves synthetic product durations for selected markets by date'),
+    tool('query_data_v2','查询指定商品的历史耗时格，返回耗时和日期。'),
+    tool('search_data','查询指定商品的历史耗时格，返回耗时和日期及来源。')
   ))
   assert.equal(find(r,'NAME_OVERLAP').length,6)
   assert.equal(find(r,'DESCRIPTION_OVERLAP').length,2)
@@ -52,7 +52,7 @@ test('default types, ranges and nested aliases, including falsy values',()=>{
       status:{type:'string',enum:['active'],default:'inactive'},a:{type:['null','boolean'],default:null},
       b:{type:'integer',default:1.2},c:{type:'array',minItems:2,maxItems:1},d:{type:'string',default:'🐟',maxLength:1}
     },['enabled'])
-  },{price:{type:'number',description:'单位元'},source:{type:'string'},asOf:{type:'string'}})))
+  },{duration:{type:'number',description:'单位元'},source:{type:'string'},asOf:{type:'string'}})))
   assert.deepEqual(find(r,'DEFAULT_CONFLICT').map(x=>x.field),['I07','I08','I10'])
   assert.equal(find(r,'EMPTY_RANGE')[0].field,'I11')
   assert.equal(find(r,'REQUIRED_DEFAULT')[0].field,'I02')
@@ -115,7 +115,7 @@ test('CLI exports into new directory only, suppresses private filename and parse
   assert.equal(run('--demo','--lang','fr').status,2)
 })
 
-test('real inspect over local stdio, synthetic copper service, normal and faulty versions',async()=>{
+test('real inspect over local stdio, synthetic build service, normal and faulty versions',async()=>{
   for(const faulty of [false,true]) {
     const command=[process.execPath,join(here,'../acceptance/server.mjs'),...(faulty?['--faulty']:[])]
     const s=await inspect({command})

@@ -4,7 +4,7 @@ import { digest } from './execute.mjs'
 
 const actions = {
   TIMEOUT:'检查响应链路的阻塞等待，保证请求在预算内完成。',
-  TOOL_EXECUTION:'恢复发运快照读取，并检查 isError 标记。',
+  TOOL_EXECUTION:'恢复完成快照读取，并检查 isError 标记。',
   SCHEMA:'按声明输出数值字段，移除多余的字符串转换。',
   MISSING_DATA:'保留时间窗口首日，按日期升序返回完整记录。',
   UNIT:'按业务口径返回计量单位并检查换算。',
@@ -60,7 +60,7 @@ function tasks(r) {
 }
 function markdown(r) {
   const m = r.metrics
-  return ['# 铜市场 MCP 验收 · ' + r.run.mode,'',
+  return ['# 构建任务 MCP 验收 · ' + r.run.mode,'',
     r.run.id + ' · ' + r.run.started + ' · ' + r.environment.os + ' ' + r.environment.architecture + ' · Node ' + r.environment.node,'',
     r.init.serverInfo.name + ' ' + r.init.serverInfo.version + ' · MCP ' + r.init.protocolVersion + ' · ' + r.run.harness,'',
     '通过 ' + m.passed + '/' + m.executed + '，失败 ' + m.failed + '，执行错误 ' + m.errors + '。工具覆盖 ' + m.covered + '/' + m.tools + '。平均请求观察耗时 ' + m.meanObservedMs + ' ms。','',

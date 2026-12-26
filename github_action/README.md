@@ -1,6 +1,6 @@
 # 在 GitHub Actions 复测已审批的 MCP 计划
 
-在 [网页测试台](https://mcpservertest.com/test/) 导出 version 2 计划。审核端点、工具、参数和预期后，把计划、批准的服务地址及计划摘要分别交给受保护的 GitHub Environment。工作流仅允许从默认分支手动触发。运行时以临时凭证访问批准的服务，Job Summary 只输出状态及通过、失败、受阻、执行异常、业务调用的计数。
+用 [design compile](../design/README.md) 生成 version 2 计划。审核端点、工具、参数和预期后，把计划、批准的服务地址及计划摘要分别交给受保护的 GitHub Environment。工作流仅允许从默认分支手动触发。运行时以临时凭证访问批准的服务，Job Summary 只输出状态及通过、失败、受阻、执行异常、业务调用的计数。
 
 ## 审核和摘要
 

@@ -11,7 +11,7 @@ node mcptest.mjs demo
 node mcptest.mjs history
 ```
 
-`demo` 启动本地合成铜市场，检查工具定义，按相同用例依次运行正常、故障和恢复版本，最后复跑仓库内已有的 24 条模型生成用例。完整演示预期得到 10/10、5/10、10/10，故障轮另发现一处描述问题。六项预设故障均被定位且恢复轮通过，演示才成功。生成报告和证据不消耗 API 额度。
+`demo` 启动本地演示构建，检查工具定义，按相同用例依次运行正常、故障和恢复版本，最后复跑仓库内已有的 24 条固定构建用例。完整演示预期得到 10/10、5/10、10/10，故障轮另发现一处描述问题。六项预设故障均被定位且恢复轮通过，演示才成功。生成报告和证据不消耗 API 额度。
 
 每次演示在用户目录下的 `~/.local/share/mcptest/runs/` 新建独立文件夹。可用环境变量 MCPTEST_HOME 指定其他私有目录。运行结束后复制 history 中的 ID 读取报告。命令只读已有文件。
 
@@ -31,7 +31,7 @@ node mcptest.mjs report --run-id RUN_ID --fix
 node mcptest.mjs connect -- node acceptance/server.mjs
 node mcptest.mjs inspect --out v1 -- node acceptance/server.mjs
 node mcptest.mjs analyze --out v2 -- node acceptance/server.mjs --faulty
-node mcptest.mjs call --tool get_price --args '{}' --contains 72150 -- node acceptance/server.mjs
+node mcptest.mjs call --tool get_duration --args '{}' --contains 72150 -- node acceptance/server.mjs
 node mcptest.mjs diff v1.json v2.json --out delta
 ```
 
@@ -46,7 +46,7 @@ node mcptest.mjs inspect https://example.org/mcp --token-env MCP_TOKEN --out inv
 
 ## 接入自己的业务
 
-参考[计划说明](../universal/README.md)及[合成示例](../universal/copper.json)。JSON 计划固定服务地址、只读授权、工具范围、测试参数、预期、单步超时和总预算。将客户计划、凭证和证据保存在仓库外。计划文件上限 2 MiB。`validate` 只检查本地数据。
+参考[计划说明](../universal/README.md)及[合成示例](../universal/build.json)。JSON 计划固定服务地址、只读授权、工具范围、测试参数、预期、单步超时和总预算。将客户计划、凭证和证据保存在仓库外。计划文件上限 2 MiB。`validate` 只检查本地数据。
 
 ```sh
 node mcptest.mjs validate --config private/plan.json
@@ -72,7 +72,7 @@ node mcptest.mjs verify
 
 `doctor` 和 `harness list` 检查 Node、Python、MCP Python SDK 和可执行文件可见性。它们不登录也不启动推理。多客户端服务需要 Python 3.11+，推荐 3.12，可将 MCPTEST_PYTHON 指向虚拟环境的解释器。客户目标的 `service` 默认发现工具，凭证只从 MCP_TOKEN 读取。指定测试集与显式授权的步骤见[多客户端代测](../service/README.md)。
 
-`handoff` 支持 pack、report、restore、replay，详见[离线交接](../onboarding/README.md)。`verify` 用仓库内的合成服务复跑现有模型用例。
+`handoff` 支持 pack、report、restore、replay，详见[离线交接](../onboarding/README.md)。`verify` 用仓库内的合成服务复跑24 条固定构建用例。
 
 下面两条命令会发起真实模型回合，使用当前 Codex CLI 的 ChatGPT 订阅额度。只针对内置合成服务，要求已登录订阅、显式 `--use-subscription` 和未使用过的输出目录。前一条生成并复跑 20–40 条用例，后一条执行五个真实客户端问题。无需提供 API Key。
 
@@ -111,7 +111,7 @@ node mcptest.mjs run --config approved/plan.json --out first
 node mcptest.mjs design verify approved/manifest.json first/report.json
 ```
 
-在同一计划的两次完整运行间比较结果。附带的三份文件取自本地合成实验。实际使用时改为自己的报告路径。命令也可用[浏览器复测](https://mcpservertest.com/retest/)完成。
+在同一计划的两次完整运行间比较结果。附带的三份文件取自本地合成实验。实际使用时改为自己的报告路径。
 
 ```sh
 node mcptest.mjs retest web/retest/normal.json web/retest/faulty.json --out regression.md --json
@@ -152,7 +152,7 @@ node mcptest.mjs inspect --protocol 2025-06-18 --out client-version https://mcps
 
 ## 指定握手版本
 
-计划绑定协商后的协议。检查客户环境前，在连接测试页选择客户端实际请求的版本，或在命令行指定版本。服务端可以协商为另一个版本，先核对结果再生成计划。
+计划绑定协商后的协议。检查客户环境前，在命令行指定客户端实际请求的版本。服务端可以协商为另一个版本，先核对结果再生成计划。
 
 ```sh
 node mcptest.mjs inspect --protocol 2025-06-18 --out codex https://mcpservertest.com/mcp
@@ -182,7 +182,7 @@ node mcptest.mjs client compare raw_client/evidence/faulty.jsonl --lang en
 
 ## 多端核对与脱敏交接
 
-[在网页核对](https://mcpservertest.com/parity/)或用 CLI 读取本机文件。第一条使用真实采集的合成样本。第二条传入自己同名同结构的两份数据。不同路径、单位或时点请手动配置 [map.json](../parity/README.md)。
+用 CLI 读取本机文件。第一条使用手写的构建样本。第二条传入自己同名同结构的两份数据。不同路径、单位或时点请手动配置 [map.json](../parity/README.md)。
 
 ```sh
 node mcptest.mjs parity --map parity/live/map.json --web parity/live/web.json --api parity/live/api.json --mcp parity/live/mcp.json
@@ -215,7 +215,7 @@ node matrix/verify.mjs
 
 [检查计划](../case_quality/README.md)完全离线。第二条使用含矛盾条件的合成计划，预期退出码 1。第三条核对四轮五端归档及公网实测记录。
 
-按[客户端安装说明](../matrix/README.md)在 macOS 准备所需客户端后，可对自带的合成服务执行下列命令。输出路径必须是新目录。把 trial/matrix.json 放进[客户端对照页](https://mcpservertest.com/matrix/)即可查看每次调用的结构化结果、文本与回传判据。
+按[客户端安装说明](../matrix/README.md)在 macOS 准备所需客户端后，可对自带的合成服务执行下列命令。输出路径必须是新目录。打开 trial/matrix.json 即可查看每次调用的结构化结果、文本与回传判据。
 
 ```sh
 node mcptest.mjs matrix --demo --clients codex,claude,pi,workbuddy,sdk --out trial

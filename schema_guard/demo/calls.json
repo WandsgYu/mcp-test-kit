@@ -1,7 +1,7 @@
 [
-  {"tool":"get_inventory","result":{"content":[],"structuredContent":{"date":"2026-12-20","value":860,"unit":"吨"}}},
-  {"tool":"get_indicator_history","result":{"content":[],"structuredContent":{"prices":[{"value":72150}]}}},
-  {"tool":"get_inventory","result":{"content":[],"structuredContent":{"date":"2026-12-20","value":"860","unit":"吨"}}},
-  {"tool":"get_indicator_history","result":{"content":[],"structuredContent":{"prices":[{"value":"72150"}]}}},
-  {"tool":"get_inventory","result":{"content":[{"type":"text","text":"库存暂时无法读取"}],"isError":true}}
+  {"tool":"get_queued","result":{"content":[],"structuredContent":{"date":"2026-12-20","value":860,"unit":"个"}}},
+  {"tool":"get_indicator_history","result":{"content":[],"structuredContent":{"durations":[{"value":72150}]}}},
+  {"tool":"get_queued","result":{"content":[],"structuredContent":{"date":"2026-12-20","value":"860","unit":"个"}}},
+  {"tool":"get_indicator_history","result":{"content":[],"structuredContent":{"durations":[{"value":"72150"}]}}},
+  {"tool":"get_queued","result":{"content":[{"type":"text","text":"队列长度暂时无法读取"}],"isError":true}}
 ]

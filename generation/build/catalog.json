@@ -1,12 +1,12 @@
 {
   "serverInfo": {
-    "name": "copper-demo",
+    "name": "build-demo",
     "version": "1.0.0"
   },
   "tools": [
     {
-      "name": "get_price",
-      "description": "查询合成市场最新铜现货价格，返回日期、来源、数值和单位（元/吨）。",
+      "name": "get_duration",
+      "description": "查询演示项目最新构建平均耗时，返回日期、来源、数值和单位（毫秒）。",
       "inputSchema": {
         "type": "object",
         "properties": {},
@@ -52,8 +52,8 @@
       }
     },
     {
-      "name": "get_inventory",
-      "description": "查询合成市场最新铜库存，返回日期、来源、数值和单位（吨）。",
+      "name": "get_queued",
+      "description": "查询演示项目最新构建排队数，返回日期、来源、数值和单位（个）。",
       "inputSchema": {
         "type": "object",
         "properties": {},
@@ -99,8 +99,8 @@
       }
     },
     {
-      "name": "get_shipment",
-      "description": "查询合成市场最新铜发运量，返回日期、来源、数值和单位（吨）。",
+      "name": "get_completed",
+      "description": "查询演示项目最新构建完成数，返回日期、来源、数值和单位（个）。",
       "inputSchema": {
         "type": "object",
         "properties": {},
@@ -146,8 +146,8 @@
       }
     },
     {
-      "name": "get_arrival",
-      "description": "查询合成市场最新铜到货量，返回日期、来源、数值和单位（吨）。",
+      "name": "get_submitted",
+      "description": "查询演示项目最新构建提交数，返回日期、来源、数值和单位（个）。",
       "inputSchema": {
         "type": "object",
         "properties": {},
@@ -194,7 +194,7 @@
     },
     {
       "name": "search_indicator",
-      "description": "按中文名称或英文标识搜索合成铜市场指标，返回匹配条目及其最新读数。",
+      "description": "按中文名称或英文标识搜索演示构建指标，返回匹配条目及其最新读数。",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -261,17 +261,17 @@
     },
     {
       "name": "get_indicator_metadata",
-      "description": "根据标识读取合成铜市场指标名称、计量单位和数据来源。",
+      "description": "根据标识读取演示构建指标名称、计量单位和数据来源。",
       "inputSchema": {
         "type": "object",
         "properties": {
           "id": {
             "type": "string",
             "enum": [
-              "price",
-              "inventory",
-              "shipment",
-              "arrival"
+              "duration",
+              "queued",
+              "completed",
+              "submitted"
             ],
             "description": "search_indicator 返回的指标 ID"
           }
@@ -317,7 +317,7 @@
     },
     {
       "name": "compare_indicators",
-      "description": "计算合成铜市场最新净入库量，返回当日到货减发运的差值及单位。",
+      "description": "计算演示构建最新队列净变化，返回当日提交减完成的差值及单位。",
       "inputSchema": {
         "type": "object",
         "properties": {},
@@ -356,7 +356,7 @@
     },
     {
       "name": "get_indicator_history",
-      "description": "查询合成铜现货近 1 至 7 日的价格，返回按日期升序排列的每日价格和单位。",
+      "description": "查询构建任务近 1 至 7 日的耗时，返回按日期升序排列的每日耗时和单位。",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -381,7 +381,7 @@
           "source": {
             "type": "string"
           },
-          "prices": {
+          "durations": {
             "type": "array",
             "items": {
               "type": "object",
@@ -407,7 +407,7 @@
         "required": [
           "date",
           "source",
-          "prices",
+          "durations",
           "unit"
         ],
         "additionalProperties": false

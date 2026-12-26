@@ -38,7 +38,7 @@
     {
       "method": "tools/call",
       "id": 4,
-      "caseId": "price",
+      "caseId": "duration",
       "at": "2026-12-20T21:22:27.112Z",
       "code": "OK",
       "ms": 0.78
@@ -46,7 +46,7 @@
     {
       "method": "tools/call",
       "id": 5,
-      "caseId": "inventory",
+      "caseId": "queued",
       "at": "2026-12-20T21:22:27.113Z",
       "code": "OK",
       "ms": 0.68
@@ -54,7 +54,7 @@
     {
       "method": "tools/call",
       "id": 6,
-      "caseId": "shipment",
+      "caseId": "completed",
       "at": "2026-12-20T21:22:27.113Z",
       "code": "OK",
       "ms": 0.61
@@ -62,7 +62,7 @@
     {
       "method": "tools/call",
       "id": 7,
-      "caseId": "arrival",
+      "caseId": "submitted",
       "at": "2026-12-20T21:22:27.114Z",
       "code": "OK",
       "ms": 0.58
@@ -118,8 +118,8 @@
   ],
   "results": [
     {
-      "id": "price",
-      "tool": "get_price",
+      "id": "duration",
+      "tool": "get_duration",
       "definitionHash": "222629ee267f7e3ce0e72d03708f5fc6aae6e2654a1efd6e41ab1ebac00c7f62",
       "status": "PASS",
       "ms": 0.78,
@@ -158,8 +158,8 @@
       "step": 4
     },
     {
-      "id": "inventory",
-      "tool": "get_inventory",
+      "id": "queued",
+      "tool": "get_queued",
       "definitionHash": "05017a6046daf94d1263a2bb5c96e029b465c099693cac07c61944b2a6ad8432",
       "status": "PASS",
       "ms": 0.68,
@@ -188,8 +188,8 @@
       "step": 5
     },
     {
-      "id": "shipment",
-      "tool": "get_shipment",
+      "id": "completed",
+      "tool": "get_completed",
       "definitionHash": "396637ceacb30adb884973e035efec13c8d9a0d3488c4bf3b998b651f0b7fec1",
       "status": "PASS",
       "ms": 0.61,
@@ -209,8 +209,8 @@
       "step": 6
     },
     {
-      "id": "arrival",
-      "tool": "get_arrival",
+      "id": "submitted",
+      "tool": "get_submitted",
       "definitionHash": "a6e3573172475987a621339d1870e4ae4cc8ba3e2ca6dd8e297df8631e4a096e",
       "status": "PASS",
       "ms": 0.58,
@@ -240,7 +240,7 @@
       "assertions": [
         {
           "index": 0,
-          "path": "prices",
+          "path": "durations",
           "predicates": [
             "length"
           ],
@@ -249,7 +249,7 @@
         },
         {
           "index": 1,
-          "path": "prices.0.date",
+          "path": "durations.0.date",
           "predicates": [
             "equals"
           ],
@@ -258,7 +258,7 @@
         },
         {
           "index": 2,
-          "path": "prices.2.value",
+          "path": "durations.2.value",
           "predicates": [
             "equals"
           ],
@@ -267,7 +267,7 @@
         },
         {
           "index": 3,
-          "path": "prices.*.value",
+          "path": "durations.*.value",
           "predicates": [
             "min",
             "max"

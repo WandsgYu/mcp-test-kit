@@ -1,6 +1,6 @@
 # 给发布窗口安排有限次复测
 
-从[测试台](https://mcpservertest.com/test/)连接服务，选择明确只读的工具，填写参数与预期，授权后保存计划。下面示例针对本站合成铜市场，调用价格、库存和历史价格，使用的[计划](example/plan.json)直接从浏览器导出。
+[演示计划](example/plan.json)检查构建耗时、排队数与历史耗时。运行前请审核目标和只读权限。
 
 ```sh
 node mcptest.mjs monitor --config monitor/example/plan.json --out observations --count 3 --interval 300 --max-calls 9
@@ -20,7 +20,7 @@ node mcptest.mjs trend --out review observations/run-001.json observations/run-0
 
 ## 网页与 CLI 交叉复测
 
-[网页报告](example/browser.json)和 [CLI 报告](example/cli.json)来自同一份计划。两次通过的都是三项，分别从网页和命令行直连线上合成市场。可将这两个文件交给[复测对比](https://mcpservertest.com/retest/)，或在本机运行以下命令。
+[网页报告](example/browser.json)和 [CLI 报告](example/cli.json)为改编的示例数据，仅供本地比较。
 
 ```sh
 node mcptest.mjs retest monitor/example/browser.json monitor/example/cli.json --json

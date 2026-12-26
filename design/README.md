@@ -2,7 +2,7 @@
 
 已有 `engine inspect` 快照时，设计、选择、编译和报告核对都在本地完成。四个命令只读写文件，不启动 MCP 服务、不访问网络、不调用模型。功能用例由确定性规则产生，标准答案由持有独立业务依据的审核人提供。
 
-## 用合成铜市场演练
+## 用演示构建演练
 
 Node.js 22 及以上。从仓库根目录运行。若只想看完整自动化演练，执行 `node --test design/test.mjs`。该测试会启动回环 HTTP 服务，以合成样本填入审批数据。
 
@@ -20,14 +20,14 @@ node design/cli.mjs draft initial.json proposals
 node design/cli.mjs select proposals/draft.json approval.json C008 C015
 ```
 
-`proposals/review.md` 展示编号和设计目标。`draft.json` 记录字段、范围、数组路径和定义摘要，业务参数与断言为空。当前八个铜市场工具会形成 22 项候选。C008 核对近三日铜价的返回条数，C015 核对最新读数。编号取决于本次工具清单，换用客户快照时请按新清单选取。
+`proposals/review.md` 展示编号和设计目标。`draft.json` 记录字段、范围、数组路径和定义摘要，业务参数与断言为空。当前八个构建任务工具会形成 22 项候选。C008 核对近三日构建平均耗时的返回条数，C015 核对最新读数。编号取决于本次工具清单，换用客户快照时请按新清单选取。
 
 ## 审批
 
 仅编辑 `approval.json`，保留 `format` 和 `draftHash`。先核实业务行为和测试租户权限，再填写以下字段。
 
 - `endpoint` 为本机演练地址 `http://127.0.0.1:3001/mcp`。远程目标使用 HTTPS，计划中不存凭证。
-- `allowedTools` 为 `["get_indicator_history","get_price"]`，名称必须与选中项目完全一致。
+- `allowedTools` 为 `["get_indicator_history","get_duration"]`，名称必须与选中项目完全一致。
 - `selected` 使用下方数据。实际项目用独立报价单、数据快照或业务标准作为预期来源。每项都应提供 `expectedSource`，避免将此次 MCP 观察值复制成标准答案。
 - 核对每个动作均为只读，最后将 `authorizeReadOnly` 改为 `true`。调整单步和总时限可使用 `timeoutMs` 和 `budgetMs`。
 
@@ -37,15 +37,15 @@ node design/cli.mjs select proposals/draft.json approval.json C008 C015
     "id": "C008",
     "tool": "get_indicator_history",
     "args": {"days": 3},
-    "expect": [{"path":"prices","length":3}],
-    "expectedSource": "合成铜市场固定样本，最近三个交易日"
+    "expect": [{"path":"durations","length":3}],
+    "expectedSource": "演示构建固定样本，最近三个自然日"
   },
   {
     "id": "C015",
-    "tool": "get_price",
+    "tool": "get_duration",
     "args": {},
-    "expect": [{"path":"value","equals":72150},{"path":"unit","equals":"元/吨"}],
-    "expectedSource": "合成铜市场固定样本，2026-12-20"
+    "expect": [{"path":"value","equals":72150},{"path":"unit","equals":"毫秒"}],
+    "expectedSource": "演示构建固定样本，2026-12-20"
   }
 ]
 ```

@@ -22,7 +22,7 @@ function mock(steps){
   return {toolCalls:decision.map(([name,args={}])=>({name,arguments:args})),model:'local',durationMs:1,usage:null}
  }}
 }
-const p=[['get_price']],s=[['get_inventory']],h=[['get_indicator_history',{days:3}]]
+const p=[['get_duration']],s=[['get_queued']],h=[['get_indicator_history',{days:3}]]
 test('full selection and simulated first page keep model calls distinct from actual MCP calls',async()=>{
  for(const first of [false,true]){
   const r=await evaluate(route,doc,mock([p,s,h]),first)
@@ -30,7 +30,7 @@ test('full selection and simulated first page keep model calls distinct from act
   assert.equal(r.providerUsage.requests,r.passed)
   assert.equal(r.mcpCalls,0)
   assert.equal(r.rows[2].status,first?'HIDDEN':'PASS')
-  assert.doesNotMatch(JSON.stringify(r)+markdown(r),/get_inventory|days|:860[,}]|"860"|最新铜价/)
+  assert.doesNotMatch(JSON.stringify(r)+markdown(r),/get_queued|days|:860[,}]|"860"|最新构建平均耗时/)
  }
 })
 test('separate tool, argument, missing, and excess selections',async()=>{

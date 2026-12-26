@@ -3,66 +3,66 @@
     {
       "type": "number",
       "paths": {
-        "web": "price.value",
-        "api": "quote.value",
-        "mcp": "get_price.value"
+        "web": "duration.value",
+        "api": "duration.value",
+        "mcp": "duration.value"
       },
       "units": {
-        "web": "price.unit",
-        "api": "quote.unit",
-        "mcp": "get_price.unit"
+        "web": "duration.unit",
+        "api": "duration.unit",
+        "mcp": "duration.unit"
       },
       "factors": {
-        "元/千克": 1000,
-        "元/吨": 1
+        "秒": 1000,
+        "毫秒": 1
       }
     },
     {
       "type": "number",
       "paths": {
-        "web": "inventory.value",
-        "api": "stock.value",
-        "mcp": "get_inventory.value"
+        "web": "queued.value",
+        "api": "queued.value",
+        "mcp": "queued.value"
       },
       "units": {
-        "web": "inventory.unit",
-        "api": "stock.unit",
-        "mcp": "get_inventory.unit"
+        "web": "queued.unit",
+        "api": "queued.unit",
+        "mcp": "queued.unit"
       },
       "factors": {
-        "吨": 1
+        "个": 1
       }
     },
     {
       "type": "number",
       "paths": {
-        "web": "shipment.value",
-        "api": "out.value",
-        "mcp": "get_shipment.value"
+        "web": "completed.value",
+        "api": "completed.value",
+        "mcp": "completed.value"
       },
       "units": {
-        "web": "shipment.unit",
-        "api": "out.unit",
-        "mcp": "get_shipment.unit"
+        "web": "completed.unit",
+        "api": "completed.unit",
+        "mcp": "completed.unit"
       },
       "factors": {
-        "吨": 1
+        "个": 1
       }
     },
     {
       "type": "number",
       "paths": {
-        "web": "arrival.value",
-        "api": "in.value",
-        "mcp": "get_arrival.value"
+        "web": "submitted.value",
+        "api": "submitted.value",
+        "mcp": "submitted.value"
       },
       "units": {
-        "web": "arrival.unit",
-        "api": "in.unit",
-        "mcp": "get_arrival.unit"
+        "web": "submitted.unit",
+        "api": "submitted.unit",
+        "mcp": "submitted.unit"
       },
       "factors": {
-        "吨": 1
+        "个": 1
       }
     },
     {
@@ -70,15 +70,15 @@
       "paths": {
         "web": "net.value",
         "api": "net.value",
-        "mcp": "compare_indicators.net"
+        "mcp": "net.value"
       },
       "units": {
         "web": "net.unit",
         "api": "net.unit",
-        "mcp": "compare_indicators.unit"
+        "mcp": "net.unit"
       },
       "factors": {
-        "吨": 1
+        "个": 1
       }
     }
   ]

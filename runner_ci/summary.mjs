@@ -6,7 +6,7 @@ import {compare} from './run.mjs'
 assert.equal(process.argv.length,2)
 const rows=readFileSync(join(import.meta.dirname,'result.jsonl'),'utf8').trim().split('\n').map(line=>JSON.parse(line))
 assert.deepEqual(rows.map(r=>[r.client,r.layout]),[['pi','paged'],['pi','merged'],['workbuddy','paged'],['workbuddy','merged']])
-console.log('## Public synthetic copper · local MCP relay and scripted model\n')
+console.log('## Public synthetic build · local MCP relay and scripted model\n')
 console.log('| Client | Directory | Pages read | Tools in first turn | Calls | Checks | Baseline |')
 console.log('|---|---|---:|---:|---:|---:|---|')
 for(const row of rows){

@@ -1,0 +1,332 @@
+{
+  "cases": [
+    {
+      "category": "basic",
+      "title": "查询平均耗时",
+      "user_prompt": "最近一天的构建平均耗时是多少？",
+      "check": "核对数值、日期和计量单位。",
+      "priority": "high",
+      "steps": [
+        {
+          "tool": "get_duration",
+          "arguments_json": "{}"
+        }
+      ]
+    },
+    {
+      "category": "arguments",
+      "title": "读取平均耗时定义",
+      "user_prompt": "duration 使用哪个单位？",
+      "check": "核对名称和标识。",
+      "priority": "high",
+      "steps": [
+        {
+          "tool": "get_indicator_metadata",
+          "arguments_json": "{\"id\":\"duration\"}"
+        }
+      ]
+    },
+    {
+      "category": "multi_tool",
+      "title": "交叉核对平均耗时",
+      "user_prompt": "按标识搜索 duration 并与专用工具返回的读数比较。",
+      "check": "同一天的名称、数值和单位应相同。",
+      "priority": "high",
+      "steps": [
+        {
+          "tool": "search_indicator",
+          "arguments_json": "{\"query\":\"duration\"}"
+        },
+        {
+          "tool": "get_duration",
+          "arguments_json": "{}"
+        }
+      ]
+    },
+    {
+      "category": "basic",
+      "title": "查询排队任务数",
+      "user_prompt": "最近一天的构建排队任务数是多少？",
+      "check": "核对数值、日期和计量单位。",
+      "priority": "high",
+      "steps": [
+        {
+          "tool": "get_queued",
+          "arguments_json": "{}"
+        }
+      ]
+    },
+    {
+      "category": "arguments",
+      "title": "读取排队任务数定义",
+      "user_prompt": "queued 使用哪个单位？",
+      "check": "核对名称和标识。",
+      "priority": "high",
+      "steps": [
+        {
+          "tool": "get_indicator_metadata",
+          "arguments_json": "{\"id\":\"queued\"}"
+        }
+      ]
+    },
+    {
+      "category": "multi_tool",
+      "title": "交叉核对排队任务数",
+      "user_prompt": "按标识搜索 queued 并与专用工具返回的读数比较。",
+      "check": "同一天的名称、数值和单位应相同。",
+      "priority": "high",
+      "steps": [
+        {
+          "tool": "search_indicator",
+          "arguments_json": "{\"query\":\"queued\"}"
+        },
+        {
+          "tool": "get_queued",
+          "arguments_json": "{}"
+        }
+      ]
+    },
+    {
+      "category": "basic",
+      "title": "查询完成数",
+      "user_prompt": "最近一天的构建完成数是多少？",
+      "check": "核对数值、日期和计量单位。",
+      "priority": "high",
+      "steps": [
+        {
+          "tool": "get_completed",
+          "arguments_json": "{}"
+        }
+      ]
+    },
+    {
+      "category": "arguments",
+      "title": "读取完成数定义",
+      "user_prompt": "completed 使用哪个单位？",
+      "check": "核对名称和标识。",
+      "priority": "high",
+      "steps": [
+        {
+          "tool": "get_indicator_metadata",
+          "arguments_json": "{\"id\":\"completed\"}"
+        }
+      ]
+    },
+    {
+      "category": "multi_tool",
+      "title": "交叉核对完成数",
+      "user_prompt": "按标识搜索 completed 并与专用工具返回的读数比较。",
+      "check": "同一天的名称、数值和单位应相同。",
+      "priority": "high",
+      "steps": [
+        {
+          "tool": "search_indicator",
+          "arguments_json": "{\"query\":\"completed\"}"
+        },
+        {
+          "tool": "get_completed",
+          "arguments_json": "{}"
+        }
+      ]
+    },
+    {
+      "category": "basic",
+      "title": "查询提交数",
+      "user_prompt": "最近一天的构建提交数是多少？",
+      "check": "核对数值、日期和计量单位。",
+      "priority": "high",
+      "steps": [
+        {
+          "tool": "get_submitted",
+          "arguments_json": "{}"
+        }
+      ]
+    },
+    {
+      "category": "arguments",
+      "title": "读取提交数定义",
+      "user_prompt": "submitted 使用哪个单位？",
+      "check": "核对名称和标识。",
+      "priority": "high",
+      "steps": [
+        {
+          "tool": "get_indicator_metadata",
+          "arguments_json": "{\"id\":\"submitted\"}"
+        }
+      ]
+    },
+    {
+      "category": "multi_tool",
+      "title": "交叉核对提交数",
+      "user_prompt": "按标识搜索 submitted 并与专用工具返回的读数比较。",
+      "check": "同一天的名称、数值和单位应相同。",
+      "priority": "high",
+      "steps": [
+        {
+          "tool": "search_indicator",
+          "arguments_json": "{\"query\":\"submitted\"}"
+        },
+        {
+          "tool": "get_submitted",
+          "arguments_json": "{}"
+        }
+      ]
+    },
+    {
+      "category": "variation",
+      "title": "检索 构建",
+      "user_prompt": "哪些构建指标匹配“构建”？",
+      "check": "检查每个匹配项，未知关键词应返回空列表。",
+      "priority": "high",
+      "steps": [
+        {
+          "tool": "search_indicator",
+          "arguments_json": "{\"query\":\"构建\"}"
+        }
+      ]
+    },
+    {
+      "category": "variation",
+      "title": "检索 排队",
+      "user_prompt": "哪些构建指标匹配“排队”？",
+      "check": "检查每个匹配项，未知关键词应返回空列表。",
+      "priority": "high",
+      "steps": [
+        {
+          "tool": "search_indicator",
+          "arguments_json": "{\"query\":\"排队\"}"
+        }
+      ]
+    },
+    {
+      "category": "variation",
+      "title": "检索 duration",
+      "user_prompt": "哪些构建指标匹配“duration”？",
+      "check": "检查每个匹配项，未知关键词应返回空列表。",
+      "priority": "high",
+      "steps": [
+        {
+          "tool": "search_indicator",
+          "arguments_json": "{\"query\":\"duration\"}"
+        }
+      ]
+    },
+    {
+      "category": "variation",
+      "title": "检索 未知节点",
+      "user_prompt": "哪些构建指标匹配“未知节点”？",
+      "check": "检查每个匹配项，未知关键词应返回空列表。",
+      "priority": "high",
+      "steps": [
+        {
+          "tool": "search_indicator",
+          "arguments_json": "{\"query\":\"未知节点\"}"
+        }
+      ]
+    },
+    {
+      "category": "boundary",
+      "title": "1 天耗时记录",
+      "user_prompt": "按日期列出最近 1 天的平均构建耗时。",
+      "check": "检查日期升序、记录数和单位。",
+      "priority": "high",
+      "steps": [
+        {
+          "tool": "get_indicator_history",
+          "arguments_json": "{\"days\":1}"
+        }
+      ]
+    },
+    {
+      "category": "arguments",
+      "title": "2 天耗时记录",
+      "user_prompt": "按日期列出最近 2 天的平均构建耗时。",
+      "check": "检查日期升序、记录数和单位。",
+      "priority": "high",
+      "steps": [
+        {
+          "tool": "get_indicator_history",
+          "arguments_json": "{\"days\":2}"
+        }
+      ]
+    },
+    {
+      "category": "arguments",
+      "title": "3 天耗时记录",
+      "user_prompt": "按日期列出最近 3 天的平均构建耗时。",
+      "check": "检查日期升序、记录数和单位。",
+      "priority": "high",
+      "steps": [
+        {
+          "tool": "get_indicator_history",
+          "arguments_json": "{\"days\":3}"
+        }
+      ]
+    },
+    {
+      "category": "arguments",
+      "title": "4 天耗时记录",
+      "user_prompt": "按日期列出最近 4 天的平均构建耗时。",
+      "check": "检查日期升序、记录数和单位。",
+      "priority": "high",
+      "steps": [
+        {
+          "tool": "get_indicator_history",
+          "arguments_json": "{\"days\":4}"
+        }
+      ]
+    },
+    {
+      "category": "arguments",
+      "title": "5 天耗时记录",
+      "user_prompt": "按日期列出最近 5 天的平均构建耗时。",
+      "check": "检查日期升序、记录数和单位。",
+      "priority": "high",
+      "steps": [
+        {
+          "tool": "get_indicator_history",
+          "arguments_json": "{\"days\":5}"
+        }
+      ]
+    },
+    {
+      "category": "arguments",
+      "title": "6 天耗时记录",
+      "user_prompt": "按日期列出最近 6 天的平均构建耗时。",
+      "check": "检查日期升序、记录数和单位。",
+      "priority": "high",
+      "steps": [
+        {
+          "tool": "get_indicator_history",
+          "arguments_json": "{\"days\":6}"
+        }
+      ]
+    },
+    {
+      "category": "boundary",
+      "title": "7 天耗时记录",
+      "user_prompt": "按日期列出最近 7 天的平均构建耗时。",
+      "check": "检查日期升序、记录数和单位。",
+      "priority": "high",
+      "steps": [
+        {
+          "tool": "get_indicator_history",
+          "arguments_json": "{\"days\":7}"
+        }
+      ]
+    },
+    {
+      "category": "tool_selection",
+      "title": "队列变化",
+      "user_prompt": "今天的任务队列净增多少？",
+      "check": "应返回提交数与完成数之差。",
+      "priority": "high",
+      "steps": [
+        {
+          "tool": "compare_indicators",
+          "arguments_json": "{}"
+        }
+      ]
+    }
+  ]
+}

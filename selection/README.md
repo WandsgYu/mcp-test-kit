@@ -2,7 +2,7 @@
 
 从当前目录快照和已审查的 v2 计划生成问卷，每条用例写一句自然语言问题。模型每题只提议一次工具调用，程序在本地逐项比对工具名和完整参数。执行器不会调用 MCP。适合检查改名、工具说明和分页带来的变化。
 
-本机 Qwen3-1.7B 4bit 实测同一份浏览器计划，完整目录 [3/3](example/full/selection.md)。模拟只读第一页 [2/3](example/first/selection.md)，三天价格工具排在第八，首轮不可见，因此跳过该题推理。两次共五次模型请求。使用固定系统指令直接请求本地模型，客户端端到端记录见[独立实测](https://mcpservertest.com/reports/#answers)。
+历史模型实验的[完整目录](example/full/selection.md)与[第一页](example/first/selection.md)记录仅对应当时的任务。构建样本需要重新运行。
 
 ## 运行自带样本
 
@@ -17,7 +17,7 @@ node mcptest.mjs route run selection/example/snapshot.json monitor/example/plan.
 
 ## 用自己的工具目录
 
-1. 在测试台保存 v2 业务计划为 plan.json。也可用 [design compile](../design/README.md) 生成计划。仅用自有合成数据和已获授权的目录。
+1. 用 [design compile](../design/README.md) 生成计划。仅用自有合成数据和已获授权的目录。
 2. 执行 `node mcptest.mjs inspect --out snapshot https://mcpservertest.com/mcp`。示范地址换成获授权目标。此步连接服务并读取工具目录。
 3. 执行 `node mcptest.mjs route prepare snapshot.json plan.json --out questions.json`。逐项填写 text，保留编号、顺序和摘要。建议使用目标客户会说的话，避免在问题里暗示函数名。
 4. 检查快照中的每个工具名、说明、输入 Schema 及问题文本。这些内容会送给你指定的本机服务，范围包括干扰项。最多 128 个工具，名称限字母、数字、下划线、连字符，最多 64 位。程序不把计划的参数或预期值拼入模型请求。
@@ -25,4 +25,4 @@ node mcptest.mjs route run selection/example/snapshot.json monitor/example/plan.
 
 题号 C001 对应计划的第一条用例，T001 对应快照的第一个工具。报告只保留序号、字段位置、模型标识、配置摘要、判定和计量信息。原始输入文件应留在私有目录，模型标识可能带内部信息，分享报告前请检查。
 
-[为什么“近3日铜价”只给今天？96 次本地工具选择对照](phrasing/README.md)
+[为什么“近3日构建平均耗时”只给今天？96 次本地工具选择对照](phrasing/README.md)

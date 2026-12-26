@@ -8,8 +8,8 @@ export const load=file=>JSON.parse(readFileSync(new URL(file,import.meta.url),'u
 export function experiment(name,holdout=false){
  const setup=program(load('../example/snapshot.json'),load('../../monitor/example/plan.json'))
  const defs=setup.definitions
- if(name==='history')defs[7].function.description='查询一段时间的铜价走势。给出最近 N 日铜价，按日期升序逐日返回合成市场铜现货价格和单位，N 为 1 至 7。'
- else if(name==='single')defs[0].function.description='只返回一个时点的合成市场铜现货最新报价及单位（元/吨）、日期和来源。多日价格使用历史查询。'
+ if(name==='history')defs[7].function.description='查询一段时间的构建平均耗时走势。给出最近 N 日构建平均耗时，按日期升序逐日返回演示项目构建平均耗时和单位，N 为 1 至 7。'
+ else if(name==='single')defs[0].function.description='只返回一个时点的演示项目构建平均耗时及单位（毫秒）、日期和来源。多日耗时使用历史查询。'
  else if(name!=='base')throw Error('UNKNOWN_VARIANT')
  setup.template.catalogHash=fingerprint([defs,[4,4]])
  const prompts=load(holdout?'./holdout.json':'./prompts.json')

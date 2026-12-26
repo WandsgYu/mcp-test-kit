@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {spawnSync} from 'node:child_process'
 import {checkConsistency as check,markdown,advice} from './check.mjs'
-import {demo,inventory} from './demo.mjs'
+import {demo,queued} from './demo.mjs'
 
 const text=value=>({type:'text',text:value})
 const result=(a,b)=>({content:[text(JSON.stringify(a))],structuredContent:b})
@@ -172,7 +172,7 @@ test('issue output capped without hiding machine counts',()=>{
   assert.equal(r.summary.omitted,25)
 })
 test('real local stdio matrix fixture, independent text and structured type changes',()=>{
-  const a=check(inventory('text-drift')),b=check(inventory('structured-drift'))
+  const a=check(queued('text-drift')),b=check(queued('structured-drift'))
   assert.equal(a.issues[0].text,'string')
   assert.equal(a.issues[0].structured,'number')
   assert.equal(b.issues[0].text,'number')
@@ -202,7 +202,7 @@ test('fractional RPC error codes cannot be accepted after decimal rounding',()=>
   assert.equal(r.gate,'INVALID')
 })
 test('valid RPC envelope with image and one text block, precise input',()=>{
-  const raw='{"jsonrpc":"2.0","id":"inventory","result":'+numeric('12.3400000000000001','12.34').replace('"content":[','"content":[{"type":"image","data":"aA==","mimeType":"image/png"},')+'}'
+  const raw='{"jsonrpc":"2.0","id":"queued","result":'+numeric('12.3400000000000001','12.34').replace('"content":[','"content":[{"type":"image","data":"aA==","mimeType":"image/png"},')+'}'
   const r=check(raw)
   assert.equal(r.status,'DIFFERENT')
   assert.deepEqual(codes(r),['NUMBER','PRECISION'])

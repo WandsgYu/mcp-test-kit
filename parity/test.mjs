@@ -26,7 +26,7 @@ test('three-source demonstration and shareable Markdown',()=>{
   assert.deepEqual(r.rows[3].issues,[{source:'mcp',code:'MISSING'}])
   assert.equal(markdown(r),sample('report.md'))
   assert.match(markdown(r,'en'),/Web\/API conflict/)
-  assert.doesNotMatch(string(r)+markdown(r),/72150|860|805|price|CNY|stock|吨|structuredContent|2026-12-20/)
+  assert.doesNotMatch(string(r)+markdown(r),/72150|860|805|duration|CNY|stock|个|structuredContent|2026-12-20/)
 })
 test('all source pairs supported and stable regardless of input ordering',()=>{
   for(const data of [{mcp:2,web:1},{mcp:2,api:1},{api:2,web:1}]) {
@@ -98,7 +98,7 @@ test('CLI exits 0, 1, 2, 3 separately and never prints input paths',t=>{
   const dir=mkdtempSync(join(tmpdir(),'parity-'))
   t.after(()=>rmSync(dir,{recursive:true,force:true}))
   const file=join(dir,'map.json')
-  writeFileSync(file,map({web:'stock',api:'inventory'}))
+  writeFileSync(file,map({web:'stock',api:'queued'}))
   const args=['--map',file,'--web','example/web.json','--api','example/api.json']
   assert.equal(cli(...args).status,0)
   assert.equal(cli('--demo').status,1)
@@ -106,6 +106,6 @@ test('CLI exits 0, 1, 2, 3 separately and never prints input paths',t=>{
   const failed=cli('--map','my-private-path')
   assert.equal(failed.status,2)
   assert.doesNotMatch(failed.stderr,/my-private-path/)
-  writeFileSync(file,map({web:'x',api:'inventory'}))
+  writeFileSync(file,map({web:'x',api:'queued'}))
   assert.equal(cli(...args).status,3)
 })

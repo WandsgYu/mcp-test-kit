@@ -34,7 +34,7 @@ test('bind questions and enforce shared HTTP allowance',()=>{
  assert.equal(report.posts,24)
 })
 for(const [code,calls] of [
- ['NO_CALL',[]],['MULTIPLE_CALLS',[good,good]],['WRONG_TOOL',[{...good,name:'mcp__lab__get_price'}]],
+ ['NO_CALL',[]],['MULTIPLE_CALLS',[good,good]],['WRONG_TOOL',[{...good,name:'mcp__lab__get_duration'}]],
  ['WRONG_ARGUMENTS',[{...good,rawArguments:'{"days":"3"}'}]],['INVALID_ARGUMENTS',[{...good,rawArguments:'{"days":2,"days":3}'}]]
 ]){
  test(code+' leaves gateway closed',async()=>{
@@ -69,7 +69,7 @@ test('one matching request, no host context and no tools on the answer turn',asy
  const call=rpc(task.tool,task.args)
  const [a,b]=await Promise.allSettled([state.mcp(call),state.mcp(call)])
  assert.deepEqual([a.status,b.status],['fulfilled','rejected'])
- const content=JSON.stringify({prices:[1,2,3]})
+ const content=JSON.stringify({durations:[1,2,3]})
  await state.next({...first,messages:[{role:'tool',tool_call_id:cmd.tool_calls[0].id,content}]})
  assert.equal(count(),1)
  assert.deepEqual(captured[1].tools,[])
@@ -80,21 +80,36 @@ test('one matching request, no host context and no tools on the answer turn',asy
 })
 
 import {compare,summary,validate} from './compare.mjs'
-const result=k=>load('agent_trial/evidence/'+k+'.json')
-test('reviewed public trial archive, including first unsuccessful questions',()=>{
+// Generated in memory. This exercises the viewer contract without claiming a client run.
+function result(key) {
+ const client=key.startsWith('workbuddy')?'workbuddy':'pi'
+ const layout=key.endsWith('merged')?'merged':'original'
+ const day=['first','pi-original','pi-merged','workbuddy-original','workbuddy-merged'].indexOf(key)+1
+ const stamp=i=>new Date(Date.UTC(2026,0,day,0,0,i)).toISOString()
+ const rows=plan.cases.map((c,i)=>{
+   const visible=key!=='workbuddy-original'||i!==2
+   const attempted=visible&&(key!=='first'||i===2)
+   const check={code:'OK',failed:[]}
+   const row={case:i+1,started:stamp(i+1),version:client==='pi'?'1.10.0':'2.191.3',
+     outcome:attempted?'EVIDENCE':visible?'NO_CALL':'NOT_VISIBLE',attempted,visible,terminalMatch:attempted,
+     sizes:[4,4],pagesRead:layout==='merged'||client==='workbuddy'?1:2,declared:key==='workbuddy-original'?4:8,
+     rounds:Array.from({length:attempted?2:1},()=>({ms:1,input:2,output:1,model:'test-double'})),
+     scans:Array.from({length:attempted?2:1},()=>({code:'OK',tools:8,pages:2})),requests:attempted?7:4}
+   if(attempted) Object.assign(row,{server:check,client:check,code:'OK',callMs:1,
+     proposed:[snapshot.tools.findIndex(t=>t.name===c.tool)+1],answer:['72150 毫秒','860 个','72000、72075、72150 毫秒'][i]})
+   return row
+ })
+ const calls=rows.filter(r=>r.attempted).length,requests=rows.length+calls
+ return {format:'agent-trial/1',completed:true,client,layout,planHash:questions.planHash,questionsHash:'c'.repeat(64),
+   time:stamp(0),os:'darwin',maxCalls:3,maxPosts:24,calls,evidence:calls,posts:rows.reduce((n,x)=>n+x.requests,0),
+   usage:{input:2*requests,output:requests,requests,completed:requests,retries:0},rows}
+}
+test('compare synthetic missing, successful and recovered calls',()=>{
  const all=['first','pi-original','pi-merged','workbuddy-original','workbuddy-merged'].map(k=>validate(result(k)))
  assert.deepEqual(all.map(x=>[x.calls,x.evidence,x.posts,x.usage.requests]),[[1,1,15,4],[3,3,21,6],[3,3,21,6],[2,2,18,5],[3,3,21,6]])
- for(const doc of all){
-   for(const row of doc.rows){
-     assert.equal(row.rounds[0].model,'mlx-community/Qwen3-1.7B-4bit')
-     if(row.outcome!=='EVIDENCE')continue
-     const text=row.answer.replaceAll(',','')
-     assert.match(text,[/72150/,/860/,/72000[^]*72075[^]*72150/][row.case-1])
-   }
- }
  assert.deepEqual(compare(all[0],all[1]).map(r=>r.change),['GAIN','GAIN','BOTH'])
  assert.deepEqual(compare(all[3],all[4]).map(r=>r.change),['BOTH','BOTH','GAIN'])
- assert.doesNotMatch(summary(all[3],all[4]),/72150|860|2026|mcp__|价格|Qwen/)
+ assert.doesNotMatch(summary(all[3],all[4]),/72150|860|2026|mcp__|耗时|test-double/)
 })
 test('reject mismatched, duplicated and inconsistent reports',()=>{
  const a=result('pi-original')

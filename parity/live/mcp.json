@@ -1,40 +1,23 @@
 {
-  "get_price": {
-    "date": "2026-12-20",
-    "source": "Synthetic Copper Exchange",
-    "id": "price",
-    "label": "铜现货价格",
-    "unit": "元/吨",
-    "value": 72150
+  "example": true,
+  "duration": {
+    "value": 72150,
+    "unit": "毫秒"
   },
-  "get_inventory": {
-    "date": "2026-12-20",
-    "source": "Synthetic Copper Exchange",
-    "id": "inventory",
-    "label": "铜库存",
-    "unit": "吨",
-    "value": 860
+  "queued": {
+    "value": 860,
+    "unit": "个"
   },
-  "get_shipment": {
-    "date": "2026-12-20",
-    "source": "Synthetic Copper Exchange",
-    "id": "shipment",
-    "label": "铜发运量",
-    "unit": "吨",
-    "value": 95
+  "completed": {
+    "value": 95,
+    "unit": "个"
   },
-  "get_arrival": {
-    "date": "2026-12-20",
-    "source": "Synthetic Copper Exchange",
-    "id": "arrival",
-    "label": "铜到货量",
-    "unit": "吨",
-    "value": 120
+  "submitted": {
+    "value": 120,
+    "unit": "个"
   },
-  "compare_indicators": {
-    "date": "2026-12-20",
-    "source": "Synthetic Copper Exchange",
-    "net": 25,
-    "unit": "吨"
+  "net": {
+    "value": 25,
+    "unit": "个"
   }
 }

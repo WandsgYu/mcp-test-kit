@@ -1,15 +1,16 @@
 {
   "format": "mcp-inspect/1",
-  "startedAt": "2026-12-20T22:36:37.747Z",
+  "offered": "2025-11-25",
+  "startedAt": "2026-12-26T15:27:18.500Z",
   "ok": true,
-  "transport": "http",
+  "transport": "stdio",
   "auth": {
     "mode": "none"
   },
   "tools": [
     {
-      "name": "get_price",
-      "description": "查询合成市场最新铜现货价格，返回日期、来源、数值和单位（元/吨）。",
+      "name": "get_duration",
+      "description": "查询演示项目最新构建平均耗时，返回日期、来源、数值和单位（毫秒）。",
       "inputSchema": {
         "type": "object",
         "properties": {},
@@ -53,12 +54,12 @@
         "destructiveHint": false,
         "openWorldHint": false
       },
-      "definitionHash": "222629ee267f7e3ce0e72d03708f5fc6aae6e2654a1efd6e41ab1ebac00c7f62",
-      "discoveredAt": "2026-12-20T22:36:39.441Z"
+      "definitionHash": "dfff4d49a1c214e40322cbb9063e6f2f9c32f9f87cf6bce66cf1a61ca47efdb5",
+      "discoveredAt": "2026-12-26T15:27:18.535Z"
     },
     {
-      "name": "get_inventory",
-      "description": "查询合成市场最新铜库存，返回日期、来源、数值和单位（吨）。",
+      "name": "get_queued",
+      "description": "查询演示项目最新构建排队数，返回日期、来源、数值和单位（个）。",
       "inputSchema": {
         "type": "object",
         "properties": {},
@@ -102,12 +103,12 @@
         "destructiveHint": false,
         "openWorldHint": false
       },
-      "definitionHash": "05017a6046daf94d1263a2bb5c96e029b465c099693cac07c61944b2a6ad8432",
-      "discoveredAt": "2026-12-20T22:36:39.442Z"
+      "definitionHash": "fc4c4d4f7b59d80a5880b1e113d348193077001c5e6660c1bb12d7a21108ebd2",
+      "discoveredAt": "2026-12-26T15:27:18.535Z"
     },
     {
-      "name": "get_shipment",
-      "description": "查询合成市场最新铜发运量，返回日期、来源、数值和单位（吨）。",
+      "name": "get_completed",
+      "description": "查询演示项目最新构建完成数，返回日期、来源、数值和单位（个）。",
       "inputSchema": {
         "type": "object",
         "properties": {},
@@ -151,12 +152,12 @@
         "destructiveHint": false,
         "openWorldHint": false
       },
-      "definitionHash": "396637ceacb30adb884973e035efec13c8d9a0d3488c4bf3b998b651f0b7fec1",
-      "discoveredAt": "2026-12-20T22:36:39.442Z"
+      "definitionHash": "25e91ee739a70099fa31a35094e22e4e491acc040c56f58b16c01394755bc5b7",
+      "discoveredAt": "2026-12-26T15:27:18.535Z"
     },
     {
-      "name": "get_arrival",
-      "description": "查询合成市场最新铜到货量，返回日期、来源、数值和单位（吨）。",
+      "name": "get_submitted",
+      "description": "查询演示项目最新构建提交数，返回日期、来源、数值和单位（个）。",
       "inputSchema": {
         "type": "object",
         "properties": {},
@@ -200,12 +201,12 @@
         "destructiveHint": false,
         "openWorldHint": false
       },
-      "definitionHash": "a6e3573172475987a621339d1870e4ae4cc8ba3e2ca6dd8e297df8631e4a096e",
-      "discoveredAt": "2026-12-20T22:36:39.442Z"
+      "definitionHash": "3d10e691ae84b80cd7fef2127e9cefadcb29c4f88d9fc3d4486f474373bdd94c",
+      "discoveredAt": "2026-12-26T15:27:18.535Z"
     },
     {
       "name": "search_indicator",
-      "description": "按中文名称或英文标识搜索合成铜市场指标，返回匹配条目及其最新读数。",
+      "description": "按中文名称或英文标识搜索演示构建指标，返回匹配条目及其最新读数。",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -269,22 +270,22 @@
         "destructiveHint": false,
         "openWorldHint": false
       },
-      "definitionHash": "ef9391998f451fe49b7464c8c253ab466c12d94fa90997e26f4119a0e8f4cdc9",
-      "discoveredAt": "2026-12-20T22:36:39.590Z"
+      "definitionHash": "4d2cdb31ae433ed8fdc38af274b818d7a714a1ad4c1150bc698122e616edf9ae",
+      "discoveredAt": "2026-12-26T15:27:18.535Z"
     },
     {
       "name": "get_indicator_metadata",
-      "description": "根据标识读取合成铜市场指标名称、计量单位和数据来源。",
+      "description": "根据标识读取演示构建指标名称、计量单位和数据来源。",
       "inputSchema": {
         "type": "object",
         "properties": {
           "id": {
             "type": "string",
             "enum": [
-              "price",
-              "inventory",
-              "shipment",
-              "arrival"
+              "duration",
+              "queued",
+              "completed",
+              "submitted"
             ],
             "description": "search_indicator 返回的指标 ID"
           }
@@ -327,12 +328,12 @@
         "destructiveHint": false,
         "openWorldHint": false
       },
-      "definitionHash": "35ef252c0cf7d363b6de9ead0bddabf8ee972357c88c20ce2ce10bc285d41fd4",
-      "discoveredAt": "2026-12-20T22:36:39.590Z"
+      "definitionHash": "00a705ad47fd7c7461f856db25db5b78719df9b4a193e55e000d6f4d99f352f9",
+      "discoveredAt": "2026-12-26T15:27:18.535Z"
     },
     {
       "name": "compare_indicators",
-      "description": "计算合成铜市场最新净入库量，返回当日到货减发运的差值及单位。",
+      "description": "计算演示构建最新队列净变化，返回当日提交减完成的差值及单位。",
       "inputSchema": {
         "type": "object",
         "properties": {},
@@ -368,12 +369,12 @@
         "destructiveHint": false,
         "openWorldHint": false
       },
-      "definitionHash": "017b41344a57943d61d21bdd13be0c7957050ff64304282abed572aabb59c779",
-      "discoveredAt": "2026-12-20T22:36:39.590Z"
+      "definitionHash": "0f07e6f277e2f420e89573bf9996a5c8326a750527901ef73ffe51d0f5bd9de6",
+      "discoveredAt": "2026-12-26T15:27:18.535Z"
     },
     {
       "name": "get_indicator_history",
-      "description": "查询合成铜现货近 1 至 7 日的价格，返回按日期升序排列的每日价格和单位。",
+      "description": "查询构建任务近 1 至 7 日的耗时，返回按日期升序排列的每日耗时和单位。",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -398,7 +399,7 @@
           "source": {
             "type": "string"
           },
-          "prices": {
+          "durations": {
             "type": "array",
             "items": {
               "type": "object",
@@ -424,7 +425,7 @@
         "required": [
           "date",
           "source",
-          "prices",
+          "durations",
           "unit"
         ],
         "additionalProperties": false
@@ -434,8 +435,8 @@
         "destructiveHint": false,
         "openWorldHint": false
       },
-      "definitionHash": "39e05eda9e0043d3b552c382be7b45e22f671f0e5a77cd5efeb529c0dc33670f",
-      "discoveredAt": "2026-12-20T22:36:39.591Z"
+      "definitionHash": "f6d54ed616bcd676e2311cad3b2eadfb439fcaf54d746013fe0b25b9e4a1ce92",
+      "discoveredAt": "2026-12-26T15:27:18.535Z"
     }
   ],
   "resources": [],
@@ -445,32 +446,32 @@
     {
       "method": "initialize",
       "ok": true,
-      "ms": 774
+      "ms": 32
     },
     {
       "method": "notifications/initialized",
       "ok": true,
-      "ms": 769
+      "ms": 0
     },
     {
       "method": "tools/list",
       "ok": true,
       "page": 1,
       "count": 4,
-      "ms": 152
+      "ms": 1
     },
     {
       "method": "tools/list",
       "ok": true,
       "page": 2,
       "count": 4,
-      "ms": 149
+      "ms": 1
     }
   ],
   "warnings": [],
   "protocol": "2025-11-25",
   "server": {
-    "name": "copper-demo",
+    "name": "build-demo",
     "version": "1.0.0"
   },
   "instructions": null,
@@ -479,8 +480,8 @@
   },
   "analysis": {
     "issues": [],
-    "descriptionChars": 249,
-    "schemaBytes": 3229
+    "descriptionChars": 250,
+    "schemaBytes": 3238
   },
-  "durationMs": 1846
+  "durationMs": 35
 }

@@ -1,9 +1,9 @@
-name: Public copper client regression
+name: Public build client regression
 on:
   workflow_dispatch:
 permissions: {}
 concurrency:
-  group: public-copper-regression
+  group: public-build-regression
   cancel-in-progress: false
 jobs:
   clients:
@@ -58,7 +58,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          name: public-copper-${{ matrix.os }}
+          name: public-build-${{ matrix.os }}
           path: runner_ci/result.jsonl
           retention-days: 7
           if-no-files-found: warn

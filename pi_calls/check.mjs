@@ -11,7 +11,7 @@ import { promisify } from 'node:util'
 
 const cli = join(import.meta.dirname, '../pi/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js')
 const fixture = join(import.meta.dirname, '../acceptance/server.mjs')
-const suite = await readFile(join(import.meta.dirname, '../service/copper.json'))
+const suite = await readFile(join(import.meta.dirname, '../service/build.json'))
 const cases = JSON.parse(suite)
 assert.equal(cases.length, 8)
 const digest = data => createHash('sha256').update(data).digest('hex')
@@ -40,7 +40,7 @@ function provider(rows) {
         assert.equal(result.tool_call_id, 'call_' + (i - 1))
         const {tool, equals} = cases[i - 1]
         const parsed = JSON.parse(result.content)
-        assert.equal(parsed.source, 'Synthetic Copper Exchange')
+        assert.equal(parsed.source, 'Demo CI')
         assert.equal(parsed.date, '2026-12-20')
         const observed = {}
         for (const [key, expected] of Object.entries(equals)) {
@@ -77,7 +77,7 @@ function provider(rows) {
 }
 
 async function check(transport, report) {
-  const cwd = await mkdtemp(join(tmpdir(), 'pi-copper-'))
+  const cwd = await mkdtemp(join(tmpdir(), 'pi-build-'))
   const agent = join(cwd, '.pi/agent')
   const env = {
     HOME:cwd, USERPROFILE:cwd, TMP:cwd, TEMP:cwd, TMPDIR:cwd,
@@ -124,7 +124,7 @@ async function check(transport, report) {
     await writeFile(join(agent,'models.json'),JSON.stringify({providers}))
     report.stage = 'scripted-provider'
     const output = await pi('--provider','lab','--model','scripted','--mode','json','--no-session',
-      '--tools','mcp__lab__*','Read synthetic copper data.')
+      '--tools','mcp__lab__*','Read synthetic build data.')
     if (model.failure) throw model.failure
     report.stage = 'client-events'
     const events = output.split('\n').map(line => JSON.parse(line))

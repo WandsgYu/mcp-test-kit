@@ -36,7 +36,7 @@ export function authorization(env,fixture){
  const endpoint=smoke?'https://mcpservertest.com/mcp':env.CROSS_ENDPOINT
  const pages=Number(env.CROSS_PAGES)
  const limits=policy(plan,endpoint,pages)
- const expected=smoke?'126b8635246accd0395dfd39ae25f04a266c2d31e0a23ca491c1e38753f58d69':env.CROSS_DIGEST
+ const expected=smoke?'6d9e8ccc5fbb69374cdae9690f8bf1c25b4adb79ed6eaa70cd4b8b9f78c33047':env.CROSS_DIGEST
  check(limits.digest===expected&&String(limits.maxCalls)===env.CROSS_CASES&&String(pages)===env.CROSS_PAGES&&(!smoke||pages===2),'APPROVAL')
  return {plan,endpoint,smoke,run:env.GITHUB_RUN_ID,client:env.STOCK_CLIENT,...limits}
 }

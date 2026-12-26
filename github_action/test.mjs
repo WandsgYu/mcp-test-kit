@@ -55,7 +55,7 @@ function harness(t) {
     const p=cli(['--import',new URL('./'+dir.split(/[\\/]/).at(-1)+'/loopback.mjs',import.meta.url).href,'run.mjs'],{...env,...edits})
     const summary=read(env.GITHUB_STEP_SUMMARY), outputs=read(env.GITHUB_OUTPUT), requests=read(env.REQUEST_LOG)
     const text=p.stdout+p.stderr+summary+outputs
-    for (const blocked of [token,endpoint,'secretCaseId','get_price','72150','元/吨','860','value','127.0.0.1','approved.json',env.MCP_PLAN_SHA256]) assert.ok(!text.includes(blocked))
+    for (const blocked of [token,endpoint,'secretCaseId','get_duration','72150','毫秒','860','value','127.0.0.1','approved.json',env.MCP_PLAN_SHA256]) assert.ok(!text.includes(blocked))
     return {code:p.status,summary,outputs,requests}
   }
   return {execute,plan,path,env}

@@ -1,6 +1,6 @@
 # Qwen Code 0.30.9
 
-[Hosted run](https://github.com/WandsgYu/mcp-test-kit/actions/runs/50710971272) · [Field notes](https://mcpservertest.com/en/reports/qwen-code/)
+[Hosted run](https://github.com/WandsgYu/mcp-test-kit/actions/runs/50710971272)
 
 Run `node qwen_lab/verify.mjs` from the kit root. It checks 21 hosted sessions and two sets of seven local observations. Each set includes a list command, a default-permission attempt and five calls against a synthetic inventory fixture. The model endpoint is a script that asks the CLI to search for get_inventory and invoke the resulting tool. The five calls use automatic approval in a temporary, credential-free profile with fixed loopback endpoints. Keep automatic approval confined to this fixture.
 

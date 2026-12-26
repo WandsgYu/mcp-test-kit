@@ -34,5 +34,5 @@ jobs:
         with:
           plan: monitor/example/plan.json
           allowed-endpoint: ${{ env.SYNTHETIC_ENDPOINT }}
-          plan-sha256: "126b8635246accd0395dfd39ae25f04a266c2d31e0a23ca491c1e38753f58d69"
+          plan-sha256: "6d9e8ccc5fbb69374cdae9690f8bf1c25b4adb79ed6eaa70cd4b8b9f78c33047"
           auth: none

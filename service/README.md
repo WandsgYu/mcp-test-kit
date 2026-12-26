@@ -16,15 +16,15 @@
 
 ## 先跑一个样本
 
-演示需要 Node.js 22+。脚本启动仓库中的合成铜市场服务，退出时关闭服务，自动忽略已有 MCP_TOKEN。
+演示需要 Node.js 22+。脚本启动仓库中的演示构建服务，退出时关闭服务，自动忽略已有 MCP_TOKEN。
 
 ```sh
 python service/demo.py --clients codex sdk claude --out discovery-01
 python service/demo.py --clients codex sdk claude --out checks-01 \
-  --suite service/copper.json --authorize-read-only
+  --suite service/build.json --authorize-read-only
 ```
 
-macOS arm64 实测，[第一轮](evidence/discovery/report.md)每个入口读取两页、共八个工具，工具调用数为零。[第二轮](evidence/readonly/report.md)逐项核对价格、库存、发运量、到货量、搜索结果、单位、净入库和历史价格。三条链路共通过 24 个用例。
+macOS arm64 实测，[第一轮](evidence/discovery/report.md)每个入口读取两页、共八个工具，工具调用数为零。[第二轮](evidence/readonly/report.md)逐项核对耗时、排队数、完成数、提交数、搜索结果、单位、队列净增和历史耗时格。三条链路共通过 24 个用例。
 
 ## 测自己的服务
 
@@ -42,8 +42,8 @@ unset MCP_TOKEN
 
 ```json
 [
-  {"tool":"get_indicator_history","args":{"days":3},"equals":{"prices.length":3,"unit":"元/吨"}},
-  {"tool":"get_price","args":{},"contains":"铜现货价格"}
+  {"tool":"get_indicator_history","args":{"days":3},"equals":{"durations.length":3,"unit":"毫秒"}},
+  {"tool":"get_duration","args":{},"contains":"构建平均耗时"}
 ]
 ```
 

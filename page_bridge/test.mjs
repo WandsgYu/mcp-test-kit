@@ -46,7 +46,7 @@ test('flat checks keep data local and serialize concurrent calls',()=>session(as
   assert.equal(r.completed,true)
   assert.deepEqual(r.scans.map(x=>x.pages),[2,2,2,2])
   assert.equal(r.requests,13)
-  assert.doesNotMatch(JSON.stringify(r),/get_inventory|72150|127\.0\.0\.1|Copper Exchange/)
+  assert.doesNotMatch(JSON.stringify(r),/get_queued|72150|127\.0\.0\.1|Build Exchange/)
   await assert.rejects(fetch(b.url))
 }))
 test('paged delivery returns a local cursor and the exact matching values',()=>session(async(b,p)=>{
@@ -61,11 +61,11 @@ test('paged delivery returns a local cursor and the exact matching values',()=>s
 test('calls outside the reviewed scope never reach the service',()=>session(async(b,p)=>{
   assert.equal((await call(b,p.cases[1])).error.code,-32602)
   await init(b)
-  for(const c of [{tool:'get_arrival',args:{}},{tool:'get_indicator_history',args:{days:4}},{tool:'get_inventory',args:null}]){
+  for(const c of [{tool:'get_submitted',args:{}},{tool:'get_indicator_history',args:{days:4}},{tool:'get_queued',args:null}]){
     assert.equal((await call(b,c)).error.code,-32602)
   }
   assert.equal((await rpc(b,'resources/read')).error.code,-32601)
-  await rpc(b,'tools/call',{name:'get_price',arguments:{}},null)
+  await rpc(b,'tools/call',{name:'get_duration',arguments:{}},null)
   assert.equal(b.snapshot().requests,4)
   const pair=await Promise.all([1,2].map(()=>call(b,p.cases[0])))
   assert.equal(pair.filter(x=>x.result).length,1)
@@ -79,7 +79,7 @@ test('reject wrong path, browser origins and ambiguous bodies',()=>session(async
   assert.equal((await raw(b.url,'{"id":99999999999999999}')).status,400)
   assert.equal(b.snapshot().requests,4)
 }))
-async function inventory(mode,change,fn){
+async function queued(mode,change,fn){
   const info={name:'stock',version:'1.0.0'}
   let lists=0
   const server=await service(mode,{mcp(body){
@@ -99,12 +99,12 @@ async function inventory(mode,change,fn){
     try{await init(b);await fn(b,server)}finally{await b.close()}
   }finally{server.api.dispose()}
 }
-test('stop on definition drift before any tool call',()=>inventory('baseline',true,async(b,s)=>{
+test('stop on definition drift before any tool call',()=>queued('baseline',true,async(b,s)=>{
   assert.equal((await call(b,task)).error.code,-32001)
   assert.equal(s.trace.includes('tools/call'),false)
   assert.equal((await b.close()).results[0].attempted,false)
 }))
-test('an outdated text block fails even if the structured value passes',()=>inventory('staleText',false,async b=>{
+test('an outdated text block fails even if the structured value passes',()=>queued('staleText',false,async b=>{
   assert.equal(JSON.parse((await call(b,task)).result.content[0].text).verdict,'CHECK')
   const report=await b.close()
   assert.equal(report.results[0].server.code,'OK')

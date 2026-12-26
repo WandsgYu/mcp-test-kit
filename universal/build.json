@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "endpoint": "http://127.0.0.1:3001/mcp",
+  "authorizeReadOnly": true,
+  "allowedTools": ["get_duration", "get_queued", "get_completed", "get_submitted", "get_indicator_history", "search_indicator", "get_indicator_metadata", "compare_indicators"],
+  "timeoutMs": 750,
+  "budgetMs": 30000,
+  "cases": [
+    {"id":"duration","tool":"get_duration","args":{},"expect":[
+      {"path":"unit","equals":"毫秒"},
+      {"path":"value","min":70000,"max":75000},
+      {"path":"source","equals":"Demo CI"}
+    ]},
+    {"id":"queued","tool":"get_queued","args":{},"expect":[{"path":"value","equals":860},{"path":"unit","equals":"个"}]},
+    {"id":"completed","tool":"get_completed","args":{},"expect":[{"path":"value","min":1}]},
+    {"id":"submitted","tool":"get_submitted","args":{},"expect":[{"path":"value","equals":120}]},
+    {"id":"history","tool":"get_indicator_history","args":{"days":3},"expect":[
+      {"path":"durations","length":3},
+      {"path":"durations.0.date","equals":"2026-12-18"},
+      {"path":"durations.2.value","equals":72150},
+      {"path":"durations.*.value","min":71000,"max":73000}
+    ]},
+    {"id":"search","tool":"search_indicator","args":{"query":"构建"},"expect":[{"path":"matches","length":4},{"path":"matches.*.label","contains":"构建"}]},
+    {"id":"metadata","tool":"get_indicator_metadata","args":{"id":"duration"},"expect":[{"path":"unit","equals":"毫秒"}]},
+    {"id":"balance","tool":"compare_indicators","args":{},"expect":[{"path":"net","equals":25}]},
+    {"id":"not-found","tool":"search_indicator","args":{"query":"未配置项目"},"expect":[{"path":"matches","length":0}]},
+    {"id":"invalid-days","tool":"get_indicator_history","args":{"days":0},"rpcError":-32602}
+  ]
+}

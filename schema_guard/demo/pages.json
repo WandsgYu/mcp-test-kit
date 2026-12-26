@@ -2,14 +2,14 @@
   {
     "tools": [
       {
-        "name": "get_inventory",
+        "name": "get_queued",
         "outputSchema": {
           "type": "object",
           "required": ["date", "value", "unit"],
           "properties": {
             "date": {"type": "string", "format": "date"},
             "value": {"type": "number", "minimum": 0},
-            "unit": {"type": "string", "enum": ["吨"]}
+            "unit": {"type": "string", "enum": ["个"]}
           }
         }
       }
@@ -24,8 +24,8 @@
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "type": "object",
           "$defs": {"point": {"type":"object","required":["value"],"properties":{"value":{"type":"number"}}}},
-          "required": ["prices"],
-          "properties": {"prices":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/point"}}}
+          "required": ["durations"],
+          "properties": {"durations":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/point"}}}
         }
       }
     ]

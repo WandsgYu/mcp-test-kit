@@ -25,11 +25,11 @@ test('retains both pages across alternating calls and catches first-page violati
 })
 test('JSON-RPC pages and replies, missing structured output and transport errors',()=>{
   const wrap=(result,id)=>({jsonrpc:'2.0',result,id})
-  const data=[{tool:'get_inventory',result:wrap(calls[0].result,1)},
-    {tool:'get_inventory',result:{content:[{type:'text',text:'{}'}]}},
-    {tool:'get_inventory',result:{jsonrpc:'2.0',id:3,error:{code:-32602,message:'synthetic private'}}},
+  const data=[{tool:'get_queued',result:wrap(calls[0].result,1)},
+    {tool:'get_queued',result:{content:[{type:'text',text:'{}'}]}},
+    {tool:'get_queued',result:{jsonrpc:'2.0',id:3,error:{code:-32602,message:'synthetic private'}}},
     {tool:'unknown',result:{content:[]}},
-    {tool:'get_inventory',result:{content:[],structuredContent:[]}}]
+    {tool:'get_queued',result:{content:[],structuredContent:[]}}]
   const report=guard(pages.map(wrap),data)
   assert.deepEqual(report.results.map(x=>x.code),['VALID','MISSING_STRUCTURED_CONTENT','RPC_ERROR','UNKNOWN_TOOL','INVALID_STRUCTURED_CONTENT'])
 })
@@ -70,10 +70,10 @@ test('CLI single-response mode, no raw values, no overwrite and stable failure e
   t.after(()=>rmSync(dir,{recursive:true,force:true}))
   const file=join(dir,'private.json'),out=join(dir,'result')
   writeFileSync(file,JSON.stringify(calls[0].result))
-  const flags=['--catalog','demo/pages.json','--tool','get_inventory','--result',file,'--out',out]
+  const flags=['--catalog','demo/pages.json','--tool','get_queued','--result',file,'--out',out]
   const checked=cli(...flags)
   assert.equal(checked.status,0)
-  assert.doesNotMatch(checked.stdout+checked.stderr,/get_inventory|860|private|元|value/)
+  assert.doesNotMatch(checked.stdout+checked.stderr,/get_queued|860|private|元|value/)
   assert.equal(cli(...flags).status,2)
   assert.equal(cli('--demo','--json').status,1)
   assert.equal(cli('--catalog','demo/pages.json','--tool','unknown','--result',file).status,3)
@@ -82,23 +82,23 @@ test('CLI single-response mode, no raw values, no overwrite and stable failure e
   assert.doesNotMatch(failed.stderr,/private-example/)
 })
 
-test('actual local copper stdio pages expose the same inventory type mismatch after page two',()=>{
+test('actual local build stdio pages expose the same queued type mismatch after page two',()=>{
   const rpc=(id,method,params)=>JSON.stringify({jsonrpc:'2.0',id,method,params})
   const lines=[
     rpc(1,'initialize',{protocolVersion:'2025-11-25',capabilities:{},clientInfo:{name:'schema-guard-test',version:'1'}}),
     rpc(undefined,'notifications/initialized'),
     rpc(2,'tools/list',{}),rpc(3,'tools/list',{cursor:'second'}),
-    rpc(4,'tools/call',{name:'get_inventory',arguments:{}}),
+    rpc(4,'tools/call',{name:'get_queued',arguments:{}}),
     rpc(5,'tools/call',{name:'get_indicator_history',arguments:{days:3}}),
-    rpc(6,'tools/call',{name:'get_shipment',arguments:{}})
+    rpc(6,'tools/call',{name:'get_completed',arguments:{}})
   ]
   for(const faulty of [false,true]) {
     const server=spawnSync(process.execPath,['../acceptance/server.mjs',...(faulty?['--faulty']:[])],{
       cwd,env:{},input:lines.join('\n')+'\n',encoding:'utf8',timeout:5000
     })
     assert.equal(server.status,0)
-    const [,one,two,inventory,history,shipment]=server.stdout.trim().split('\n').map(x=>JSON.parse(x))
-    const result=guard([one,two],[{tool:'get_inventory',result:inventory},{tool:'get_indicator_history',result:history},{tool:'get_shipment',result:shipment}])
+    const [,one,two,queued,history,completed]=server.stdout.trim().split('\n').map(x=>JSON.parse(x))
+    const result=guard([one,two],[{tool:'get_queued',result:queued},{tool:'get_indicator_history',result:history},{tool:'get_completed',result:completed}])
     assert.equal(result.tools,8)
     assert.equal(result.pageCount,2)
     assert.deepEqual(result.results.map(x=>x.code),faulty?['SCHEMA_MISMATCH','VALID','TOOL_ERROR']:['VALID','VALID','VALID'])

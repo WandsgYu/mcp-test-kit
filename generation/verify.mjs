@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto'
 import { server, init, discover, prompt, materialize } from './generate.mjs'
 
 const sha256 = data => createHash('sha256').update(data).digest('hex')
-const dir = process.argv[2] || 'generation/copper'
+const dir = process.argv[2] || 'generation/build'
 const text = name => readFileSync(join(dir,name+'.json'),'utf8')
 const load = name => JSON.parse(text(name))
 const origin = load('origin')
@@ -15,7 +15,8 @@ assert.equal(origin.catalog_sha256,sha256(text('catalog')))
 assert.equal(origin.fixture_sha256,sha256(readFileSync(new URL('../acceptance/server.mjs',import.meta.url))))
 assert.equal(origin.response_sha256,sha256(text('response')))
 assert.equal(origin.prompt_sha256,sha256(prompt(catalog,origin.count)))
-assert(origin.model && origin.auth==='ChatGPT')
+if (origin.provider==='deterministic-fixture') assert.equal(origin.model,null)
+else assert(origin.model && origin.auth==='ChatGPT')
 assert(Date.parse(origin.finished)>=Date.parse(origin.started))
 const cases = load('cases')
 if (!process.argv.includes('--edited')) assert.deepEqual(cases,materialize(load('response')))

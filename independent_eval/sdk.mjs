@@ -17,7 +17,7 @@ const server=file('../acceptance/server.mjs')
 const planFile=file('../monitor/example/plan.json')
 const plan=JSON.parse(readFileSync(planFile,'utf8'))
 const sha=path=>createHash('sha256').update(readFileSync(path)).digest('hex')
-const info={name:'independent-copper-evaluation',version:'1.0.0'}
+const info={name:'independent-build-evaluation',version:'1.0.0'}
 const options={timeout:5000}
 const json=path=>JSON.parse(readFileSync(file(path),'utf8'))
 
@@ -146,20 +146,20 @@ async function clientRun(transport,faulty) {
       }
     }
     collect(page1)
-    await invoke('get_inventory',{},'after_page_1')
+    await invoke('get_queued',{},'after_page_1')
     const page2=await client.listTools({cursor:page1.nextCursor},options)
     assert.equal(page2.nextCursor,undefined)
     collect(page2)
     assert.equal(schemas.size,8)
     // Use exactly the three recorded synthetic cases. Never use plan.endpoint.
-    assert.deepEqual(plan.cases.map(c=>[c.tool,c.args]),[['get_price',{}],['get_inventory',{}],['get_indicator_history',{days:3}]])
+    assert.deepEqual(plan.cases.map(c=>[c.tool,c.args]),[['get_duration',{}],['get_queued',{}],['get_indicator_history',{days:3}]])
     for(const c of plan.cases)await invoke(c.tool,c.args,c.id,c.expect)
-    await invoke('get_shipment',{},'execution_error')
-    for(const days of [1,7,0,8])await invoke('get_indicator_history',{days},'days_'+days,[{path:'prices',length:days}])
+    await invoke('get_completed',{},'execution_error')
+    for(const days of [1,7,0,8])await invoke('get_indicator_history',{days},'days_'+days,[{path:'durations',length:days}])
     const relisted=await client.listTools({},options)
     assert.deepEqual(relisted.tools.map(t=>t.name),pages[0])
-    await invoke('get_inventory',{},'after_page_1_again')
-    await invoke('get_shipment',{},'execution_error_page_1')
+    await invoke('get_queued',{},'after_page_1_again')
+    await invoke('get_completed',{},'execution_error_page_1')
     const ping=await client.ping(options)
     assert.deepEqual(ping,{})
     return {

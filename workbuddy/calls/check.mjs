@@ -19,7 +19,7 @@ if (!mac) {
 }
 const run = promisify(execFile)
 const source = await readFile(join(import.meta.dirname,'../../acceptance/server.mjs'),'utf8')
-const suite = await readFile(join(import.meta.dirname,'../../service/copper.json'))
+const suite = await readFile(join(import.meta.dirname,'../../service/build.json'))
 const cases = JSON.parse(suite)
 assert.equal(cases.length,8)
 const digest = data => createHash('sha256').update(data).digest('hex')
@@ -80,7 +80,7 @@ function localModel(report) {
         const result = results.at(-1)
         assert.equal(result.tool_call_id,'call_'+(i-1))
         const data = JSON.parse(JSON.parse(result.content)[0].text)
-        assert.equal(data.source,'Synthetic Copper Exchange')
+        assert.equal(data.source,'Demo CI')
         const observed={}
         for (const [key,expected] of Object.entries(equals)) {
           observed[key] = key.split('.').reduce((o,k)=>o[k],data)
@@ -172,7 +172,7 @@ async function check(root,report) {
     const output = await cb('--model','lab-local','--output-format','json','--no-session-persistence',
       '--strict-mcp-config','--mcp-config',JSON.stringify({mcpServers:{lab}}),
       '--tools','WaitForMcpServers,NoDefer(mcp__lab__*)','--allowedTools','mcp__lab',
-      '--permission-mode','dontAsk','--max-turns','10','-p','Read synthetic copper data.')
+      '--permission-mode','dontAsk','--max-turns','10','-p','Read synthetic build data.')
     if (provider.failure) throw provider.failure
     report.stage = 'client-result'
     const final = JSON.parse(output).at(-1)

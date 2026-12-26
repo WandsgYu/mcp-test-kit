@@ -11,10 +11,10 @@ test('render browser and CLI records with no remote assets or active script',()=
    const s=html(r,{en:true})
    assert.match(s,/Content-Security-Policy/)
    assert.doesNotMatch(s,/not-a-public-field|https?:|<script|\sonclick=/)
-   assert.match(s,/get_price/)
+   assert.match(s,/get_duration/)
    const hidden=html(r,{anonymous:true})
    assert.ok(!hidden.includes(r.planHash)&&!hidden.includes(r.runId))
-   assert.doesNotMatch(hidden,/get_price|\.value|inventory/)
+   assert.doesNotMatch(hidden,/get_duration|\.value|queued/)
  }
 })
 test('offline repair brief maps failures to the case and step',()=>{
@@ -39,6 +39,6 @@ test('matched retest reports preserve changes and remove unrecognized codes in a
  const page=html(r,{before,anonymous:true,en:true})
  assert.match(page,/PASS → FAIL/)
  assert.match(page,/Regressed<strong>5/)
- assert.doesNotMatch(page,/CLIENT_CODE_SECRET|get_price/)
+ assert.doesNotMatch(page,/CLIENT_CODE_SECRET|get_duration/)
  assert.throws(()=>html(before,{before:r}),/ORDER/)
 })

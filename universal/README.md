@@ -9,12 +9,12 @@ node universal/demo.mjs
 node --test universal/runner.test.mjs
 ```
 
-演示使用合成铜市场，自动选择空闲回环端口并依次启动正常、故障、恢复三个服务进程。每轮使用同一计划和地址。查看 `universal/runs/<批次>/faulty/Fix.md` 可定位价格单位、库存类型、工具异常、超时和历史数据缺失。恢复轮以故障轮为基线。
+演示使用演示构建，自动选择空闲回环端口并依次启动正常、故障、恢复三个服务进程。每轮使用同一计划和地址。查看 `universal/runs/<批次>/faulty/Fix.md` 可定位耗时单位、排队数类型、工具异常、超时和历史数据缺失。恢复轮以故障轮为基线。
 
 ## 接入自己的服务
 
-1. 确认测试租户、地址和只读权限。用 `node engine/cli.mjs inspect --out inventory https://example.org/mcp` 读取工具目录，核对输入、输出和实际业务行为。
-2. 在私有目录准备计划，参考 [copper.json](copper.json)。亲自确认所列工具和参数只会读取数据后，将 `authorizeReadOnly` 设为 `true`。运行器拒绝常见写入动词、服务显式声明可写或具有破坏性的工具。工具名称与注解无法证明服务的实际行为，应使用权限受限的测试凭证。
+1. 确认测试租户、地址和只读权限。用 `node engine/cli.mjs inspect --out queued https://example.org/mcp` 读取工具目录，核对输入、输出和实际业务行为。
+2. 在私有目录准备计划，参考 [build.json](build.json)。亲自确认所列工具和参数只会读取数据后，将 `authorizeReadOnly` 设为 `true`。运行器拒绝常见写入动词、服务显式声明可写或具有破坏性的工具。工具名称与注解无法证明服务的实际行为，应使用权限受限的测试凭证。
 3. 使用短期凭证运行。公开服务省略 `--token-env MCP_TOKEN`。保留原计划，更新服务后按相同授权范围复测。
 
 ```sh
@@ -37,20 +37,20 @@ node universal/run.mjs private/plan.json --token-env MCP_TOKEN --out second --ba
   "version": 1,
   "endpoint": "https://example.org/mcp",
   "authorizeReadOnly": true,
-  "allowedTools": ["get_price"],
+  "allowedTools": ["get_duration"],
   "timeoutMs": 5000,
   "budgetMs": 30000,
   "cases": [
     {
-      "id": "copper",
-      "tool": "get_price",
+      "id": "build",
+      "tool": "get_duration",
       "args": {"symbol": "CU"},
       "expect": [
-        {"path": "unit", "equals": "元/吨"},
+        {"path": "unit", "equals": "毫秒"},
         {"path": "value", "min": 50000, "max": 90000},
-        {"path": "prices", "length": 7},
-        {"path": "prices.0.date", "type": "string"},
-        {"path": "prices.*.value", "min": 1}
+        {"path": "durations", "length": 7},
+        {"path": "durations.0.date", "type": "string"},
+        {"path": "durations.*.value", "min": 1}
       ]
     }
   ]

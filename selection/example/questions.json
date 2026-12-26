@@ -1,19 +1,19 @@
 {
   "format": "mcp-selection/1",
-  "planHash": "126b8635246accd0395dfd39ae25f04a266c2d31e0a23ca491c1e38753f58d69",
-  "catalogHash": "1187eaf8c0a45d3ebabc69d74b6231aee5f181103db70d45c46eff8dfd956105",
+  "planHash": "6d9e8ccc5fbb69374cdae9690f8bf1c25b4adb79ed6eaa70cd4b8b9f78c33047",
+  "catalogHash": "1e187e966c55998fcab3968a12150b06e5276b28fa75e67e8c90437005d61b2e",
   "questions": [
     {
       "id": "C01",
-      "text": "最新铜价每吨多少元？"
+      "text": "最新构建平均耗时是多少毫秒？"
     },
     {
       "id": "C02",
-      "text": "今日铜库存有多少吨？"
+      "text": "今日构建排队数有多少个？"
     },
     {
       "id": "C03",
-      "text": "按日期列出最近三天的铜价。"
+      "text": "按日期列出最近三天的构建平均耗时。"
     }
   ]
 }

@@ -51,7 +51,7 @@ The suite uses loopback servers and subprocesses. Protocol references include th
 
 ## Capture and compare releases
 
-Capture each catalog on the same machine and with the same authorization scope. The commands below run against the included synthetic copper market. Choose unused file prefixes.
+Capture each catalog on the same machine and with the same authorization scope. The commands below run against the included build metrics. Choose unused file prefixes.
 
 ```sh
 node engine/cli.mjs inspect --out base -- node acceptance/server.mjs

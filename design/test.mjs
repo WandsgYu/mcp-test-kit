@@ -20,10 +20,10 @@ function hashTool(t) {
   t.definitionHash=fingerprint(raw)
 }
 function review() {
-  const r=select(doc,['C015'])
+  const r=select(doc,['C005'])
   r.authorizeReadOnly=true
   r.endpoint='https://example.invalid/mcp'
-  r.allowedTools=['get_price']
+  r.allowedTools=['get_duration']
   r.selected[0].expectedSource='independent secret source'
   r.selected[0].expect=[{path:'value',equals:72150}]
   return r
@@ -36,17 +36,17 @@ test('deterministic catalog and draft do not grant execution authority',()=>{
   assert.deepEqual(draft(next),doc)
   assert.equal(doc.cases.length,22)
   assert.ok(doc.cases.every(c=>c.arguments===null && c.assertions===null))
-  assert.match(overview(doc),/C015/)
+  assert.match(overview(doc),/C005/)
   assert.throws(()=>validate(doc))
-  assert.throws(()=>validate(select(doc,['C015'])))
-  assert.throws(()=>compile(snap,doc,select(doc,['C015'])),/APPROVAL_REQUIRED/)
-  assert.throws(()=>select(doc,['C015','C015']))
+  assert.throws(()=>validate(select(doc,['C005'])))
+  assert.throws(()=>compile(snap,doc,select(doc,['C005'])),/APPROVAL_REQUIRED/)
+  assert.throws(()=>select(doc,['C005','C005']))
 })
 test('requires independent business expectations and exact allowlist',()=>{
   for (const edit of [
     r=>r.authorizeReadOnly=false,
-    r=>r.allowedTools.push('get_inventory'),
-    r=>r.selected[0].tool='get_inventory',
+    r=>r.allowedTools.push('get_queued'),
+    r=>r.selected[0].tool='get_queued',
     r=>r.selected[0].expectedSource='',
     r=>r.selected[0].expect=[],
     r=>r.selected[0].expect=[{path:'value',type:'number'}],
@@ -96,12 +96,12 @@ test('denies write hints and omits raw server prose, input defaults and independ
 test('boundary focus and array size are enforced by compiler',()=>{
   const r=review()
   r.allowedTools=['get_indicator_history']
-  Object.assign(r.selected[0],{tool:r.allowedTools[0],id:'C006',args:{days:2}})
+  Object.assign(r.selected[0],{tool:r.allowedTools[0],id:'C008',args:{days:2}})
   assert.throws(()=>compile(snap,doc,r),/LOWER_BOUND/)
   r.selected[0].args.days=1
-  r.selected[0].expect=[{path:'prices.0.value',equals:72150}]
+  r.selected[0].expect=[{path:'durations.0.value',equals:72150}]
   assert.doesNotThrow(()=>compile(snap,doc,r))
-  r.selected[0].id='C008'
+  r.selected[0].id='C010'
   assert.throws(()=>compile(snap,doc,r),/ARRAY_LENGTH/)
 })
 test('real CLI inspect → draft → manual fixture approval → compile → loopback HTTP runner',async t=>{
@@ -120,14 +120,14 @@ test('real CLI inspect → draft → manual fixture approval → compile → loo
   const target=join(dir,'compiled'),results=join(dir,'results')
   run(0,'../engine/cli.mjs','inspect','--out',prefix,endpoint)
   run(0,'cli.mjs','draft',snapshot,out)
-  run(0,'cli.mjs','select',draftFile,file,'C008','C015')
+  run(0,'cli.mjs','select',draftFile,file,'C010','C005')
   const compileArgs=['cli.mjs','compile',snapshot,draftFile,file,target]
   run(2,...compileArgs)
   run(2,'../universal/run.mjs',file,'--out',results)
   const approved=await read(file)
-  Object.assign(approved,{authorizeReadOnly:true,endpoint,allowedTools:['get_price','get_indicator_history']})
-  Object.assign(approved.selected[0],{args:{days:3},expectedSource:'synthetic quote sheet',expect:[{path:'prices',length:3}]})
-  Object.assign(approved.selected[1],{expectedSource:'synthetic quote sheet',expect:[{path:'value',equals:72150},{path:'unit',equals:'元/吨'}]})
+  Object.assign(approved,{authorizeReadOnly:true,endpoint,allowedTools:['get_duration','get_indicator_history']})
+  Object.assign(approved.selected[0],{args:{days:3},expectedSource:'build baseline',expect:[{path:'durations',length:3}]})
+  Object.assign(approved.selected[1],{expectedSource:'build baseline',expect:[{path:'value',equals:72150},{path:'unit',equals:'毫秒'}]})
   await writeFile(file,JSON.stringify(approved))
   run(0,...compileArgs)
   run(2,...compileArgs)

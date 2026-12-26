@@ -1,5 +1,5 @@
 {
   "at": "2026-12-20T16:00:00+08:00",
-  "price": 72.15, "unit": "CNY/kg",
+  "duration": 72.15, "unit": "s",
   "stock": 860, "shipped": 95, "incoming": 120, "net": 25
 }

@@ -1,0 +1,11 @@
+{
+  "provider": "deterministic-fixture",
+  "model": null,
+  "count": 24,
+  "started": "2026-12-26T15:25:28.579Z",
+  "finished": "2026-12-26T15:25:28.579Z",
+  "catalog_sha256": "c5b49cd2e8d2f53cd2a3808f5554bdf44968d1fc18c3741747489aad63e6ef81",
+  "response_sha256": "41145ad8d8437a3b4262398cf8535e50b81bd261711dfe4d2e6c095c403a879b",
+  "fixture_sha256": "b0ef16b44391fcfeb8c6d25a3ba20e7c32c1c16b9cdb93cd0472e9daee766221",
+  "prompt_sha256": "604d4de55eb2bc8ce3ddb56f99d650225e1f787caf1ea2643b752b3459dc2636"
+}

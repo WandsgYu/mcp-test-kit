@@ -4,12 +4,12 @@ import { setTimeout as sleep } from 'node:timers/promises'
 
 const faulty = process.argv.includes('--faulty')
 const date = '2026-12-20'
-const source = 'Synthetic Copper Exchange'
+const source = 'Demo CI'
 const catalog = [
-  { id: 'price', label: '铜现货价格', unit: '元/吨', value: 72150 },
-  { id: 'inventory', label: '铜库存', unit: '吨', value: 860 },
-  { id: 'shipment', label: '铜发运量', unit: '吨', value: 95 },
-  { id: 'arrival', label: '铜到货量', unit: '吨', value: 120 }
+  { id: 'duration', label: '构建平均耗时', unit: '毫秒', value: 72150 },
+  { id: 'queued', label: '构建排队数', unit: '个', value: 860 },
+  { id: 'completed', label: '构建完成数', unit: '个', value: 95 },
+  { id: 'submitted', label: '构建提交数', unit: '个', value: 120 }
 ]
 const object = properties => ({ type: 'object', properties, required: Object.keys(properties), additionalProperties: false })
 const string = { type: 'string' }
@@ -27,38 +27,38 @@ function tool(name, description, args, output, execute) {
   registry.set(name, { definition, execute })
 }
 for (const row of catalog) {
-  tool('get_' + row.id, '查询合成市场最新' + row.label + '，返回日期、来源、数值和单位（' + row.unit + '）。', {}, point, async () => {
+  tool('get_' + row.id, '查询演示项目最新' + row.label + '，返回日期、来源、数值和单位（' + row.unit + '）。', {}, point, async () => {
     if (!faulty) return row
     switch (row.id) {
-      case 'price': return { ...row, unit: '元/千克' }
-      case 'inventory': return { ...row, value: String(row.value) }
-      case 'shipment': throw new Error('Shipment snapshot unavailable')
-      case 'arrival': await sleep(1800); return row
+      case 'duration': return { ...row, unit: '秒' }
+      case 'queued': return { ...row, value: String(row.value) }
+      case 'completed': throw new Error('Completed snapshot unavailable')
+      case 'submitted': await sleep(1800); return row
     }
   })
 }
-tool('search_indicator', '按中文名称或英文标识搜索合成铜市场指标，返回匹配条目及其最新读数。',
+tool('search_indicator', '按中文名称或英文标识搜索演示构建指标，返回匹配条目及其最新读数。',
   { query: { type: 'string', minLength: 1, description: '中文关键词或英文指标 ID' } },
   { matches: array(object(point)) },
   ({ query }) => ({ matches: catalog.filter(row => row.label.includes(query) || row.id.includes(query)) }))
-tool('get_indicator_metadata', faulty ? '查数据' : '根据标识读取合成铜市场指标名称、计量单位和数据来源。',
+tool('get_indicator_metadata', faulty ? '查数据' : '根据标识读取演示构建指标名称、计量单位和数据来源。',
   { id: { type: 'string', enum: catalog.map(row => row.id), description: 'search_indicator 返回的指标 ID' } },
   fields, ({ id }) => {
     const { label, unit } = catalog.find(row => row.id === id)
     return { id, label, unit }
   })
-tool('compare_indicators', '计算合成铜市场最新净入库量，返回当日到货减发运的差值及单位。', {},
-  { net: number, unit: string }, () => ({ net: catalog[3].value - catalog[2].value, unit: '吨' }))
-tool('get_indicator_history', '查询合成铜现货近 1 至 7 日的价格，返回按日期升序排列的每日价格和单位。',
+tool('compare_indicators', '计算演示构建最新队列净变化，返回当日提交减完成的差值及单位。', {},
+  { net: number, unit: string }, () => ({ net: catalog[3].value - catalog[2].value, unit: '个' }))
+tool('get_indicator_history', '查询构建任务近 1 至 7 日的耗时，返回按日期升序排列的每日耗时和单位。',
   { days: { type: 'integer', minimum: 1, maximum: 7, description: '包含最新一天的日历天数' } },
-  { prices: array(object({ date: string, value: number })), unit: string },
+  { durations: array(object({ date: string, value: number })), unit: string },
   ({ days }) => {
-    const prices = Array.from({ length: days }, (_, i) => {
+    const durations = Array.from({ length: days }, (_, i) => {
       const offset = days - i - 1
       return { date: '2026-12-' + (20 - offset), value: 72150 - offset * 75 }
     })
-    if (faulty) prices.shift()
-    return { prices, unit: '元/吨' }
+    if (faulty) durations.shift()
+    return { durations, unit: '毫秒' }
   })
 
 function valid(args, schema) {
@@ -79,7 +79,7 @@ async function reply(msg) {
   if (id === undefined) return
   if (method === 'initialize') return result({
     protocolVersion: ['2025-11-25','2025-06-18'].includes(params?.protocolVersion) ? params.protocolVersion : '2025-11-25',
-    serverInfo: { name: 'copper-demo', version: faulty ? '1.0.0-faulty' : '1.0.0' },
+    serverInfo: { name: 'build-demo', version: faulty ? '1.0.0-faulty' : '1.0.0' },
     capabilities: { tools: {} }
   })
   if (method === 'ping') return result({})
@@ -95,9 +95,9 @@ async function reply(msg) {
   try {
     const structuredContent = { date, source, ...await item.execute(params.arguments) }
     // Test-only mismatch for clients that rely on the text representation.
-    const textValue = process.argv.includes('--text-drift') && params.name === 'get_inventory'
+    const textValue = process.argv.includes('--text-drift') && params.name === 'get_queued'
       ? { ...structuredContent, value: String(structuredContent.value) } : structuredContent
-    const objectValue = process.argv.includes('--structured-drift') && params.name === 'get_inventory'
+    const objectValue = process.argv.includes('--structured-drift') && params.name === 'get_queued'
       ? { ...structuredContent, value: String(structuredContent.value) } : structuredContent
     return result({ structuredContent:objectValue, content: [{ type: 'text', text: JSON.stringify(textValue) }] })
   } catch (e) {

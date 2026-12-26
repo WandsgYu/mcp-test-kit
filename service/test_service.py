@@ -13,7 +13,7 @@ from clients import evaluate
 from gateway import State, endpoint, listening, packet
 
 HERE = Path(__file__).resolve().parent
-SUITE = json.loads((HERE / "copper.json").read_text(encoding="utf8"))
+SUITE = json.loads((HERE / "build.json").read_text(encoding="utf8"))
 TOKEN = "TEST_TOKEN_NEVER_INCLUDE_IN_REPORT"
 SECRET = "CONFIDENTIAL_FIXTURE"
 
@@ -43,7 +43,7 @@ class LocalMCP(BaseHTTPRequestHandler):
             response = {
                 "tools": [
                     {
-                        "name": "get_price",
+                        "name": "get_duration",
                         "description": SECRET,
                         "inputSchema": {"type": "object"},
                         "annotations": {"readOnlyHint": True},
@@ -78,7 +78,7 @@ class Service(unittest.TestCase):
         state = State("http://127.0.0.1/mcp", None, SUITE)
         call = {
             "method": "tools/call",
-            "params": {"name": "get_price", "arguments": {}},
+            "params": {"name": "get_duration", "arguments": {}},
         }
         for hints in [
             {},
@@ -88,16 +88,16 @@ class Service(unittest.TestCase):
             state.tools.clear()
             state.observe(
                 "tools/list",
-                {"result": {"tools": [{"name": "get_price", "annotations": hints}]}},
+                {"result": {"tools": [{"name": "get_duration", "annotations": hints}]}},
             )
             with self.assertRaises(PermissionError):
                 state.authorize(call)
-        state.tools["get_price"] = True
+        state.tools["get_duration"] = True
         with self.assertRaises(PermissionError):
             state.authorize(
                 {
                     "method": "tools/call",
-                    "params": {"name": "get_price", "arguments": {"extra": True}},
+                    "params": {"name": "get_duration", "arguments": {"extra": True}},
                 }
             )
         state.authorize(call)
@@ -114,11 +114,11 @@ class Service(unittest.TestCase):
         evaluate(
             report,
             SUITE[0],
-            {"content": [], "structuredContent": {"value": "72150", "unit": "元/吨"}},
+            {"content": [], "structuredContent": {"value": "72150", "unit": "毫秒"}},
         )
         self.assertFalse(report["checks"][0]["passed"])
         with self.assertRaises(ValueError):
-            validate([{"tool": "get_price", "args": {}}])
+            validate([{"tool": "get_duration", "args": {}}])
 
     def test_token_and_privacy(self):
         events = []
@@ -135,7 +135,7 @@ class Service(unittest.TestCase):
             ]
             env = {**os.environ, "MCP_TOKEN": TOKEN}
             blocked = subprocess.run(
-                command + ["--suite", str(HERE / "copper.json")],
+                command + ["--suite", str(HERE / "build.json")],
                 env=env,
                 capture_output=True,
             )

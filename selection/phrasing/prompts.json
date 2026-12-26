@@ -1,10 +1,42 @@
 {
-  "cn": ["铜现货现在什么价？","仓里还剩多少吨铜？","过去三天每天的铜价分别是多少？"],
-  "en": ["What's the latest spot price of copper?","How many tonnes of copper do we have in stock?","Give me the daily copper spot prices for the last three days."],
-  "short": ["铜价","铜库存","近3日铜价"],
-  "unit": ["买一吨现货铜现在要多少钱？","现有铜存量是多少吨？","列出最近三天每吨铜的现货报价。"],
-  "trade": ["请报一下今天铜的现货盘面。","铜还有多少现货在库？","我想看最近三个交易日的现货铜价走势。"],
-  "upper": ["LATEST COPPER PRICE","COPPER INVENTORY","COPPER SPOT PRICE LAST 3 DAYS"],
-  "mix": ["铜的 spot price 现在多少？","现在铜 stock 是多少吨？","给我一个铜价的 3-day history。"],
-  "negative": ["只看最新铜价，不看库存。","只要铜库存，不要今天的到货量。","别只给我今天的价格，把最近三天的铜价都给我。"]
+  "cn": [
+    "最新构建平均耗时是多少？",
+    "当前有几个构建任务在排队？",
+    "过去三天的构建平均耗时分别是多少？"
+  ],
+  "en": [
+    "What is the latest mean build duration?",
+    "How many builds are queued?",
+    "List daily mean build durations for the last three days."
+  ],
+  "short": [
+    "构建耗时",
+    "构建排队数",
+    "近三日构建耗时"
+  ],
+  "unit": [
+    "一次构建平均要多少毫秒？",
+    "排队的构建任务有多少个？",
+    "用毫秒列出最近三天的每日构建耗时。"
+  ],
+  "trade": [
+    "今天平均构建多久？",
+    "还有多少构建在等待执行？",
+    "给我近三天的构建耗时趋势。"
+  ],
+  "upper": [
+    "LATEST BUILD DURATION",
+    "QUEUED BUILDS",
+    "BUILD DURATION LAST 3 DAYS"
+  ],
+  "mix": [
+    "现在 build 平均耗时多少？",
+    "当前 queue 里有几个构建任务？",
+    "给我一个构建耗时的 3-day history。"
+  ],
+  "negative": [
+    "只看最新平均耗时，不看排队数。",
+    "只要排队数，不要提交数。",
+    "别只给今天的数据，列出最近三天的平均耗时。"
+  ]
 }

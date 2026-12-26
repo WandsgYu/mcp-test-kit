@@ -1,9 +1,0 @@
-{
-  "purpose": "检查第二轮首题的输出格式",
-  "model": "mlx-community/Qwen3-1.7B-4bit",
-  "requests": 1,
-  "input": 99,
-  "output": 8,
-  "status": "FORMAT",
-  "mcpCalls": 0
-}

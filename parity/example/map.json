@@ -2,16 +2,16 @@
   "checks": [
     {
       "type":"number",
-      "paths":{"web":"price","api":"quote.value","mcp":"result.structuredContent.price"},
+      "paths":{"web":"duration","api":"quote.value","mcp":"result.structuredContent.duration"},
       "units":{"web":"unit","api":"quote.currencyUnit","mcp":"result.structuredContent.unit"},
-      "factors":{"CNY/kg":1000,"CNY/t":1,"元/吨":1},
+      "factors":{"s":1000,"ms":1,"毫秒":1},
       "asOf":{"web":"at","api":"asOf","mcp":"result.structuredContent.time"},
       "maxSkewMs":3000,
       "absolute":0.01
     },
-    {"type":"number","paths":{"web":"stock","api":"inventory","mcp":"result.structuredContent.inventory"},"relative":0.01},
-    {"type":"number","paths":{"web":"shipped","api":"out","mcp":"result.structuredContent.shipment"}},
-    {"type":"number","paths":{"web":"incoming","api":"in","mcp":"result.structuredContent.arrival"}},
+    {"type":"number","paths":{"web":"stock","api":"queued","mcp":"result.structuredContent.queued"},"relative":0.01},
+    {"type":"number","paths":{"web":"shipped","api":"out","mcp":"result.structuredContent.completed"}},
+    {"type":"number","paths":{"web":"incoming","api":"in","mcp":"result.structuredContent.submitted"}},
     {
       "type":"number","paths":{"web":"net","api":"change","mcp":"result.structuredContent.net"},
       "asOf":{"web":"at","api":"asOf","mcp":"result.structuredContent.netTime"},

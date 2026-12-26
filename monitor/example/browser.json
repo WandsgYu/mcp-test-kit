@@ -1,8 +1,9 @@
 {
+  "exampleNotice": "Illustrative data adapted from an earlier scenario. Not a new client run.",
   "format": "mcp-business/1",
   "runId": "389dec01-f233-4ec0-a579-a5a91891cc7b",
   "startedAt": "2026-12-20T22:06:33.316Z",
-  "planHash": "126b8635246accd0395dfd39ae25f04a266c2d31e0a23ca491c1e38753f58d69",
+  "planHash": "6d9e8ccc5fbb69374cdae9690f8bf1c25b4adb79ed6eaa70cd4b8b9f78c33047",
   "transport": "Streamable HTTP",
   "auth": "none",
   "timeoutMs": 10000,
@@ -19,7 +20,7 @@
   "results": [
     {
       "id": "C01",
-      "tool": "get_price",
+      "tool": "get_duration",
       "step": 4,
       "ms": 149,
       "definitionHash": "222629ee267f7e3ce0e72d03708f5fc6aae6e2654a1efd6e41ab1ebac00c7f62",
@@ -35,7 +36,7 @@
     },
     {
       "id": "C02",
-      "tool": "get_inventory",
+      "tool": "get_queued",
       "step": 5,
       "ms": 149,
       "definitionHash": "05017a6046daf94d1263a2bb5c96e029b465c099693cac07c61944b2a6ad8432",
@@ -60,7 +61,7 @@
       "assertions": [
         {
           "index": 0,
-          "path": "prices",
+          "path": "durations",
           "ok": true
         }
       ]

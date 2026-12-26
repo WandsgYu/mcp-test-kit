@@ -1,6 +1,8 @@
 # 用一份计划对照五个 MCP 客户端
 
-[打开库存对照](https://mcpservertest.com/matrix/) · [四轮记录](evidence/) · [同一服务的公网执行](history/public.json)
+> 归档统计仅对应当时的实验。当前构建样本须另行运行。 Archived results predate the build demo.
+
+[四轮记录](evidence/) · [同一服务的公网执行](history/public.json)
 
 同一个库存字段，结构化结果给数字 860，文本 JSON 给字符串 "860"。Pi 和 WorkBuddy 回传未通过，Codex、Claude Code 和 Python SDK 通过。只改结构化字段时，Python SDK 在第二项抛出输出校验异常，第三项没有发出请求。先把服务端两份结果从同一对象序列化，再处理客户端差异。
 
@@ -11,7 +13,7 @@
 | 结构化库存改成字符串 | 8/15 | 13 | 59 |
 | 库存类型修复后 | 14/15 | 14 | 62 |
 
-每轮均有一项历史查询在 WorkBuddy Code CLI 2.191.3 中不可见，该客户端只读了两页目录中的第一页。[分页实验](https://mcpservertest.com/reports/workbuddy-pagination/)另测了合并目录和交换顺序。四轮使用相同的只读计划、端口和工具定义。所有业务数据来自合成服务。
+每轮均有一项历史查询在 WorkBuddy Code CLI 2.191.3 中不可见，该客户端只读了两页目录中的第一页。历史分页实验另测了合并目录和交换顺序。四轮使用相同的只读计划、端口和工具定义。所有业务数据来自合成服务。
 
 ## 复现
 
@@ -40,7 +42,7 @@ node matrix/study.mjs four-rounds
 
 ## 接入自己的只读服务
 
-从[连接测试](https://mcpservertest.com/test/)导出 v2 计划。逐项检查工具定义、入参、预期和样本使用授权。每个用例至少有一条 expect。仅使用允许交给本机客户端的测试数据。核对 URL 后独立输入地址。以下命令使用三条用例、两个客户端和两页目录。
+用 [design compile](../design/README.md) 生成 v2 计划。逐项检查工具定义、入参、预期和样本使用授权。每个用例至少有一条 expect。仅使用允许交给本机客户端的测试数据。核对 URL 后独立输入地址。以下命令使用三条用例、两个客户端和两页目录。
 
 ```sh
 umask 077

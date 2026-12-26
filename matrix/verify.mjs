@@ -5,19 +5,24 @@ import {validate} from '../universal/plan.mjs'
 import {summarize,markdown} from './summary.mjs'
 const read=file=>readFileSync(new URL(file,import.meta.url),'utf8')
 const load=name=>JSON.parse(read(name+'.json'))
-// Preserve the exact experimental fixture separately from the original generation archive.
-assert.equal(createHash('sha256').update(read('fixture.mjs')).digest('hex'),'b066ec2b328a3ae0d1a5da6042f7c42a7e96a3f8f35c39045d7dd4dbbf053a5c')
+// Pin the new build fixture separately from the archived run digests.
+assert.equal(createHash('sha256').update(read('fixture.mjs')).digest('hex'),'ea23ba9c776e1b66f722cac75d3debaa29fc6362d7d4922702cdb40f663aa14e')
 const plan=load('evidence/plan')
 const publicPlan=load('../monitor/example/plan')
 assert.deepEqual({...plan,endpoint:publicPlan.endpoint},publicPlan)
 assert.match(plan.endpoint,/^http:\/\/127\.0\.0\.1:\d+\/mcp$/)
+validate(plan)
+validate(publicPlan)
+// Plan fingerprints from 06d10f1, before the scenario changed.
+const historicalLocal='236527d6f8aade29b8e3e6223f0501d282253e969f9b69d0394f9f71242b0937'
+const historicalPublic='126b8635246accd0395dfd39ae25f04a266c2d31e0a23ca491c1e38753f58d69'
 const seen=new Set()
 let calls=0,posts=0
 for(const [name,passed] of [['normal',14],['text-drift',12],['structured-drift',8],['restored',14],['public',14]]){
   const data=load((name==='public'?'history/':'evidence/')+name)
   const {reports,selected,summary:s}=data
   assert.deepEqual(selected,['codex','claude','pi','workbuddy','sdk'])
-  assert.equal(data.planHash,validate(name==='public'?publicPlan:plan))
+  assert.equal(data.planHash,name==='public'?historicalPublic:historicalLocal)
   assert.deepEqual(reports.map(r=>r.client),selected)
   const modern=summarize(reports,selected,3)
   assert.deepEqual(modern,{channelIssues:[],...s})

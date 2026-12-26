@@ -1,10 +1,12 @@
 # Local tool pagination test · 工具分页复测
 
-[中文操作台](https://mcpservertest.com/bridge/) · [Run instructions and local comparison](https://mcpservertest.com/bridge/?en) · [Three-system run](https://github.com/WandsgYu/mcp-test-kit/actions/runs/50712416967)
+> 归档统计仅对应当时的实验。当前构建样本须另行运行。 Archived results predate the build demo.
+
+[Three-system run](https://github.com/WandsgYu/mcp-test-kit/actions/runs/50712416967)
 
 Give a desktop MCP client a temporary local Streamable HTTP URL. Run the same reviewed cases twice. In paged mode the approved tools retain their page positions, including empty pages. In flat mode all approved tools are on the first page.
 
-## 先用合成铜市场跑通
+## 先用演示构建跑通
 
 Node.js 22 或 24，在解压目录执行。准备好能接入本机 HTTP 的客户端，先移除当前终端中的 MCP_BRIDGE_TOKEN。演示使用 https://mcpservertest.com/mcp 公开合成数据，每轮最多 13 次上游 POST，60 秒内结束。
 
@@ -14,7 +16,7 @@ node page_bridge/cli.mjs start monitor/example/plan.json --pages 2 --layout page
 
 核对地址、参数和额度，输入终端显示的 8 位字符。复制临时 URL，在客户端选择 Streamable HTTP，服务名可以用 lab。用新会话发送下面这段测试指令。
 
-> 按顺序各调用一次 get_price 和 get_inventory，参数均为空对象。再调用一次 get_indicator_history，参数为 {"days":3}。逐项报告工具返回的 verdict。没有对应工具就写未调用。
+> 按顺序各调用一次 get_duration 和 get_queued，参数均为空对象。再调用一次 get_indicator_history，参数为 {"days":3}。逐项报告工具返回的 verdict。没有对应工具就写未调用。
 
 按 Ctrl+C 结束适配器，保留 paged.json。运行第二轮，替换为新的临时 URL，重新打开会话，发送同一段指令。
 
@@ -26,7 +28,7 @@ node page_bridge/cli.mjs start monitor/example/plan.json --pages 2 --layout flat
 
 ## Test your own service
 
-1. Use the [test console](https://mcpservertest.com/test/?en) to make a v2 read-only plan. Review the destination, arguments and expectations in the file. Save a copy as plan.json. Use a trusted synthetic tenant with a read-only account.
+1. Use [design compile](../design/README.md) to make a v2 read-only plan. Review the destination, arguments and expectations in the file. Save a copy as plan.json. Use a trusted synthetic tenant with a read-only account.
 2. Replace monitor/example/plan.json above with plan.json and set --pages to your measured upper limit. Use a new output file per run. The interactive prompt lists the exact tool arguments and destination. The bridge starts its timer after approval.
 3. In a fresh client session, set the server type to Streamable HTTP and paste the printed URL. Request the exact tools and arguments once each. Press Ctrl+C in the bridge terminal to write the report. Repeat with the other layout. Keep the client, model, prompts and plan fixed.
 4. Import the plan and both JSON reports on the comparison page. The page accepts plans exported by the console with up to three cases. It reads the files locally. For larger CLI plans use the JSON files directly.

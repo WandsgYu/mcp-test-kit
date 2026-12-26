@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
+import {fingerprint} from '../engine/probe.mjs'
 import {review} from './bridge.mjs'
 import {example} from './fixture.mjs'
 const read=f=>readFileSync(new URL(f,import.meta.url),'utf8').trim()
@@ -38,7 +39,11 @@ for(const [i,layout] of modes.entries()){
   assert.equal(a.layout,layout)
   assert.equal(a.client,'workbuddy')
   validate(a)
-  const scope=review(source,{endpoint:source.endpoint,pages:2,layout,delivery:'checks'})
+  const {approval,...scope}=review(source,{endpoint:source.endpoint,pages:2,layout,delivery:'checks'})
+  assert.equal(approval,fingerprint(scope))
+  // Compare archived approvals with the original plan fingerprint (06d10f1).
+  scope.planHash='126b8635246accd0395dfd39ae25f04a266c2d31e0a23ca491c1e38753f58d69'
+  assert.equal(r.approval,fingerprint(scope))
   for(const key of Object.keys(scope))assert.equal(r[key],scope[key])
   assert.equal(r.durationMs,a.ms)
   assert.equal(r.requests,a.posts)

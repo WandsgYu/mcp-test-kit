@@ -1,24 +1,23 @@
 {
-  "source": "Synthetic Copper Exchange",
-  "date": "2026-12-20",
-  "quote": {
+  "example": true,
+  "duration": {
     "value": 72150,
-    "unit": "元/吨"
+    "unit": "毫秒"
   },
-  "stock": {
+  "queued": {
     "value": 860,
-    "unit": "吨"
+    "unit": "个"
   },
-  "out": {
+  "completed": {
     "value": 95,
-    "unit": "吨"
+    "unit": "个"
   },
-  "in": {
+  "submitted": {
     "value": 120,
-    "unit": "吨"
+    "unit": "个"
   },
   "net": {
     "value": 25,
-    "unit": "吨"
+    "unit": "个"
   }
 }

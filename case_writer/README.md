@@ -26,26 +26,6 @@ node case_writer/cli.mjs selection/example/snapshot.json monitor/example/plan.js
 2. 限定条件是否完整，时间范围、单位和业务对象是否正确。
 3. 是否暗示了正确工具、预期结果或执行失败。若输入缺少业务含义，直接手写问题。
 
-## 真实样本
+## 本地样例
 
-2026 年 12 月 21 日，本机 mlx-community/Qwen3-1.7B-4bit 读取[合成快照](../selection/example/snapshot.json)和[三条计划](../monitor/example/plan.json)。[所选版本原始草稿](example/questions.json) 三条均通过格式、输入和绑定检查。[计量记录](example/usage.json) 显示三次请求、245 个输入和 27 个输出 tokens。复查发现前两题沿用了说明中的「查询」，建议改成「合成市场最新铜现货价格是多少？」和「合成市场最新铜库存有多少？」后再做用户口吻测试。保留原稿便于复核。
-
-| 试验 | 有效草稿 | 输入 / 输出 tokens |
-| --- | --- | --- |
-| [首次提示](trials/first/usage.json) | 2/3 | 381 / 27 |
-| [要求特定句尾](trials/second/usage.json) | 0/3 | 299 / 24 |
-| [第二轮首题格式复查](trials/diagnostic.json) | 0/1 | 99 / 8 |
-| [简化指令与时间条件](example/usage.json) | 3/3 | 245 / 27 |
-| [加强口语要求](trials/fourth/usage.json) | 2/3 | 239 / 29 |
-
-四轮起草与一次诊断共 13 个本机请求，1263 个输入、115 个输出 tokens，MCP 调用 0 次。保留简化指令版本。三题结果是开发过程中选取的样本，不能估算新目录的通过率。
-
-## 离线回归
-
-```sh
-node --test case_writer/test.mjs
-```
-
-测试使用内存替身和已保存的合成快照，不启动模型服务。覆盖授权、端口、计划与目录绑定、提交内容、错误中止、名称与答案排除、输出兼容性。
-
-审核合成示例后，使用原稿进行单次工具选择。三题分别提议最新价格、库存、近三天历史，工具和输入均与计划匹配。共发出 3 次本机模型请求，输入 2310 个 tokens，输出 47 个 tokens，未执行工具。[逐题结果](example/selection.md) · [原始计量](example/selection.json)
+[三条问题](example/questions.json)对应平均构建耗时、排队任务数和最近三天的耗时历史。执行 `node --test case_writer/test.mjs` 可用固定响应测试格式、题目绑定和错误处理。真实模型表现需另行验证。

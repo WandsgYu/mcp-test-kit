@@ -9,8 +9,8 @@
 ```sh
 node catalog_review/cli.mjs --demo
 node catalog_review/cli.mjs --demo --lang en
-node engine/cli.mjs inspect --out copper-snapshot -- node acceptance/server.mjs
-node catalog_review/cli.mjs copper-snapshot.json --out copper-review
+node engine/cli.mjs inspect --out build-snapshot -- node acceptance/server.mjs
+node catalog_review/cli.mjs build-snapshot.json --out build-review
 ```
 
 - 位置参数接受一份成功的 `mcp-inspect/1` JSON。`--demo` 读取手工构造的 [三工具案例](demo.json)。
@@ -49,4 +49,4 @@ node catalog_review/cli.mjs copper-snapshot.json --out copper-review
 node --test catalog_review/test.mjs
 ```
 
-测试含两次真实 stdio 快照采集，分别启动正常版和故障版合成铜指标服务。每版 8 个工具，比较 28 对，均应识别搜索至元数据查询的标识传递。故障版 T06 触发描述过短。其余测试覆盖中英文词组、脱敏、边界、CLI 输出与样例可复现性。
+测试含两次真实 stdio 快照采集，分别启动正常版和故障版合成构建指标服务。每版 8 个工具，比较 28 对，均应识别搜索至元数据查询的标识传递。故障版 T06 触发描述过短。其余测试覆盖中英文词组、脱敏、边界、CLI 输出与样例可复现性。

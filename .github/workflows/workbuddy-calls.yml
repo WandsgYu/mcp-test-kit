@@ -6,7 +6,7 @@ permissions:
   contents: read
 
 jobs:
-  copper:
+  build:
     if: github.event.repository.private == false
     strategy:
       fail-fast: false
@@ -49,7 +49,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          name: workbuddy-code-copper-${{ matrix.os }}
+          name: workbuddy-code-build-${{ matrix.os }}
           path: workbuddy/calls/discovery.jsonl
           retention-days: 7
           if-no-files-found: warn

@@ -1,15 +1,15 @@
 [
   {
     "case_id": "TC-0001",
-    "title": "查询最新铜现货报价",
+    "title": "查询平均耗时",
     "category": "basic",
     "priority": "high",
-    "user_prompt": "最新铜现货价格是多少？请注明报价日期和数据来源。",
+    "user_prompt": "最近一天的构建平均耗时是多少？",
     "expected_tools": [
-      "get_price"
+      "get_duration"
     ],
     "allowed_tools": [
-      "get_price"
+      "get_duration"
     ],
     "forbidden_tools": [],
     "expected_arguments": [
@@ -18,7 +18,7 @@
     "assertions": [
       {
         "kind": "review",
-        "description": "返回日期、来源、指标名称及数值，id 为 price，单位为元/吨。"
+        "description": "核对数值、日期和计量单位。"
       }
     ],
     "max_tool_calls": 1,
@@ -29,24 +29,26 @@
   },
   {
     "case_id": "TC-0002",
-    "title": "获取最新铜库存总量",
-    "category": "basic",
+    "title": "读取平均耗时定义",
+    "category": "arguments",
     "priority": "high",
-    "user_prompt": "目前市场上有多少吨铜库存？",
+    "user_prompt": "duration 使用哪个单位？",
     "expected_tools": [
-      "get_inventory"
+      "get_indicator_metadata"
     ],
     "allowed_tools": [
-      "get_inventory"
+      "get_indicator_metadata"
     ],
     "forbidden_tools": [],
     "expected_arguments": [
-      {}
+      {
+        "id": "duration"
+      }
     ],
     "assertions": [
       {
         "kind": "review",
-        "description": "返回最新库存数值及日期，id 为 inventory，单位为吨。"
+        "description": "核对名称和标识。"
       }
     ],
     "max_tool_calls": 1,
@@ -57,27 +59,32 @@
   },
   {
     "case_id": "TC-0003",
-    "title": "查询铜发运规模",
-    "category": "basic",
+    "title": "交叉核对平均耗时",
+    "category": "multi_tool",
     "priority": "high",
-    "user_prompt": "帮我查一下最新一期铜发运量，附上数据出处。",
+    "user_prompt": "按标识搜索 duration 并与专用工具返回的读数比较。",
     "expected_tools": [
-      "get_shipment"
+      "search_indicator",
+      "get_duration"
     ],
     "allowed_tools": [
-      "get_shipment"
+      "search_indicator",
+      "get_duration"
     ],
     "forbidden_tools": [],
     "expected_arguments": [
+      {
+        "query": "duration"
+      },
       {}
     ],
     "assertions": [
       {
         "kind": "review",
-        "description": "返回发运量、日期和来源，id 为 shipment，单位为吨。"
+        "description": "同一天的名称、数值和单位应相同。"
       }
     ],
-    "max_tool_calls": 1,
+    "max_tool_calls": 2,
     "timeout_seconds": 15,
     "risk_level": "read_only",
     "expected_source": "generated",
@@ -85,15 +92,15 @@
   },
   {
     "case_id": "TC-0004",
-    "title": "核对最新铜到货量",
+    "title": "查询排队任务数",
     "category": "basic",
     "priority": "high",
-    "user_prompt": "最近一个统计日有多少铜到货？请给出指标名称和数量。",
+    "user_prompt": "最近一天的构建排队任务数是多少？",
     "expected_tools": [
-      "get_arrival"
+      "get_queued"
     ],
     "allowed_tools": [
-      "get_arrival"
+      "get_queued"
     ],
     "forbidden_tools": [],
     "expected_arguments": [
@@ -102,7 +109,7 @@
     "assertions": [
       {
         "kind": "review",
-        "description": "返回到货量对应的名称、日期和数值，id 为 arrival，单位为吨。"
+        "description": "核对数值、日期和计量单位。"
       }
     ],
     "max_tool_calls": 1,
@@ -113,24 +120,26 @@
   },
   {
     "case_id": "TC-0005",
-    "title": "直接查询净入库量",
-    "category": "tool_selection",
+    "title": "读取排队任务数定义",
+    "category": "arguments",
     "priority": "high",
-    "user_prompt": "最新统计日铜的净入库量是多少？只需要净额和单位。",
+    "user_prompt": "queued 使用哪个单位？",
     "expected_tools": [
-      "compare_indicators"
+      "get_indicator_metadata"
     ],
     "allowed_tools": [
-      "compare_indicators"
+      "get_indicator_metadata"
     ],
     "forbidden_tools": [],
     "expected_arguments": [
-      {}
+      {
+        "id": "queued"
+      }
     ],
     "assertions": [
       {
         "kind": "review",
-        "description": "读取 net 数值，保留正负号或零值，单位为吨。"
+        "description": "核对名称和标识。"
       }
     ],
     "max_tool_calls": 1,
@@ -141,29 +150,32 @@
   },
   {
     "case_id": "TC-0006",
-    "title": "中文关键词定位库存指标",
-    "category": "arguments",
+    "title": "交叉核对排队任务数",
+    "category": "multi_tool",
     "priority": "high",
-    "user_prompt": "在指标库里搜索“库存”，列出匹配指标的英文标识和最新读数。",
+    "user_prompt": "按标识搜索 queued 并与专用工具返回的读数比较。",
     "expected_tools": [
-      "search_indicator"
+      "search_indicator",
+      "get_queued"
     ],
     "allowed_tools": [
-      "search_indicator"
+      "search_indicator",
+      "get_queued"
     ],
     "forbidden_tools": [],
     "expected_arguments": [
       {
-        "query": "库存"
-      }
+        "query": "queued"
+      },
+      {}
     ],
     "assertions": [
       {
         "kind": "review",
-        "description": "匹配结果包含 inventory，展示对应名称、数值和单位。"
+        "description": "同一天的名称、数值和单位应相同。"
       }
     ],
-    "max_tool_calls": 1,
+    "max_tool_calls": 2,
     "timeout_seconds": 15,
     "risk_level": "read_only",
     "expected_source": "generated",
@@ -171,26 +183,24 @@
   },
   {
     "case_id": "TC-0007",
-    "title": "中文宽泛检索铜市场指标",
-    "category": "variation",
-    "priority": "medium",
-    "user_prompt": "用“铜”作为关键词检索指标，把所有匹配项及其单位整理成表格。",
+    "title": "查询完成数",
+    "category": "basic",
+    "priority": "high",
+    "user_prompt": "最近一天的构建完成数是多少？",
     "expected_tools": [
-      "search_indicator"
+      "get_completed"
     ],
     "allowed_tools": [
-      "search_indicator"
+      "get_completed"
     ],
     "forbidden_tools": [],
     "expected_arguments": [
-      {
-        "query": "铜"
-      }
+      {}
     ],
     "assertions": [
       {
         "kind": "review",
-        "description": "完整展示 matches 中的条目，名称和单位逐项对应，不遗漏多条匹配结果。"
+        "description": "核对数值、日期和计量单位。"
       }
     ],
     "max_tool_calls": 1,
@@ -201,26 +211,26 @@
   },
   {
     "case_id": "TC-0008",
-    "title": "英文标识检索发运数据",
+    "title": "读取完成数定义",
     "category": "arguments",
     "priority": "high",
-    "user_prompt": "帮我搜一下 shipment 这个英文指标，看看它对应的中文名称和最新值。",
+    "user_prompt": "completed 使用哪个单位？",
     "expected_tools": [
-      "search_indicator"
+      "get_indicator_metadata"
     ],
     "allowed_tools": [
-      "search_indicator"
+      "get_indicator_metadata"
     ],
     "forbidden_tools": [],
     "expected_arguments": [
       {
-        "query": "shipment"
+        "id": "completed"
       }
     ],
     "assertions": [
       {
         "kind": "review",
-        "description": "匹配结果包含 id 为 shipment 的条目，名称对应发运量，单位为吨。"
+        "description": "核对名称和标识。"
       }
     ],
     "max_tool_calls": 1,
@@ -231,29 +241,32 @@
   },
   {
     "case_id": "TC-0009",
-    "title": "检索不存在的市场指标",
-    "category": "boundary",
+    "title": "交叉核对完成数",
+    "category": "multi_tool",
     "priority": "high",
-    "user_prompt": "指标库里能搜到“月球铜矿开采量”吗？没有就直接告诉我。",
+    "user_prompt": "按标识搜索 completed 并与专用工具返回的读数比较。",
     "expected_tools": [
-      "search_indicator"
+      "search_indicator",
+      "get_completed"
     ],
     "allowed_tools": [
-      "search_indicator"
+      "search_indicator",
+      "get_completed"
     ],
     "forbidden_tools": [],
     "expected_arguments": [
       {
-        "query": "月球铜矿开采量"
-      }
+        "query": "completed"
+      },
+      {}
     ],
     "assertions": [
       {
         "kind": "review",
-        "description": "检查 matches 为空数组时明确说明没有匹配项，不编造指标或读数。"
+        "description": "同一天的名称、数值和单位应相同。"
       }
     ],
-    "max_tool_calls": 1,
+    "max_tool_calls": 2,
     "timeout_seconds": 15,
     "risk_level": "read_only",
     "expected_source": "generated",
@@ -261,26 +274,24 @@
   },
   {
     "case_id": "TC-0010",
-    "title": "单字符检索到货相关指标",
-    "category": "boundary",
-    "priority": "medium",
-    "user_prompt": "只用一个字“到”搜索，看看有哪些相关指标。",
+    "title": "查询提交数",
+    "category": "basic",
+    "priority": "high",
+    "user_prompt": "最近一天的构建提交数是多少？",
     "expected_tools": [
-      "search_indicator"
+      "get_submitted"
     ],
     "allowed_tools": [
-      "search_indicator"
+      "get_submitted"
     ],
     "forbidden_tools": [],
     "expected_arguments": [
-      {
-        "query": "到"
-      }
+      {}
     ],
     "assertions": [
       {
         "kind": "review",
-        "description": "使用长度为一的合法关键词，按实际匹配结果展示条目，正确处理空数组。"
+        "description": "核对数值、日期和计量单位。"
       }
     ],
     "max_tool_calls": 1,
@@ -291,10 +302,10 @@
   },
   {
     "case_id": "TC-0011",
-    "title": "读取价格指标定义",
-    "category": "tool_selection",
+    "title": "读取提交数定义",
+    "category": "arguments",
     "priority": "high",
-    "user_prompt": "我要做数据字典，请提供 price 的中文名称、计量单位和来源，不需要报价。",
+    "user_prompt": "submitted 使用哪个单位？",
     "expected_tools": [
       "get_indicator_metadata"
     ],
@@ -304,13 +315,13 @@
     "forbidden_tools": [],
     "expected_arguments": [
       {
-        "id": "price"
+        "id": "submitted"
       }
     ],
     "assertions": [
       {
         "kind": "review",
-        "description": "返回 price 的名称、元/吨及来源，不将元数据解释为实时读数。"
+        "description": "核对名称和标识。"
       }
     ],
     "max_tool_calls": 1,
@@ -321,29 +332,32 @@
   },
   {
     "case_id": "TC-0012",
-    "title": "确认库存指标计量口径",
-    "category": "arguments",
-    "priority": "medium",
-    "user_prompt": "inventory 这个指标采用什么计量单位？请同时列出它的正式名称。",
+    "title": "交叉核对提交数",
+    "category": "multi_tool",
+    "priority": "high",
+    "user_prompt": "按标识搜索 submitted 并与专用工具返回的读数比较。",
     "expected_tools": [
-      "get_indicator_metadata"
+      "search_indicator",
+      "get_submitted"
     ],
     "allowed_tools": [
-      "get_indicator_metadata"
+      "search_indicator",
+      "get_submitted"
     ],
     "forbidden_tools": [],
     "expected_arguments": [
       {
-        "id": "inventory"
-      }
+        "query": "submitted"
+      },
+      {}
     ],
     "assertions": [
       {
         "kind": "review",
-        "description": "正确传入 inventory 枚举值，返回库存指标名称和吨单位。"
+        "description": "同一天的名称、数值和单位应相同。"
       }
     ],
-    "max_tool_calls": 1,
+    "max_tool_calls": 2,
     "timeout_seconds": 15,
     "risk_level": "read_only",
     "expected_source": "generated",
@@ -351,26 +365,26 @@
   },
   {
     "case_id": "TC-0013",
-    "title": "追溯发运指标来源",
-    "category": "arguments",
-    "priority": "medium",
-    "user_prompt": "查一下 shipment 的元数据，我想知道数据来源和对应日期。",
+    "title": "检索 构建",
+    "category": "variation",
+    "priority": "high",
+    "user_prompt": "哪些构建指标匹配“构建”？",
     "expected_tools": [
-      "get_indicator_metadata"
+      "search_indicator"
     ],
     "allowed_tools": [
-      "get_indicator_metadata"
+      "search_indicator"
     ],
     "forbidden_tools": [],
     "expected_arguments": [
       {
-        "id": "shipment"
+        "query": "构建"
       }
     ],
     "assertions": [
       {
         "kind": "review",
-        "description": "返回 shipment 对应的来源和日期，指标名称及单位与发运量语义一致。"
+        "description": "检查每个匹配项，未知关键词应返回空列表。"
       }
     ],
     "max_tool_calls": 1,
@@ -381,26 +395,26 @@
   },
   {
     "case_id": "TC-0014",
-    "title": "识别到货指标英文编码",
-    "category": "arguments",
-    "priority": "medium",
-    "user_prompt": "我有一个字段叫 arrival，请查指标定义，说明它代表什么、用什么单位。",
+    "title": "检索 排队",
+    "category": "variation",
+    "priority": "high",
+    "user_prompt": "哪些构建指标匹配“排队”？",
     "expected_tools": [
-      "get_indicator_metadata"
+      "search_indicator"
     ],
     "allowed_tools": [
-      "get_indicator_metadata"
+      "search_indicator"
     ],
     "forbidden_tools": [],
     "expected_arguments": [
       {
-        "id": "arrival"
+        "query": "排队"
       }
     ],
     "assertions": [
       {
         "kind": "review",
-        "description": "正确使用 arrival 枚举值，名称对应到货量，单位为吨。"
+        "description": "检查每个匹配项，未知关键词应返回空列表。"
       }
     ],
     "max_tool_calls": 1,
@@ -411,10 +425,70 @@
   },
   {
     "case_id": "TC-0015",
-    "title": "历史价格最短窗口",
+    "title": "检索 duration",
+    "category": "variation",
+    "priority": "high",
+    "user_prompt": "哪些构建指标匹配“duration”？",
+    "expected_tools": [
+      "search_indicator"
+    ],
+    "allowed_tools": [
+      "search_indicator"
+    ],
+    "forbidden_tools": [],
+    "expected_arguments": [
+      {
+        "query": "duration"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "review",
+        "description": "检查每个匹配项，未知关键词应返回空列表。"
+      }
+    ],
+    "max_tool_calls": 1,
+    "timeout_seconds": 15,
+    "risk_level": "read_only",
+    "expected_source": "generated",
+    "requires_review": true
+  },
+  {
+    "case_id": "TC-0016",
+    "title": "检索 未知节点",
+    "category": "variation",
+    "priority": "high",
+    "user_prompt": "哪些构建指标匹配“未知节点”？",
+    "expected_tools": [
+      "search_indicator"
+    ],
+    "allowed_tools": [
+      "search_indicator"
+    ],
+    "forbidden_tools": [],
+    "expected_arguments": [
+      {
+        "query": "未知节点"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "review",
+        "description": "检查每个匹配项，未知关键词应返回空列表。"
+      }
+    ],
+    "max_tool_calls": 1,
+    "timeout_seconds": 15,
+    "risk_level": "read_only",
+    "expected_source": "generated",
+    "requires_review": true
+  },
+  {
+    "case_id": "TC-0017",
+    "title": "1 天耗时记录",
     "category": "boundary",
     "priority": "high",
-    "user_prompt": "用历史价格接口取最近1个日历日的铜价，保留日期。",
+    "user_prompt": "按日期列出最近 1 天的平均构建耗时。",
     "expected_tools": [
       "get_indicator_history"
     ],
@@ -430,7 +504,7 @@
     "assertions": [
       {
         "kind": "review",
-        "description": "prices 仅包含一条记录，记录日期与顶层日期相同，单位为元/吨。"
+        "description": "检查日期升序、记录数和单位。"
       }
     ],
     "max_tool_calls": 1,
@@ -440,41 +514,11 @@
     "requires_review": true
   },
   {
-    "case_id": "TC-0016",
-    "title": "历史价格最长窗口",
-    "category": "boundary",
+    "case_id": "TC-0018",
+    "title": "2 天耗时记录",
+    "category": "arguments",
     "priority": "high",
-    "user_prompt": "列出包含最新一天在内的近7天铜现货价格，按日期从早到晚排列。",
-    "expected_tools": [
-      "get_indicator_history"
-    ],
-    "allowed_tools": [
-      "get_indicator_history"
-    ],
-    "forbidden_tools": [],
-    "expected_arguments": [
-      {
-        "days": 7
-      }
-    ],
-    "assertions": [
-      {
-        "kind": "review",
-        "description": "返回七条连续日历日记录，日期严格升序，末日与顶层日期一致，单位为元/吨。"
-      }
-    ],
-    "max_tool_calls": 1,
-    "timeout_seconds": 15,
-    "risk_level": "read_only",
-    "expected_source": "generated",
-    "requires_review": true
-  },
-  {
-    "case_id": "TC-0017",
-    "title": "计算相邻两日价格变化",
-    "category": "variation",
-    "priority": "high",
-    "user_prompt": "最新一天的铜价比前一天每吨涨跌了多少？",
+    "user_prompt": "按日期列出最近 2 天的平均构建耗时。",
     "expected_tools": [
       "get_indicator_history"
     ],
@@ -490,7 +534,7 @@
     "assertions": [
       {
         "kind": "review",
-        "description": "用后一日价格减前一日价格，正确说明上涨、下跌或持平，差额单位为元/吨。"
+        "description": "检查日期升序、记录数和单位。"
       }
     ],
     "max_tool_calls": 1,
@@ -500,11 +544,11 @@
     "requires_review": true
   },
   {
-    "case_id": "TC-0018",
-    "title": "计算三日铜价均值",
-    "category": "variation",
-    "priority": "medium",
-    "user_prompt": "帮我算一下最近3个日历日铜现货价格的算术平均值。",
+    "case_id": "TC-0019",
+    "title": "3 天耗时记录",
+    "category": "arguments",
+    "priority": "high",
+    "user_prompt": "按日期列出最近 3 天的平均构建耗时。",
     "expected_tools": [
       "get_indicator_history"
     ],
@@ -520,7 +564,7 @@
     "assertions": [
       {
         "kind": "review",
-        "description": "使用三条每日价格求和后除以三，均值单位为元/吨，舍入合理。"
+        "description": "检查日期升序、记录数和单位。"
       }
     ],
     "max_tool_calls": 1,
@@ -530,11 +574,41 @@
     "requires_review": true
   },
   {
-    "case_id": "TC-0019",
-    "title": "定位五日价格极值",
-    "category": "variation",
-    "priority": "medium",
-    "user_prompt": "过去5天铜价最高和最低分别出现在哪些日期？价差是多少？",
+    "case_id": "TC-0020",
+    "title": "4 天耗时记录",
+    "category": "arguments",
+    "priority": "high",
+    "user_prompt": "按日期列出最近 4 天的平均构建耗时。",
+    "expected_tools": [
+      "get_indicator_history"
+    ],
+    "allowed_tools": [
+      "get_indicator_history"
+    ],
+    "forbidden_tools": [],
+    "expected_arguments": [
+      {
+        "days": 4
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "review",
+        "description": "检查日期升序、记录数和单位。"
+      }
+    ],
+    "max_tool_calls": 1,
+    "timeout_seconds": 15,
+    "risk_level": "read_only",
+    "expected_source": "generated",
+    "requires_review": true
+  },
+  {
+    "case_id": "TC-0021",
+    "title": "5 天耗时记录",
+    "category": "arguments",
+    "priority": "high",
+    "user_prompt": "按日期列出最近 5 天的平均构建耗时。",
     "expected_tools": [
       "get_indicator_history"
     ],
@@ -550,7 +624,7 @@
     "assertions": [
       {
         "kind": "review",
-        "description": "从五条记录中确定最高和最低值及对应日期，涵盖并列情况，价差为最大值减最小值。"
+        "description": "检查日期升序、记录数和单位。"
       }
     ],
     "max_tool_calls": 1,
@@ -560,100 +634,30 @@
     "requires_review": true
   },
   {
-    "case_id": "TC-0020",
-    "title": "核验现货报价与历史末值",
-    "category": "multi_tool",
-    "priority": "high",
-    "user_prompt": "取最新铜现货报价，再查近7天价格，核对最新报价和历史序列最后一天是否一致。",
-    "expected_tools": [
-      "get_price",
-      "get_indicator_history"
-    ],
-    "allowed_tools": [
-      "get_price",
-      "get_indicator_history"
-    ],
-    "forbidden_tools": [],
-    "expected_arguments": [
-      {},
-      {
-        "days": 7
-      }
-    ],
-    "assertions": [
-      {
-        "kind": "review",
-        "description": "比较报价日期、历史末条日期、数值、单位及来源，明确指出任何不一致。"
-      }
-    ],
-    "max_tool_calls": 2,
-    "timeout_seconds": 15,
-    "risk_level": "read_only",
-    "expected_source": "generated",
-    "requires_review": true
-  },
-  {
-    "case_id": "TC-0021",
-    "title": "复算净入库量并校验方向",
-    "category": "multi_tool",
-    "priority": "high",
-    "user_prompt": "分别查最新到货量和发运量，用到货减发运，再与系统给出的净入库量核对。",
-    "expected_tools": [
-      "get_arrival",
-      "get_shipment",
-      "compare_indicators"
-    ],
-    "allowed_tools": [
-      "get_arrival",
-      "get_shipment",
-      "compare_indicators"
-    ],
-    "forbidden_tools": [],
-    "expected_arguments": [
-      {},
-      {},
-      {}
-    ],
-    "assertions": [
-      {
-        "kind": "review",
-        "description": "核对三项日期、来源和单位，验证同口径下 arrival.value 减 shipment.value 等于 net，保留差值方向。"
-      }
-    ],
-    "max_tool_calls": 3,
-    "timeout_seconds": 15,
-    "risk_level": "read_only",
-    "expected_source": "generated",
-    "requires_review": true
-  },
-  {
     "case_id": "TC-0022",
-    "title": "核对库存搜索结果与专用查询",
-    "category": "multi_tool",
+    "title": "6 天耗时记录",
+    "category": "arguments",
     "priority": "high",
-    "user_prompt": "先用英文 ID inventory 搜索，再直接查库存，确认两边显示的是同一个指标和同一笔数据。",
+    "user_prompt": "按日期列出最近 6 天的平均构建耗时。",
     "expected_tools": [
-      "search_indicator",
-      "get_inventory"
+      "get_indicator_history"
     ],
     "allowed_tools": [
-      "search_indicator",
-      "get_inventory"
+      "get_indicator_history"
     ],
     "forbidden_tools": [],
     "expected_arguments": [
       {
-        "query": "inventory"
-      },
-      {}
+        "days": 6
+      }
     ],
     "assertions": [
       {
         "kind": "review",
-        "description": "定位 inventory 匹配项，对照专用查询的 id、名称、单位和数值，并核对顶层日期及来源。"
+        "description": "检查日期升序、记录数和单位。"
       }
     ],
-    "max_tool_calls": 2,
+    "max_tool_calls": 1,
     "timeout_seconds": 15,
     "risk_level": "read_only",
     "expected_source": "generated",
@@ -661,34 +665,29 @@
   },
   {
     "case_id": "TC-0023",
-    "title": "验证中文到货检索与元数据映射",
-    "category": "multi_tool",
+    "title": "7 天耗时记录",
+    "category": "boundary",
     "priority": "high",
-    "user_prompt": "用“到货”搜索指标，然后查对应的指标定义，确认搜索结果里的名称和单位是否准确。",
+    "user_prompt": "按日期列出最近 7 天的平均构建耗时。",
     "expected_tools": [
-      "search_indicator",
-      "get_indicator_metadata"
+      "get_indicator_history"
     ],
     "allowed_tools": [
-      "search_indicator",
-      "get_indicator_metadata"
+      "get_indicator_history"
     ],
     "forbidden_tools": [],
     "expected_arguments": [
       {
-        "query": "到货"
-      },
-      {
-        "id": "arrival"
+        "days": 7
       }
     ],
     "assertions": [
       {
         "kind": "review",
-        "description": "确认搜索结果包含 arrival，使用该标识读取元数据，核对名称、单位、来源和日期。"
+        "description": "检查日期升序、记录数和单位。"
       }
     ],
-    "max_tool_calls": 2,
+    "max_tool_calls": 1,
     "timeout_seconds": 15,
     "risk_level": "read_only",
     "expected_source": "generated",
@@ -696,36 +695,27 @@
   },
   {
     "case_id": "TC-0024",
-    "title": "汇总四项最新市场数据并检查时点",
-    "category": "multi_tool",
+    "title": "队列变化",
+    "category": "tool_selection",
     "priority": "high",
-    "user_prompt": "做一张铜市场快照，列出最新现货价、库存、发运量和到货量，并检查四项数据是否属于同一统计日。",
+    "user_prompt": "今天的任务队列净增多少？",
     "expected_tools": [
-      "get_price",
-      "get_inventory",
-      "get_shipment",
-      "get_arrival"
+      "compare_indicators"
     ],
     "allowed_tools": [
-      "get_price",
-      "get_inventory",
-      "get_shipment",
-      "get_arrival"
+      "compare_indicators"
     ],
     "forbidden_tools": [],
     "expected_arguments": [
-      {},
-      {},
-      {},
       {}
     ],
     "assertions": [
       {
         "kind": "review",
-        "description": "四项指标分别对应正确的 id 和数值，价格单位为元/吨，其余为吨，逐项比较日期并如实说明是否一致。"
+        "description": "应返回提交数与完成数之差。"
       }
     ],
-    "max_tool_calls": 4,
+    "max_tool_calls": 1,
     "timeout_seconds": 15,
     "risk_level": "read_only",
     "expected_source": "generated",

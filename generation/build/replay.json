@@ -2,16 +2,16 @@
   "cases": 24,
   "categories": [
     "basic",
-    "tool_selection",
     "arguments",
+    "multi_tool",
     "variation",
     "boundary",
-    "multi_tool"
+    "tool_selection"
   ],
   "tools": 8,
   "uniquePlans": 24,
-  "calls": 32,
-  "multiTool": 5,
-  "model": "gpt-6.3-astra",
+  "calls": 28,
+  "multiTool": 4,
+  "model": null,
   "reviewChecks": 24
 }

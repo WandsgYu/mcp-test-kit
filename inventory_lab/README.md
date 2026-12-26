@@ -1,6 +1,6 @@
 # 同一次库存查询，客户端拿到哪个数字？
 
-[网页逐项对照](https://mcpservertest.com/consistency/) · [GitHub Actions](https://github.com/WandsgYu/mcp-test-kit/actions/runs/50702746077) · [75 次云端会话](hosted.jsonl) · [25 次本机复查](mac-local.jsonl)
+[GitHub Actions](https://github.com/WandsgYu/mcp-test-kit/actions/runs/50702746077) · [75 次云端会话](hosted.jsonl) · [25 次本机复查](mac-local.jsonl)
 
 合成库存是 860 吨。工具 get_inventory 在同一次成功响应里返回文本 JSON 和 structuredContent。分别把一份、两份改为 950。两份结果始终符合相同的整数和单位定义。每种组合使用新工作目录、新会话和一个本地 Streamable HTTP 地址，执行一次查询。
 
